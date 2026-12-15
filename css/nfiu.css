@@ -88,7 +88,9 @@ ul.kb-list li::before{content:"+";margin-right:6px;color:#FFB800;font-weight:700
     box-shadow:0 8px 22px rgba(14,31,82,.07);transition:transform .12s,box-shadow .12s}
   .mq:active{transform:scale(.985);box-shadow:0 3px 10px rgba(14,31,82,.10)}
   .mq-no{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--red);letter-spacing:.06em}
-  .mq-t{font-family:var(--f-display);font-size:17.5px;letter-spacing:-.02em;line-height:1.3;margin:2px 0 4px}
+  .mq-t{font-family:var(--f-display);font-size:17.5px;letter-spacing:-.02em;line-height:1.3;margin:2px 0 4px;word-break:keep-all;overflow-wrap:break-word}
+  .mq-t-sm{font-size:15px;line-height:1.28}
+  .mq-t-x{display:block;font-size:12.5px;letter-spacing:0;color:var(--red);margin-top:2px}
   .mq-li{display:block;font-size:13px;color:var(--muted);line-height:1.5}
   .mq-li::before{content:"+";color:var(--red);font-weight:700;margin-right:5px}
   .mq-go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:4px;
