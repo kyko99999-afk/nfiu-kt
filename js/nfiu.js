@@ -39,3 +39,25 @@
     }
   });
 })();
+
+/* 3) 일자리 카드: 유형 필터 */
+(function () {
+  "use strict";
+  var list = document.getElementById("jobList");
+  if (!list) return;
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".fbtn[data-filter]"));
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".job"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-filter");
+      btns.forEach(function (o) {
+        var on = o === b;
+        o.classList.toggle("on", on);
+        o.setAttribute("aria-pressed", String(on));
+      });
+      cards.forEach(function (c) {
+        c.hidden = !(f === "all" || c.getAttribute("data-kind") === f);
+      });
+    });
+  });
+})();

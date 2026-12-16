@@ -115,6 +115,18 @@
 </div>
 </div>
 </div>
+<div class="ocr" id="ocrDemo" hidden>
+<div class="ocr-h"><b>여권 정보 자동 인식 체험 <span class="tag t-navy">데모</span></b></div>
+<p class="ocr-sub">운영 시에는 여권 사진에서 성명·국적·여권번호·만료일을 자동으로 읽어 입력합니다. 지금은 샘플 값으로 화면을 확인해 보세요.</p>
+<button type="button" class="btn btn-line btn-sm" id="ocrFill">샘플 인식 결과 채우기</button>
+<div class="ocr-out" id="ocrOut" hidden>
+<div class="ocr-row"><span>성명</span><b>KHAN ABDUL</b></div>
+<div class="ocr-row"><span>국적</span><b>파키스탄 (PAK)</b></div>
+<div class="ocr-row"><span>여권번호</span><b>AP1234567</b></div>
+<div class="ocr-row"><span>만료일</span><b>2031-05-14</b></div>
+<p class="ocr-note">데모용 샘플 값입니다. 실제 여권 정보가 아니며 서버로 전송되지 않습니다.</p>
+</div>
+</div>
 </div>
 
 <!-- 3. 연락처 / 간편 등록 -->
@@ -131,9 +143,43 @@
 <div class="sso-badge" id="ssoBadge" role="status" hidden>정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동</div>
 </div>
 
-<!-- 4. 조합비 납부 안내 및 선택 -->
+<!-- 4. 보유 언어 / 희망 근무 분야 (선택) -->
 <div class="fsec">
-<div class="fsec-h"><span class="fno">4</span><h3>조합비 납부 안내 및 선택</h3></div>
+<div class="fsec-h"><span class="fno">4</span><h3>보유 언어 · 희망 근무 분야 <span class="tag t-gray" style="margin-left:4px">선택</span></h3></div>
+<p class="fsec-sub">일자리 매칭과 정착 상담에 활용됩니다. 선택하지 않아도 신청할 수 있습니다.</p>
+<div class="stack" style="gap:8px">
+<span class="lbl">보유 언어 <span class="hint" style="font-weight:500">· 복수 선택</span></span>
+<div class="chips" id="langChips" role="group" aria-label="보유 언어">
+<label class="chipx"><input type="checkbox" name="lang" value="한국어"><span>한국어</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="English"><span>English</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="Tiếng Việt"><span>Tiếng Việt</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="中文"><span>中文</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="ภาษาไทย"><span>ภาษาไทย</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="O‘zbek"><span>O‘zbek</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="ខ្មែរ"><span>ខ្មែរ</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="नेपाली"><span>नेपाली</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="Монгол"><span>Монгол</span></label>
+<label class="chipx"><input type="checkbox" name="lang" value="Filipino"><span>Filipino</span></label>
+</div>
+</div>
+<div class="stack" style="gap:8px">
+<span class="lbl">희망 근무 분야 <span class="hint" style="font-weight:500">· 복수 선택</span></span>
+<div class="chips" id="fieldChips" role="group" aria-label="희망 근무 분야">
+<label class="chipx"><input type="checkbox" name="field" value="농업·축산"><span>농업·축산</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="어업"><span>어업</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="제조·포장"><span>제조·포장</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="음식점·서빙"><span>음식점·서빙</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="편의점·매장"><span>편의점·매장</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="물류·배송"><span>물류·배송</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="사무·번역"><span>사무·번역</span></label>
+<label class="chipx"><input type="checkbox" name="field" value="기타"><span>기타</span></label>
+</div>
+</div>
+</div>
+
+<!-- 5. 조합비 납부 안내 및 선택 -->
+<div class="fsec">
+<div class="fsec-h"><span class="fno">5</span><h3>조합비 납부 안내 및 선택</h3></div>
 <p class="fsec-sub">조합비는 월납 4,900원 또는 년 일시불 55,960원(5% 할인) 중 선택할 수 있습니다.</p>
 <fieldset class="stack" style="gap:10px;border:0;padding:0;margin:0">
 <legend class="lbl" style="margin-bottom:8px">요금 선택</legend>
@@ -164,7 +210,7 @@
 <!-- 1. 외국인 유학생 전용 -->
 <div class="stack" data-type-panel="student" style="gap:14px">
 <div class="fsec" style="background:var(--bg2)">
-<div class="fsec-h"><span class="fno">5</span><h3>비자 무료 신청</h3></div>
+<div class="fsec-h"><span class="fno">6</span><h3>비자 무료 신청</h3></div>
 <div class="visa-card on" id="visaCardStudent">
 <div class="visa-head">
 <label class="check"><input type="checkbox" id="visaStudent" class="visa-toggle" checked><span>비자 무료 신청</span></label>
@@ -204,7 +250,7 @@
 <!-- 2. 계절제 근로자 전용 -->
 <div class="stack" data-type-panel="season" style="gap:14px" hidden>
 <div class="fsec" style="background:var(--bg2)">
-<div class="fsec-h"><span class="fno">5</span><h3>비자 무료 신청 · 비자 등록</h3></div>
+<div class="fsec-h"><span class="fno">6</span><h3>비자 무료 신청 · 비자 등록</h3></div>
 <div class="visa-card on" id="visaCardSeason">
 <div class="visa-head">
 <label class="check"><input type="checkbox" id="visaSeason" class="visa-toggle" checked><span>비자 무료 신청</span></label>
@@ -241,6 +287,9 @@
 <div><span>조합비</span><b id="sumFee">월납 4,900원</b></div>
 <div><span>납부 방식</span><b id="sumPay">카드 일시불</b></div>
 <div><span>비자 무료 신청</span><b id="sumVisa">신청</b></div>
+<div><span>여권 정보 인식</span><b id="sumOcr" class="no">미인식</b></div>
+<div><span>보유 언어</span><b id="sumLang" class="no">미선택</b></div>
+<div><span>희망 분야</span><b id="sumField" class="no">미선택</b></div>
 <div data-sum-for="student"><span>비자 유형</span><b id="sumVisaType">공공형</b></div>
 <div><span>첨부서류</span><b id="sumDocs">0 / 5</b></div>
 <div data-sum-for="student"><span>상해보험</span><b id="sumIns" class="ok">자동 등록</b></div>
@@ -294,6 +343,7 @@
   var PAY_NAMES = { card: "카드 일시불", cms: "CMS 등록 매월 납부", cash: "현금 온라인 계좌 납부" };
 
   function currentType() { return checkedVal("jtype") || "student"; }
+  function selectedVals(name) { return $$('input[name="' + name + '"]:checked').map(function (c) { return c.value; }); }
   function panelFor(t) { return document.querySelector('[data-type-panel="' + t + '"]'); }
   function filledSlots(t) { var p = panelFor(t); return p ? $$(".slot.on", p).length : 0; }
 
@@ -307,6 +357,17 @@
     var payTxt = PAY_NAMES[pay];
     if (pay === "cash" && cash) payTxt += " · " + cash;
     $("#sumPay").textContent = payTxt;
+    var langs = selectedVals("lang"), fields = selectedVals("field");
+    $("#sumLang").textContent = langs.length ? langs.join(" · ") : "미선택";
+    $("#sumLang").className = langs.length ? "" : "no";
+    $("#sumField").textContent = fields.length ? fields.join(" · ") : "미선택";
+    $("#sumField").className = fields.length ? "" : "no";
+    var ocrB = document.getElementById("sumOcr");
+    if (ocrB) {
+      var ocrOn = !document.getElementById("ocrOut").hidden;
+      ocrB.textContent = ocrOn ? "데모 인식 완료" : (pState.file ? "인식 대기" : "미인식");
+      ocrB.className = ocrOn ? "ok" : "no";
+    }
     if (t === "student") {
       var vs = $("#visaStudent").checked;
       $("#sumVisa").textContent = vs ? "신청" : "미신청";
@@ -394,6 +455,8 @@
     pName.textContent = f.name;
     pPrev.hidden = false;
     pDrop.hidden = true;
+    ocrDemo.hidden = false;
+    renderSummary();
   });
   pDel.addEventListener("click", function () {
     if (pState.url) URL.revokeObjectURL(pState.url);
@@ -403,6 +466,36 @@
     pName.textContent = "";
     pPrev.hidden = true;
     pDrop.hidden = false;
+    ocrDemo.hidden = true;
+    ocrOut.hidden = true;
+    ocrFill.textContent = "샘플 인식 결과 채우기";
+    renderSummary();
+  });
+
+  /* 여권 정보 자동 인식 체험(데모) */
+  var ocrDemo = document.getElementById("ocrDemo");
+  var ocrFill = document.getElementById("ocrFill");
+  var ocrOut = document.getElementById("ocrOut");
+  if (ocrFill) ocrFill.addEventListener("click", function () {
+    if (!ocrOut.hidden) {
+      ocrOut.hidden = true;
+      ocrFill.textContent = "샘플 인식 결과 채우기";
+      renderSummary();
+      return;
+    }
+    ocrFill.textContent = "여권 정보를 읽는 중…";
+    setTimeout(function () {
+      ocrOut.hidden = false;
+      ocrFill.textContent = "샘플 인식 결과 숨기기";
+      renderSummary();
+      toast("여권 자동 인식 데모: 샘플 값이 표시됩니다.");
+      if (ocrOut.scrollIntoView) ocrOut.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 600);
+  });
+
+  /* 보유 언어 · 희망 근무 분야 */
+  $$('input[name="lang"], input[name="field"]').forEach(function (c) {
+    c.addEventListener("change", renderSummary);
   });
 
   /* 첨부서류 슬롯 (서류 1~5) */
@@ -473,6 +566,10 @@
     lines.push(["이메일", email || "미입력"]);
     lines.push(["조합비", FEE_NAMES[fee]]);
     lines.push(["납부 수단", PAY_NAMES[pay] + (pay === "cash" ? " · " + (cash || "옵션 미선택") : "")]);
+    var langs2 = selectedVals("lang"), fields2 = selectedVals("field");
+    lines.push(["보유 언어", langs2.length ? langs2.join(", ") : "미선택"]);
+    lines.push(["희망 근무 분야", fields2.length ? fields2.join(", ") : "미선택"]);
+    if (!ocrOut.hidden) lines.push(["여권 정보 인식", "데모 인식 완료 (샘플 값)"]);
     if (t === "student") {
       var vs = document.getElementById("visaStudent").checked;
       lines.push(["비자 무료 신청", vs ? "신청 · " + (checkedVal("visaTypeStudent") || "공공형") + " · 첨부서류 " + filledSlots("student") + "/5" : "미신청"]);
