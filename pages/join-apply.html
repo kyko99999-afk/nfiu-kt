@@ -285,8 +285,8 @@
   "use strict";
   var form = document.getElementById("joinForm");
   if (!form) return;
-  function $(s, r) { return (r || form).querySelector(s); }
-  function $$(s, r) { return Array.prototype.slice.call((r || form).querySelectorAll(s)); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function toast(msg) { if (window.nfilToast) window.nfilToast(msg); }
   function checkedVal(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
 

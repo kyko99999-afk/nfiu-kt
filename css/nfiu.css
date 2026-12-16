@@ -118,6 +118,7 @@ ul.kb-list li::before{content:"+";margin-right:6px;color:#FFB800;font-weight:700
 /* =========================================================
    가입 신청 페이지 (유학생 조합원 가입 / 계절제 근로자 등록)
    ========================================================= */
+.jform [hidden]{display:none!important}
 .jform .fsec{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:14px;min-width:0}
 .jform .fsec-h{display:flex;align-items:center;gap:10px}
 .jform .fno{width:28px;height:28px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:var(--f-display)}
