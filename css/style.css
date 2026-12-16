@@ -195,8 +195,7 @@ textarea.in{min-height:130px;resize:vertical}
 .ft{background:var(--navy-d);color:#C3CCE6;font-size:13.5px;line-height:1.8}
 .ft a{color:#fff;text-decoration:none}.ft a:hover{color:#fff;text-decoration:underline}
 .ft-in{display:flex;justify-content:space-between;gap:40px;padding-block:36px 48px;flex-wrap:wrap}
-.ft-logo{background:#fff;border-radius:10px;padding:10px 14px;display:inline-block;margin-bottom:14px}
-.ft-logo img{height:34px;width:auto;display:block}
+.ft-info{max-width:900px}
 .ft-links{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
 
 @media (max-width:1100px){
@@ -269,7 +268,6 @@ a.sm-l:hover{color:var(--navy);text-decoration:underline}
 .hero2 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;padding-block:88px 96px}
 .hero2 h1{font-size:54px;line-height:1.18}
 .hero2 h1 em{font-style:normal;color:#FFD23F}
-.hero-kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:#AFC0EE}
 .jpanel{background:#fff;color:var(--ink);border-radius:20px;padding:30px 30px 24px;box-shadow:0 24px 60px rgba(4,12,40,.35)}
 .jpanel h2{font-size:21px}
 .jrow{display:flex;align-items:center;gap:18px;padding:18px 18px;margin-top:10px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
@@ -393,11 +391,6 @@ a.sm-l:hover{color:var(--navy);text-decoration:underline}
 .ft-top .ft-links{padding-block:18px}
 .ft-info p{margin:0}
 .ft-copy{margin-top:10px!important;color:#8E9AC0}
-.ft-call{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px 26px;min-width:290px}
-.ft-call span{color:#AFC0EE;font-size:13px}
-.ft-call a{font-size:28px;font-weight:700;font-family:var(--f-display);color:#fff;line-height:1.25}
-.ft-call a.s{font-size:20px;color:#DCE3F5}
-.ft-call em{font-style:normal;font-size:12.5px;color:#AFC0EE;margin-top:8px;line-height:1.6}
 
 /* ===== responsive ===== */
 @media (max-width:1360px){
@@ -441,7 +434,6 @@ a.sm-l:hover{color:var(--navy);text-decoration:underline}
   .promo,.challenge{padding:28px 24px}
   .promo h2,.challenge h2{font-size:22px}
   .joinband h2{font-size:24px}
-  .ft-call{min-width:0;width:100%}
   .tbl.kv th{width:auto}
   .tbl.board{min-width:640px}
   .logo img{height:36px}
@@ -462,7 +454,6 @@ body{word-break:keep-all;overflow-wrap:break-word}
   .util-r{gap:12px;flex-wrap:nowrap}
   .util-r a:not(.ut-em){display:none}
   .util-in{justify-content:space-between;flex-wrap:nowrap}
-  .hero-kicker{font-size:11.5px;letter-spacing:.06em}
 }
 
 /* 다국어 사이트: 긴 메뉴명 대응 */
