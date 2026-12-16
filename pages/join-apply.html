@@ -240,7 +240,6 @@
 <div class="sumlist">
 <div><span>조합비</span><b id="sumFee">월납 4,900원</b></div>
 <div><span>납부 방식</span><b id="sumPay">카드 일시불</b></div>
-<div id="sumCashRow" hidden><span>현금 납부</span><b id="sumCash">선택 안 함</b></div>
 <div><span>비자 무료 신청</span><b id="sumVisa">신청</b></div>
 <div data-sum-for="student"><span>비자 유형</span><b id="sumVisaType">공공형</b></div>
 <div><span>첨부서류</span><b id="sumDocs">0 / 5</b></div>
@@ -306,14 +305,7 @@
     var pay = checkedVal("pay") || "card";
     var cash = checkedVal("cashOpt");
     var payTxt = PAY_NAMES[pay];
-    var cashRow = $("#sumCashRow");
-    if (pay === "cash") {
-      cashRow.hidden = false;
-      $("#sumCash").textContent = cash || "선택 안 함";
-      if (cash) payTxt += " · " + cash;
-    } else {
-      cashRow.hidden = true;
-    }
+    if (pay === "cash" && cash) payTxt += " · " + cash;
     $("#sumPay").textContent = payTxt;
     if (t === "student") {
       var vs = $("#visaStudent").checked;
