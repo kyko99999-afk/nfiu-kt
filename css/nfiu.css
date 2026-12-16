@@ -456,6 +456,26 @@ ul.kb-list li::before{content:"+";margin-right:6px;color:#FFB800;font-weight:700
   .chipx span{min-height:36px;padding:0 12px;font-size:12.5px}
 }
 
+/* =========================================================
+   비자 체류 만기 알림 (만료 1개월 전 D-30 푸시)
+   ========================================================= */
+.expiry{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid #EBD3DA;
+  border-radius:14px;background:#FFF8FA}
+.expiry-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.expiry-h b{font-size:14.5px;letter-spacing:-.02em;color:var(--ink)}
+.expiry-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:end}
+.expiry-tg{align-items:center;font-size:13.5px;line-height:1.45;padding:11px 13px;border:1px solid var(--line);
+  border-radius:10px;background:#fff;min-height:46px;word-break:keep-all}
+.expiry-tg input{margin-top:0;flex:none}
+.expiry-tg:has(input:checked){border-color:var(--red);background:var(--red-t)}
+.expiry-note{font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.expiry-note b{color:var(--red);font-weight:700}
+@media (max-width:640px){
+  .expiry{padding:12px 14px}
+  .expiry-g{grid-template-columns:minmax(0,1fr);gap:10px}
+  .expiry-tg{align-items:flex-start}
+}
+
 /* 간편 등록 버튼: 좁은 화면에서 글자가 버튼 밖으로 넘치지 않도록 */
 @media (max-width:520px){
   .sso{grid-template-columns:minmax(0,1fr)}

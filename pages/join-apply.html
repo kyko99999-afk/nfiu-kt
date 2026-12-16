@@ -86,7 +86,7 @@
 <label class="check"><input type="checkbox" id="agreeRules"><span><b>[필수]</b> 조합 규약 동의 <span class="hint">(선택 언어 번역본 제공)</span></span></label>
 <label class="check"><input type="checkbox" id="agreePrivacy"><span><b>[필수]</b> 개인정보(민감정보 포함) 수집·이용 동의</span></label>
 <label class="check"><input type="checkbox" id="agreeLoc"><span><b>[필수]</b> 위치정보 이용 동의</span></label>
-<label class="check"><input type="checkbox" id="agreePush"><span><b>[선택]</b> 푸시 알림 수신 동의</span></label>
+<label class="check"><input type="checkbox" id="agreePush"><span><b>[선택]</b> 푸시 알림 수신 동의 <span class="hint">— 비자 체류 만기 1개월 전부터 자동 푸시 알림 전송 포함</span></span></label>
 <label class="check"><input type="checkbox" id="agreeMail"><span><b>[선택]</b> 이메일 수신 동의</span></label>
 </div>
 <div class="notice n-info" data-only="season" hidden>
@@ -226,6 +226,14 @@
 </div>
 </div>
 <div class="stack" style="gap:8px">
+<div class="expiry" data-expiry="student">
+<div class="expiry-h"><b>비자 체류 만기 알림</b><span class="tag t-red">D-30 푸시</span></div>
+<div class="expiry-g">
+<div class="field"><label for="visaExpStudent">현재 비자(체류) 만료일</label><input class="in" type="date" id="visaExpStudent" name="visaExpStudent"></div>
+<label class="check expiry-tg"><input type="checkbox" id="visaAlertStudent" checked><span>만기 1개월 전(D-30)부터 자동 푸시 알림 신청</span></label>
+</div>
+<p class="expiry-note" id="visaExpNoteStudent">만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)</p>
+</div>
 <div class="lbl"><span id="visaTypeLabel">공공형</span> 첨부서류 <span class="hint" style="font-weight:500">· 서류 1 ~ 서류 5 (카메라 스캔 또는 파일 선택)</span></div>
 <div class="slots">
 <div class="slot"><div class="slot-hd"><span class="slot-no">서류 1</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-1">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-1" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-1">파일 선택</label><input class="sr slot-input" type="file" id="st-file-1" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 1 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
@@ -258,6 +266,14 @@
 </div>
 <div class="visa-body">
 <div class="stack" style="gap:8px">
+<div class="expiry" data-expiry="season">
+<div class="expiry-h"><b>비자 체류 만기 알림</b><span class="tag t-red">D-30 푸시</span></div>
+<div class="expiry-g">
+<div class="field"><label for="visaExpSeason">현재 비자(체류) 만료일</label><input class="in" type="date" id="visaExpSeason" name="visaExpSeason"></div>
+<label class="check expiry-tg"><input type="checkbox" id="visaAlertSeason" checked><span>만기 1개월 전(D-30)부터 자동 푸시 알림 신청</span></label>
+</div>
+<p class="expiry-note" id="visaExpNoteSeason">만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)</p>
+</div>
 <div class="lbl">비자 등록 첨부서류 <span class="hint" style="font-weight:500">· 서류 1 ~ 서류 5 (카메라 스캔 또는 파일 선택)</span></div>
 <div class="slots">
 <div class="slot"><div class="slot-hd"><span class="slot-no">서류 1</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-1">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-1" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-1">파일 선택</label><input class="sr slot-input" type="file" id="se-file-1" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 1 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
@@ -287,6 +303,7 @@
 <div><span>조합비</span><b id="sumFee">월납 4,900원</b></div>
 <div><span>납부 방식</span><b id="sumPay">카드 일시불</b></div>
 <div><span>비자 무료 신청</span><b id="sumVisa">신청</b></div>
+<div><span>비자 만기 알림</span><b id="sumVisaAlert">만료 1개월 전(D-30)부터 푸시 전송</b></div>
 <div><span>여권 정보 인식</span><b id="sumOcr" class="no">미인식</b></div>
 <div><span>보유 언어</span><b id="sumLang" class="no">미선택</b></div>
 <div><span>희망 분야</span><b id="sumField" class="no">미선택</b></div>
@@ -347,6 +364,47 @@
   function panelFor(t) { return document.querySelector('[data-type-panel="' + t + '"]'); }
   function filledSlots(t) { var p = panelFor(t); return p ? $$(".slot.on", p).length : 0; }
 
+  /* 비자 체류 만기 알림: 만료일 → D-30(만료 1개월 전) 알림 시작일 계산 */
+  function dminus(v, days) {
+    if (!v) return "";
+    var d = new Date(v + "T00:00:00");
+    if (isNaN(d.getTime())) return "";
+    d.setDate(d.getDate() - days);
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function expIds(t) {
+    return t === "season"
+      ? { inp: "visaExpSeason", tg: "visaAlertSeason", note: "visaExpNoteSeason" }
+      : { inp: "visaExpStudent", tg: "visaAlertStudent", note: "visaExpNoteStudent" };
+  }
+  function expInfo(t) {
+    var ids = expIds(t);
+    var inp = document.getElementById(ids.inp);
+    var tg = document.getElementById(ids.tg);
+    var note = document.getElementById(ids.note);
+    var exp = inp ? inp.value : "";
+    var on = tg ? tg.checked : false;
+    var start = exp ? dminus(exp, 30) : "";
+    if (note) {
+      if (!on) {
+        note.textContent = "만기 푸시 알림을 신청하지 않습니다. (체크하면 만기 1개월 전부터 자동 전송)";
+      } else if (start) {
+        note.innerHTML = "만료 1개월 전(<b>" + start + "</b>)부터 푸시 알림 시작 · 만료일 " + exp;
+      } else {
+        note.textContent = "만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)";
+      }
+    }
+    return { exp: exp, on: on, start: start };
+  }
+  function alertText(t) {
+    var ex = expInfo(t);
+    if (!ex.on) return "미신청";
+    var txt = "만료 1개월 전(D-30)부터 푸시 전송";
+    if (ex.start && ex.exp) txt += " · " + ex.start + " 시작 (만료 " + ex.exp + ")";
+    return txt;
+  }
+
   function renderSummary() {
     var t = currentType();
     $("#sumType").textContent = TYPE_NAMES[t];
@@ -380,6 +438,12 @@
       $("#sumVisa").textContent = vs2 ? "신청" : "미신청";
       $("#sumVisa").className = vs2 ? "ok" : "no";
       $("#sumDocs").textContent = (vs2 ? filledSlots("season") : 0) + " / 5";
+    }
+    var sumAlert = document.getElementById("sumVisaAlert");
+    if (sumAlert) {
+      var at = alertText(t);
+      sumAlert.textContent = at;
+      sumAlert.className = at === "미신청" ? "no" : "ok";
     }
   }
 
@@ -417,6 +481,16 @@
   });
   var lb0 = document.getElementById("visaTypeLabel");
   if (lb0) lb0.textContent = checkedVal("visaTypeStudent") || "공공형";
+
+  /* 비자 체류 만기일 입력 · 만기 알림 토글 */
+  ["student", "season"].forEach(function (t) {
+    var ids = expIds(t);
+    var inp = document.getElementById(ids.inp);
+    var tg = document.getElementById(ids.tg);
+    if (inp) inp.addEventListener("input", function () { expInfo(t); renderSummary(); });
+    if (inp) inp.addEventListener("change", function () { expInfo(t); renderSummary(); });
+    if (tg) tg.addEventListener("change", function () { expInfo(t); renderSummary(); });
+  });
 
   /* 납부 수단: 현금 온라인 계좌 납부 하위 옵션 */
   function updCash() {
@@ -578,6 +652,7 @@
       var vs2 = document.getElementById("visaSeason").checked;
       lines.push(["비자 무료 신청", vs2 ? "신청 · 첨부서류 " + filledSlots("season") + "/5" : "미신청"]);
     }
+    lines.push(["비자 만기 알림", alertText(t)]);
     var box = document.getElementById("demoResult");
     var ul = document.getElementById("demoList");
     ul.innerHTML = "";
