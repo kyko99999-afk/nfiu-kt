@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B365D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NFIU">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>NFIU 취업·비자</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8E95A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --accent: #1D4ED8;
+  --accent-soft: #EBF1FE;
+  --green: #0F7B45;
+  --green-soft: #E7F6EE;
+  --amber: #9A5B00;
+  --amber-soft: #FEF3DF;
+  --red: #C62828;
+  --red-soft: #FDECEC;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+  --nav-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --accent: #7AA7FF;
+    --accent-soft: rgb(122 167 255 / .16);
+    --green: #4ADE80;
+    --green-soft: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-soft: rgb(251 191 36 / .15);
+    --red: #F87171;
+    --red-soft: rgb(248 113 113 / .15);
+    --shadow: 0 12px 32px rgb(0 0 0 / .45);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  border: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+button { cursor: pointer; }
+button:active, .tappable:active { transform: scale(.97); }
+button, .tappable { transition: transform 120ms ease-out, opacity 150ms ease-out; }
+a { color: inherit; text-decoration: none; }
+
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+.glyph.sm { width: 16px; height: 16px; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--ground);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+}
+.topbar-inner {
+  max-width: 960px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.brand-mark { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.brand-sub { font-size: 13px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang-row { display: flex; gap: 4px; background: var(--fill); padding: 3px; border-radius: 999px; flex-shrink: 0; }
+.lang-btn {
+  min-width: 34px; height: 30px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--quiet);
+}
+.lang-btn.active { background: var(--card); color: var(--text); }
+
+/* Desktop top tabs */
+.top-tabs { display: none; gap: 6px; background: var(--fill); padding: 4px; border-radius: 999px; }
+.top-tab {
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; gap: 6px;
+}
+.top-tab.active { background: var(--key); color: var(--on-key); }
+
+/* Main container */
+.wrap { max-width: 960px; margin: 0 auto; padding: 4px 16px 24px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* Card base */
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.hero {
+  background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%);
+  color: #FFFFFF;
+  border-radius: var(--r-card);
+  padding: 20px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.hero-title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; text-wrap: balance; }
+.hero-sub { font-size: 13px; color: rgb(255 255 255 / .76); margin: 0 0 16px; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hero-stat { background: rgb(255 255 255 / .12); border-radius: 14px; padding: 12px 10px; }
+.hero-num { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.hero-unit { font-size: 13px; font-weight: 500; color: rgb(255 255 255 / .76); margin-left: 2px; }
+.hero-lbl { font-size: 12px; color: rgb(255 255 255 / .72); margin-top: 4px; }
+
+/* Search & chips */
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border-radius: 14px; padding: 0 14px; height: 48px;
+  margin-bottom: 10px;
+}
+.search-box:focus-within { box-shadow: 0 0 0 2px var(--key); }
+.search-box input { width: 100%; height: 100%; outline: none; font-size: 15px; }
+.search-box input::placeholder { color: var(--faint); }
+
+.chip-strip {
+  display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding-bottom: 8px; min-width: 0;
+}
+.chip-strip::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; height: 38px; padding: 0 14px;
+  border-radius: 999px; background: var(--card); color: var(--quiet);
+  font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip.active { background: var(--key); color: var(--on-key); }
+.chip.sub { background: var(--fill); height: 34px; font-size: 12.5px; }
+.chip.sub.active { background: var(--accent); color: #fff; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 10px 2px 10px; gap: 8px;
+}
+.section-title { font-size: 16px; font-weight: 700; margin: 0; }
+.section-meta { font-size: 13px; color: var(--quiet); }
+
+/* Job cards grid */
+.job-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.job-card {
+  background: var(--card); border-radius: 18px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%;
+}
+.job-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.job-comp { font-size: 13px; font-weight: 600; color: var(--quiet); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-title { font-size: 15.5px; font-weight: 700; line-height: 1.35; margin: 0; }
+.job-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--quiet); }
+.job-sal { font-weight: 700; color: var(--text); }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+}
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.red { background: var(--red-soft); color: var(--red); }
+.badge.gray { background: var(--fill); color: var(--quiet); }
+.bm-btn {
+  width: 36px; height: 36px; border-radius: 999px;
+  display: grid; place-items: center; color: var(--faint); flex-shrink: 0;
+}
+.bm-btn.saved { color: var(--accent); }
+
+/* Segmented control */
+.seg {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  background: var(--fill); padding: 4px; border-radius: 14px; margin-bottom: 12px;
+}
+.seg.two { grid-template-columns: repeat(2, 1fr); }
+.seg-btn {
+  min-height: 44px; padding: 8px 6px; border-radius: 11px;
+  font-size: 13.5px; font-weight: 600; color: var(--quiet); line-height: 1.25;
+}
+.seg-btn.active { background: var(--card); color: var(--text); }
+
+/* HireVisa-style status strip */
+.hv-status {
+  display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px;
+}
+.hv-status-row {
+  background: var(--card); border-radius: 16px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.hv-status-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.hv-pic { width: 38px; height: 38px; padding: 8px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; display: block; }
+.hv-st-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+.hv-st-sub { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+
+/* HireVisa 4-step bar */
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  margin-bottom: 14px;
+}
+.step {
+  background: var(--card); border-radius: 14px; padding: 10px 6px;
+  text-align: center; font-size: 12px; font-weight: 600; color: var(--quiet);
+  min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+}
+.step-num { font-size: 11px; font-weight: 700; color: var(--faint); }
+.step.active { background: var(--key); color: var(--on-key); }
+.step.active .step-num { color: var(--on-key); opacity: .75; }
+.step.done { background: var(--green-soft); color: var(--green); }
+.step.done .step-num { color: var(--green); }
+
+/* Form fields */
+.field { margin-bottom: 14px; }
+.label { display: block; font-size: 13px; font-weight: 600; color: var(--quiet); margin-bottom: 6px; }
+.input, .select {
+  width: 100%; height: 48px; padding: 0 14px; border-radius: var(--r-part);
+  background: var(--fill); color: var(--text); outline: none;
+}
+.input:focus, .select:focus { box-shadow: 0 0 0 2px var(--key); }
+
+/* Check / Upload row */
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-row {
+  background: var(--fill); border-radius: 14px; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px;
+}
+.doc-main { min-width: 0; flex: 1; }
+.doc-name { font-size: 14px; font-weight: 600; }
+.doc-file { font-size: 12px; color: var(--quiet); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-btn {
+  position: relative; overflow: hidden;
+  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 10px;
+  background: var(--card); color: var(--text); font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.upload-btn.ok { background: var(--green-soft); color: var(--green); }
+.upload-btn input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0;
+}
+
+/* Checkbox row */
+.check-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 0; cursor: pointer; min-height: 44px;
+}
+.chk {
+  width: 22px; height: 22px; border-radius: 6px;
+  border: 1.5px solid var(--quiet); flex-shrink: 0; margin-top: 1px;
+  display: grid; place-items: center;
+  background: transparent;
+}
+.chk.checked { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.check-txt { font-size: 14px; line-height: 1.45; }
+.check-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+
+/* Action buttons */
+.btn-row { display: flex; gap: 8px; margin-top: 14px; }
+.btn {
+  flex: 1; height: 50px; border-radius: 14px; padding: 0 18px;
+  font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn.primary { background: var(--key); color: var(--on-key); }
+.btn.ghost { background: var(--fill); color: var(--text); }
+.btn.accent { background: var(--accent); color: #FFFFFF; }
+.btn.block { width: 100%; }
+
+/* Expiry alert box */
+.alert-box {
+  border-radius: 14px; padding: 14px; margin-top: 10px;
+  background: var(--fill); font-size: 13.5px; line-height: 1.45;
+}
+.alert-box.green { background: var(--green-soft); color: var(--green); }
+.alert-box.amber { background: var(--amber-soft); color: var(--amber); }
+.alert-box.red { background: var(--red-soft); color: var(--red); }
+
+/* Price / comparison rows */
+.kv-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; gap: 12px; font-size: 14px; }
+.kv-k { color: var(--quiet); }
+.kv-v { font-weight: 700; text-align: right; }
+
+/* Tracker timeline */
+.tracker { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.tk-row { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.tk-dot { width: 12px; height: 12px; border-radius: 999px; background: var(--fill); flex-shrink: 0; }
+.tk-dot.done { background: var(--green); }
+.tk-dot.now { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.tk-sub { font-size: 12px; color: var(--quiet); margin-left: auto; }
+
+/* LBS Map */
+.map-box { border-radius: 16px; overflow: hidden; background: var(--fill); margin-bottom: 10px; }
+.map-box iframe { width: 100%; height: 240px; border: 0; display: block; }
+.map-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; background: var(--card);
+}
+.map-name { font-size: 14.5px; font-weight: 700; }
+.map-addr { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+.map-link {
+  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 10px;
+  background: var(--fill); font-size: 12.5px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+
+.lbs-card {
+  background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: left; width: 100%;
+}
+.lbs-card.selected { box-shadow: 0 0 0 2px var(--key); }
+.lbs-dist { font-size: 15px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.lbs-info { min-width: 0; flex: 1; }
+.lbs-title { font-size: 14.5px; font-weight: 700; margin: 0 0 3px; }
+.lbs-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+
+/* Bottom nav (mobile) */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: var(--card);
+  padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  box-shadow: 0 -4px 20px rgb(0 0 0 / .06);
+}
+
+/* Track / 3-hour safety location map */
+.track-kpis {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+}
+.track-kpi {
+  background: var(--card); border-radius: 16px; padding: 14px 12px; text-align: center;
+}
+.track-kpi-num { font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.track-kpi-num.green { color: var(--green); }
+.track-kpi-num.amber { color: var(--amber); }
+.track-kpi-num.red { color: var(--red); }
+.track-kpi-lbl { font-size: 12px; color: var(--quiet); margin-top: 4px; font-weight: 600; }
+
+.overview-card {
+  background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+}
+.overview-svg {
+  width: 100%; height: auto; display: block; border-radius: 12px;
+  background: #EFF3F8;
+}
+@media (prefers-color-scheme: dark) {
+  .overview-svg { background: #161B24; }
+}
+.ov-legend {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+  font-size: 12px; color: var(--quiet); align-items: center;
+}
+.ov-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+.member-card {
+  background: var(--card); border-radius: 16px; padding: 14px 15px; margin-bottom: 8px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  width: 100%; text-align: left;
+}
+.member-card.selected { box-shadow: 0 0 0 2px var(--key); }
+.member-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.member-sub { font-size: 12.5px; color: var(--quiet); margin-top: 3px; line-height: 1.4; }
+.member-right { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.member-ago { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+
+.log-list { display: flex; flex-direction: column; gap: 8px; }
+.log-row {
+  background: var(--fill); border-radius: 12px; padding: 10px 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  font-size: 12.5px; line-height: 1.4;
+}
+.log-time { color: var(--faint); white-space: nowrap; font-size: 11.5px; flex-shrink: 0; }
+.del-link {
+  font-size: 12px; color: var(--red); font-weight: 600; padding: 4px 8px;
+  border-radius: 8px; background: var(--red-soft);
+}
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
+  transform: translateX(-50%); background: var(--key); color: var(--on-key);
+  padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  z-index: 90; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+  transition: opacity 180ms ease; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; }
+.nav-btn {
+  min-height: 50px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11.5px; font-weight: 600; color: var(--quiet);
+}
+.nav-btn.active { color: var(--text); }
+
+/* Sheet modal */
+.backdrop {
+  position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / .45);
+  display: none; align-items: flex-end; justify-content: center;
+}
+.backdrop.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+  background: var(--card); border-radius: 24px 24px 0 0;
+  padding: 20px 20px calc(env(safe-area-inset-bottom) + 22px);
+  box-shadow: var(--shadow);
+}
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.sheet-close {
+  width: 36px; height: 36px; border-radius: 999px; background: var(--fill);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+
+.demo-note {
+  text-align: center; font-size: 12px; color: var(--faint);
+  padding: 16px 8px 4px; line-height: 1.45;
+}
+.empty { text-align: center; padding: 36px 16px; color: var(--quiet); font-size: 14px; }
+
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.res-opt {
+  min-height: 46px; padding: 10px 12px; border-radius: 12px;
+  background: var(--fill); font-size: 13px; font-weight: 600; color: var(--quiet);
+  text-align: center;
+}
+.res-opt.active { background: var(--key); color: var(--on-key); }
+
+@media (min-width: 760px) {
+  body { padding-bottom: 40px; }
+  .bottom-nav { display: none; }
+  .top-tabs { display: flex; }
+  .job-grid { grid-template-columns: repeat(2, 1fr); }
+  .hv-status { grid-template-columns: repeat(3, 1fr); }
+  .backdrop { align-items: center; }
+  .sheet { border-radius: 24px; }
+  .lbs-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
+  .track-layout { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px; align-items: start; }
+  .map-box iframe { height: 360px; }
+  .toast { bottom: 28px; }
+}
+
+/* PWA install banner & guidance sheet */
+.install-banner {
+  display: none; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%);
+  color: #FFFFFF; border-radius: 16px; padding: 10px 10px 10px 14px; margin: 0 0 12px;
+}
+.install-banner.show { display: flex; }
+.install-banner-txt { flex: 1; min-width: 0; font-size: 12px; line-height: 1.35; color: rgb(255 255 255 / .82); }
+.install-banner-txt strong { display: block; font-size: 13.5px; font-weight: 700; color: #FFFFFF; }
+.install-btn {
+  flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 999px;
+  background: #C9A227; color: #10203A; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.install-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.install-steps li {
+  display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45;
+  color: var(--text); background: var(--fill); border-radius: 12px; padding: 10px 12px;
+}
+.install-steps .step-no {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+  background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">NFIU</span>
+      <span class="brand-sub" data-i18n="brandSub">전국외국인산업노동조합</span>
+    </div>
+    <nav class="top-tabs" aria-label="Primary">
+      <button class="top-tab active" data-tab="jobs">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span data-i18n="tabJobs">채용</span>
+      </button>
+      <button class="top-tab" data-tab="visa">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span data-i18n="tabVisa">비자 무료</span>
+      </button>
+      <button class="top-tab" data-tab="lbs">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="tabLbs">내 주변</span>
+      </button>
+      <button class="top-tab" data-tab="track">
+        <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        <span data-i18n="tabTrack">위치 확인</span>
+      </button>
+    </nav>
+    <div class="lang-row" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="ko">KO</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="vi">VI</button>
+      <button class="lang-btn" data-lang="zh">ZH</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PWA install banner -->
+  <div class="install-banner" id="install-banner">
+    <div class="install-banner-txt"><strong>홈 화면에 앱으로 설치</strong>한 번 누르면 앱처럼 바로 열려요</div>
+    <button type="button" class="install-btn" id="btn-install">
+      <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>앱 설치</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: JOBS (Jobploy-style) -->
+  <section id="view-jobs" class="view active">
+    <div class="hero">
+      <h1 class="hero-title" data-i18n="heroTitle">외국인 취업과 비자 무료, 한 번에</h1>
+      <p class="hero-sub" data-i18n="heroSub">잡플로이 경기도 실측 데이터 기준 · 2026-12-25</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-num" id="stat-companies">1,899<span class="hero-unit">곳</span></div>
+          <div class="hero-lbl" data-i18n="statComp">경기도 구인 업체</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-num" id="stat-postings">2,251<span class="hero-unit">건</span></div>
+          <div class="hero-lbl" data-i18n="statPost">실시간 공고</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-num" id="stat-visa">11<span class="hero-unit">건</span></div>
+          <div class="hero-lbl" data-i18n="statVisa">E-7 비자 지원</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <svg class="glyph sm" style="color:var(--faint)" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="job-search" type="search" placeholder="회사명, 직무, 지역 검색" data-i18n-ph="searchPh">
+    </div>
+
+    <div class="chip-strip" id="quick-filters">
+      <button class="chip active" data-qf="all" data-i18n="fAll">전체</button>
+      <button class="chip" data-qf="visa" data-i18n="fVisa">비자지원(E-7)</button>
+      <button class="chip" data-qf="pick" data-i18n="fPick">추천(PICK)</button>
+      <button class="chip" data-qf="depop" data-i18n="fDepop">E74R 대상지역</button>
+      <button class="chip" data-qf="saved" data-i18n="fSaved">저장한 공고</button>
+    </div>
+
+    <div class="chip-strip" id="city-filters"></div>
+
+    <div class="section-head">
+      <h2 class="section-title" id="jobs-heading" data-i18n="jobsHeading">경기도 채용 공고</h2>
+      <span class="section-meta" id="jobs-count"></span>
+    </div>
+
+    <div class="job-grid" id="job-list"></div>
+    <p class="demo-note" data-i18n="jobsNote">대표 149건(비자지원·추천 전수 + 주요 시별 최신 공고) 표시 · 전체 2,251건은 잡플로이 원문과 연동</p>
+  </section>
+
+  <!-- TAB 2: FREE VISA (HireVisa-style ultra-clean 4-step wizard) -->
+  <section id="view-visa" class="view">
+    <div class="seg" role="tablist">
+      <button class="seg-btn active" data-vtype="work" data-i18n="vWork">일반·취업<br>비자 무료</button>
+      <button class="seg-btn" data-vtype="seasonal" data-i18n="vSeasonal">계절제(E-8)<br>비자 무료</button>
+      <button class="seg-btn" data-vtype="student" data-i18n="vStudent">유학생(D-2·D-4)<br>비자 무료</button>
+    </div>
+
+    <!-- HireVisa-style top status summary -->
+    <div class="hv-status">
+      <div class="hv-status-row">
+        <div class="hv-status-left">
+          <svg class="hv-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="9.5" r="2.6"/><path d="M8.2 16.8c.8-1.5 2.2-2.3 3.8-2.3s3 .8 3.8 2.3"/><path d="M8.5 19.5h7"/></svg>
+          <div>
+            <div class="hv-st-title" id="hv-st1-title">신규 외국인등록</div>
+            <div class="hv-st-sub" id="hv-st1-sub">여권 사진만으로 간편 접수</div>
+          </div>
+        </div>
+        <span class="badge blue" data-i18n="stReady">신청 가능</span>
+      </div>
+      <div class="hv-status-row">
+        <div class="hv-status-left">
+          <svg class="hv-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><polyline points="14 2.5 14 8 19.5 8"/><circle cx="12" cy="12.6" r="2.2"/><path d="M10.7 14.5 10.2 18.6l1.8-.9 1.8.9-.5-4.1"/></svg>
+          <div>
+            <div class="hv-st-title" data-i18n="stExt">체류기간 연장</div>
+            <div class="hv-st-sub" id="hv-expiry-summary">만료일 입력 시 D-30 알림</div>
+          </div>
+        </div>
+        <span class="badge gray" id="hv-expiry-badge">미등록</span>
+      </div>
+      <div class="hv-status-row">
+        <div class="hv-status-left">
+          <svg class="hv-pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+          <div>
+            <div class="hv-st-title" data-i18n="stFee">행정 대행 비용</div>
+            <div class="hv-st-sub" data-i18n="stFeeSub">조합원 비자 무료 · 상해보험 포함</div>
+          </div>
+        </div>
+        <span class="badge green">0원</span>
+      </div>
+    </div>
+
+    <!-- HireVisa exact 4-step bar -->
+    <div class="steps" id="step-bar">
+      <button class="step active" data-step="1"><span class="step-num">STEP 01</span><span data-i18n="s1">여권</span></button>
+      <button class="step" data-step="2"><span class="step-num">STEP 02</span><span data-i18n="s2">서류</span></button>
+      <button class="step" data-step="3"><span class="step-num">STEP 03</span><span data-i18n="s3">확인</span></button>
+      <button class="step" data-step="4"><span class="step-num">STEP 04</span><span data-i18n="s4">완료</span></button>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="card visa-panel" data-panel="1">
+      <h2 class="section-title" style="margin-bottom:12px" id="v-p1-title">여권 사진과 기본 정보</h2>
+
+      <div class="field">
+        <span class="label" id="v-service-lbl">신청 종류</span>
+        <div class="res-grid" id="v-service-opts"></div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-i18n="lblPassport">여권 사진 (유효기간 6개월 이상)</span>
+        <div class="doc-row">
+          <div class="doc-main">
+            <div class="doc-name" data-i18n="docPassport">여권 인적사항면</div>
+            <div class="doc-file" id="file-passport">선택된 파일 없음</div>
+          </div>
+          <label class="upload-btn" id="up-passport">
+            <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="btnUpload">올리기</span>
+            <input type="file" accept="image/*,.pdf" data-doc="passport">
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="v-name" data-i18n="lblName">여권 영문 성명</label>
+        <input class="input" id="v-name" type="text" placeholder="예: NGUYEN VAN A">
+      </div>
+
+      <div class="field">
+        <label class="label" for="v-phone" data-i18n="lblPhone">휴대폰 번호</label>
+        <input class="input" id="v-phone" type="tel" placeholder="010-0000-0000">
+      </div>
+
+      <div class="field">
+        <label class="label" for="v-expiry" data-i18n="lblExpiry">현재 체류 만료일 (D-30 알림 자동 계산)</label>
+        <input class="input" id="v-expiry" type="date">
+        <div id="expiry-alert"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="to-step-2" data-i18n="nextDocs">다음: 서류 제출</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card visa-panel" data-panel="2" style="display:none">
+      <h2 class="section-title" style="margin-bottom:12px" id="v-p2-title">필수 서류 올리기</h2>
+
+      <div id="v-subopt-wrap" class="field"></div>
+      <div class="doc-list" id="v-doc-list"></div>
+
+      <div class="btn-row">
+        <button class="btn ghost" data-go="1" data-i18n="prev">이전</button>
+        <button class="btn primary" data-go="3" data-i18n="nextConfirm">다음: 신청 확인</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card visa-panel" data-panel="3" style="display:none">
+      <h2 class="section-title" style="margin-bottom:12px" data-i18n="p3Title">무료 신청 확인</h2>
+
+      <div class="kv-row"><span class="kv-k" data-i18n="kType">신청 구분</span><span class="kv-v" id="cf-type"></span></div>
+      <div class="kv-row"><span class="kv-k" data-i18n="kPlan">조합비 선택</span><span class="kv-v">
+        <select class="select" id="v-plan" style="height:38px;width:auto;padding:0 10px;font-size:13.5px">
+          <option value="month">월 4,900원</option>
+          <option value="year">연 55,960원 (5% 할인)</option>
+        </select>
+      </span></div>
+      <div class="kv-row"><span class="kv-k" data-i18n="kFee">비자 행정 대행비</span><span class="kv-v" style="color:var(--green)">무료 (0원)</span></div>
+      <div class="kv-row"><span class="kv-k" data-i18n="kIns">상해보험 자동등록</span><span class="kv-v" data-i18n="vIncl">포함</span></div>
+      <div class="kv-row"><span class="kv-k" data-i18n="kDocs">서류 준비</span><span class="kv-v" id="cf-docs">0 / 0</span></div>
+
+      <div style="margin-top:8px">
+        <div class="check-row" id="c-loc">
+          <span class="chk" id="chk-loc"></span>
+          <div class="check-txt">
+            <span data-i18n="agreeLoc">[필수] 위치정보·푸시 알림 동의</span>
+            <div class="check-sub" data-i18n="agreeLocSub">가까운 출입국·지부 안내 및 만료 D-30 알림 발송</div>
+          </div>
+        </div>
+        <div class="check-row" id="c-rights" style="display:none">
+          <span class="chk" id="chk-rights"></span>
+          <div class="check-txt">
+            <strong>[필수] 인권보호 동의</strong>
+            <div class="check-sub">사망, 긴급 상황 시 나를 보호하고 최소한의 인권을 보호하고자 합니다.</div>
+          </div>
+        </div>
+        <div class="check-row" id="c-terms">
+          <span class="chk" id="chk-terms"></span>
+          <div class="check-txt" data-i18n="agreeTerms">[필수] 조합원 가입 및 비자 무료 대행 신청 동의</div>
+        </div>
+      </div>
+
+      <div id="submit-err" class="alert-box red" style="display:none"></div>
+
+      <div class="btn-row">
+        <button class="btn ghost" data-go="2" data-i18n="prev">이전</button>
+        <button class="btn primary" id="btn-submit-visa" data-i18n="btnSubmit">무료 신청 완료하기</button>
+      </div>
+    </div>
+
+    <!-- Step 4 (HireVisa status tracker) -->
+    <div class="card visa-panel" data-panel="4" style="display:none">
+      <span class="badge green" style="margin-bottom:10px" data-i18n="doneBadge">신청 접수 완료 (데모)</span>
+      <h2 class="section-title" style="font-size:20px;margin-bottom:6px" id="done-title">서류 검토가 시작됩니다</h2>
+      <p style="font-size:13.5px;color:var(--quiet);margin:0 0 12px" id="done-meta"></p>
+
+      <div class="tracker">
+        <div class="tk-row"><span class="tk-dot done"></span><span data-i18n="tk1">신청 접수 완료</span><span class="tk-sub" data-i18n="tkNow">방금</span></div>
+        <div class="tk-row"><span class="tk-dot now"></span><span data-i18n="tk2">서류 검토 중</span><span class="tk-sub" data-i18n="tkWait">진행 중</span></div>
+        <div class="tk-row"><span class="tk-dot"></span><span data-i18n="tk3">보완 요청 (필요 시)</span><span class="tk-sub">—</span></div>
+        <div class="tk-row"><span class="tk-dot"></span><span data-i18n="tk4">출입국 접수 대기</span><span class="tk-sub">—</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn ghost" data-go="1" data-i18n="btnEdit">내용 수정</button>
+        <button class="btn accent" id="btn-go-lbs" data-i18n="btnNearOffice">가까운 출입국 보기</button>
+      </div>
+    </div>
+
+    <p class="demo-note" data-i18n="visaNote">하이어다이버시티 신청 흐름 참조 · 데모 화면으로 실제 접수·결제·푸시 발송은 서버 연동 후 동작합니다.</p>
+  </section>
+
+  <!-- TAB 3: LBS (Location-Based Service) -->
+  <section id="view-lbs" class="view">
+    <div class="card" style="padding:14px">
+      <button class="btn primary block" id="btn-geoloc">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="btnGeo">내 현재 위치로 가까운 곳 찾기</span>
+      </button>
+      <div id="geo-status" style="font-size:12.5px;color:var(--quiet);margin-top:8px;text-align:center" data-i18n="geoIdle">위치 권한을 허용하거나 아래 기준 지역을 선택하세요.</div>
+      <div class="chip-strip" id="lbs-ref-chips" style="margin-top:10px;padding-bottom:0"></div>
+    </div>
+
+    <div class="lbs-layout">
+      <div>
+        <div class="map-box">
+          <iframe id="lbs-map" src="https://maps.google.com/maps?q=37.250975,127.076752&amp;z=13&amp;output=embed" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-foot">
+            <div style="min-width:0">
+              <div class="map-name" id="map-name">수원 출입국·외국인청</div>
+              <div class="map-addr" id="map-addr">경기도 수원시 영통구 반달로 39</div>
+            </div>
+            <a class="map-link" id="map-link" href="https://maps.google.com/?cid=322117187296725547" target="_blank" rel="noopener">
+              <span data-i18n="openMap">지도 열기</span>
+              <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="seg two">
+          <button class="seg-btn active" data-lmode="offices" data-i18n="lOffices">출입국·외국인청</button>
+          <button class="seg-btn" data-lmode="cities" data-i18n="lCities">가까운 구인 지역</button>
+        </div>
+        <div id="lbs-list"></div>
+      </div>
+    </div>
+
+    <p class="demo-note" data-i18n="lbsNote">출입국·시청 좌표는 실제 지도 데이터 기준 · 직선거리(km) 표시</p>
+  </section>
+
+  <!-- TAB 4: 3-HOUR SAFETY LOCATION MAP (Google Maps + Overview + Consent Check-in) -->
+  <section id="view-track" class="view">
+    <div class="track-kpis">
+      <div class="track-kpi">
+        <div class="track-kpi-num" id="tk-total">0</div>
+        <div class="track-kpi-lbl" data-i18n="tkTotal">전체 인원</div>
+      </div>
+      <div class="track-kpi">
+        <div class="track-kpi-num green" id="tk-ok">0</div>
+        <div class="track-kpi-lbl" data-i18n="tkOk">정상 (3h 내)</div>
+      </div>
+      <div class="track-kpi">
+        <div class="track-kpi-num red" id="tk-warn">0</div>
+        <div class="track-kpi-lbl" data-i18n="tkWarn">확인 필요</div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin:0 0 12px">
+      <button class="btn primary" id="btn-open-checkin" style="flex:1.5" data-i18n="btnCheckin">+ 내 위치 보고하기</button>
+      <button class="btn ghost" id="btn-track-refresh" style="flex:.8" data-i18n="btnRefresh">새로고침</button>
+    </div>
+
+    <div class="chip-strip" id="track-filters">
+      <button class="chip active" data-tf="all" data-i18n="fAll">전체</button>
+      <button class="chip" data-tf="student" data-i18n="tfStudent">유학생</button>
+      <button class="chip" data-tf="seasonal" data-i18n="tfSeasonal">계절제</button>
+      <button class="chip" data-tf="warn" data-i18n="tfWarn">확인 필요 (&gt;3h)</button>
+    </div>
+
+    <div class="track-layout">
+      <div>
+        <!-- Real Google Maps pin for selected member -->
+        <div class="map-box">
+          <iframe id="track-map" src="https://maps.google.com/maps?q=37.265790,127.000095&amp;z=14&amp;output=embed" title="Google Map Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-foot" style="flex-direction:column;align-items:stretch;gap:10px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+              <div style="min-width:0">
+                <div class="map-name" id="tm-name">선택된 인원 없음</div>
+                <div class="map-addr" id="tm-addr">아래 목록 또는 분포 지도의 점을 눌러 주세요</div>
+              </div>
+              <a class="map-link" id="tm-link" href="https://maps.google.com/?q=37.265790,127.000095" target="_blank" rel="noopener">
+                <span data-i18n="openGmap">구글 맵 열기</span>
+                <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <div id="tm-meta" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--quiet)"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost" id="btn-remind-one" style="height:40px;font-size:13px;padding:0 12px" data-i18n="btnRemindOne">푸시·메일 확인 요청 (기록)</button>
+              <button class="del-link" id="btn-del-one" style="height:40px;padding:0 12px;display:none">삭제</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-pin overview map of Gyeonggi-do -->
+        <div class="overview-card">
+          <div class="section-head" style="margin:0 0 8px">
+            <h3 class="section-title" style="font-size:14.5px" data-i18n="ovTitle">전체 분포 지도 (점 탭 → 구글 맵 이동)</h3>
+            <span class="section-meta" style="font-size:12px" data-i18n="ovInterval">3시간 간격 점검</span>
+          </div>
+          <svg id="overview-svg" class="overview-svg" viewBox="0 0 360 290" role="img" aria-label="경기도 위치 분포 지도"></svg>
+          <div class="ov-legend">
+            <span><i class="ov-dot" style="background:#0F7B45"></i><span data-i18n="lgOk">정상 (3h 내)</span></span>
+            <span><i class="ov-dot" style="background:#D97706"></i><span data-i18n="lgLate">지연 (3~6h)</span></span>
+            <span><i class="ov-dot" style="background:#C62828"></i><span data-i18n="lgMiss">미응답·도움</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-top:2px">
+          <h2 class="section-title" data-i18n="listTitle">3시간 위치 보고 현황</h2>
+          <span class="section-meta" id="track-count">0명</span>
+        </div>
+        <div id="track-list"></div>
+
+        <div class="btn-row" style="margin:10px 0 16px">
+          <button class="btn ghost" id="btn-remind-warn" style="height:42px;font-size:13px" data-i18n="btnRemindAll">미응답 일괄 요청</button>
+          <a class="btn ghost" id="btn-export-csv" href="#" download="nfiu_location_status.csv" style="height:42px;font-size:13px;flex:.75" data-i18n="btnCsv">CSV 저장</a>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div class="section-head" style="margin:0 0 8px">
+            <h3 class="section-title" style="font-size:14.5px" data-i18n="logTitle">최근 보고 · 푸시/메일 요청 로그</h3>
+            <span class="section-meta" style="font-size:12px" id="log-count">0건</span>
+          </div>
+          <div class="log-list" id="track-logs"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-note" data-i18n="trackNote">현재는 웹앱 체험·시범 버전으로 보고 기록이 이 기기에 저장됩니다. 여러 기기 실시간 공유와 실제 3시간 자동 백그라운드 GPS·푸시 메일 발송은 전용 서버 연동 후 동작합니다.</p>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" aria-label="Bottom navigation">
+  <button class="nav-btn active" data-tab="jobs">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    <span data-i18n="tabJobs">채용</span>
+  </button>
+  <button class="nav-btn" data-tab="visa">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span data-i18n="tabVisa">비자 무료</span>
+  </button>
+  <button class="nav-btn" data-tab="lbs">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span data-i18n="tabLbs">내 주변</span>
+  </button>
+  <button class="nav-btn" data-tab="track">
+    <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+    <span data-i18n="tabTrack">위치 확인</span>
+  </button>
+</nav>
+
+<!-- Job detail bottom sheet -->
+<div class="backdrop" id="job-sheet">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div style="min-width:0">
+        <div class="job-comp" id="sh-comp"></div>
+        <h2 class="section-title" style="font-size:18px;margin-top:4px;line-height:1.3" id="sh-title"></h2>
+      </div>
+      <button class="sheet-close" id="sh-close" aria-label="닫기">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="badges" id="sh-badges" style="margin-bottom:12px"></div>
+    <div class="kv-row"><span class="kv-k" data-i18n="kLoc">근무지</span><span class="kv-v" id="sh-loc"></span></div>
+    <div class="kv-row"><span class="kv-k" data-i18n="kInd">직무/업종</span><span class="kv-v" id="sh-ind"></span></div>
+    <div class="kv-row"><span class="kv-k" data-i18n="kSal">급여</span><span class="kv-v" id="sh-sal"></span></div>
+    <div class="kv-row"><span class="kv-k" data-i18n="kDl">마감</span><span class="kv-v" id="sh-dl"></span></div>
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn ghost" id="sh-url" href="https://www.jobploy.kr/ko/recruit/category/gyeonggi" target="_blank" rel="noopener" data-i18n="btnOrig">잡플로이 원문</a>
+      <button class="btn primary" id="sh-visa" data-i18n="btnGoVisa">비자 무료 신청</button>
+    </div>
+  </div>
+</div>
+
+<!-- Consent-based Location Check-in Sheet -->
+<div class="backdrop" id="checkin-sheet">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div>
+        <h2 class="section-title" style="font-size:18px" data-i18n="ciTitle">위치 보고 (동의 기반)</h2>
+        <div style="font-size:12.5px;color:var(--quiet);margin-top:3px" data-i18n="ciSub">3시간 간격 안전 확인용 · 구글 맵에 즉시 표시됩니다</div>
+      </div>
+      <button class="sheet-close" id="ci-close" aria-label="닫기">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="seg two">
+      <button type="button" class="seg-btn active" data-cigroup="student" data-i18n="ciStudent">유학생 (D-2·D-4)</button>
+      <button type="button" class="seg-btn" data-cigroup="seasonal" data-i18n="ciSeasonal">계절제 근로자 (E-8)</button>
+    </div>
+
+    <div class="field">
+      <label class="label" for="ci-name" data-i18n="ciName">성명 (필수)</label>
+      <input class="input" id="ci-name" type="text" placeholder="예: NGUYEN VAN A">
+    </div>
+
+    <div class="field">
+      <label class="label" for="ci-email" data-i18n="ciEmail">푸시·메일 수신 이메일 (선택)</label>
+      <input class="input" id="ci-email" type="email" placeholder="example@mail.com">
+    </div>
+
+    <div class="field">
+      <span class="label" data-i18n="ciStatus">현재 상태</span>
+      <div class="seg two" style="margin-bottom:0">
+        <button type="button" class="seg-btn active" data-cistatus="safe" data-i18n="ciSafe">안전 · 이상 없음</button>
+        <button type="button" class="seg-btn" data-cistatus="help" style="color:var(--red)" data-i18n="ciHelp">긴급 · 도움 필요</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" data-i18n="ciLocLbl">위치 선택 또는 현재 GPS</span>
+      <button type="button" class="btn ghost block" id="ci-gps-btn" style="height:44px;margin-bottom:8px;font-size:13.5px" data-i18n="ciGps">내 현재 위치 가져오기</button>
+      <select class="select" id="ci-city"></select>
+      <div id="ci-coord-info" style="font-size:12px;color:var(--quiet);margin-top:6px"></div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="ci-note" data-i18n="ciNote">메모 (선택)</label>
+      <input class="input" id="ci-note" type="text" placeholder="예: 기숙사 도착 / 농장 근무 중">
+    </div>
+
+    <div class="check-row" id="ci-consent-row">
+      <span class="chk" id="ci-chk-consent"></span>
+      <div class="check-txt">
+        <strong data-i18n="ciConsent">[필수] 위치정보 제공 및 3시간 간격 확인 동의</strong>
+        <div class="check-sub" data-i18n="ciConsentSub">긴급·사망 상황 시 본인 보호 및 최소한의 인권 보호 목적 · 언제든 삭제 요청 가능</div>
+      </div>
+    </div>
+
+    <div id="ci-err" class="alert-box red" style="display:none;margin-top:4px"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn ghost" id="ci-cancel" data-i18n="ciCancel">취소</button>
+      <button type="button" class="btn primary" id="ci-submit" data-i18n="ciSubmit">위치 보고 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- PWA install guidance sheet -->
+<div class="backdrop" id="install-sheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+    <div class="sheet-head">
+      <div>
+        <h2 class="section-title" id="install-sheet-title" style="font-size:18px">홈 화면에 앱으로 설치</h2>
+        <div style="font-size:12.5px;color:var(--quiet);margin-top:3px">안드로이드 크롬에서 두 단계면 끝나요</div>
+      </div>
+      <button class="sheet-close" id="install-close" aria-label="닫기">
+        <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ul class="install-steps">
+      <li><span class="step-no">1</span><span>크롬 오른쪽 위 <strong>⋮</strong> 메뉴를 누릅니다.</span></li>
+      <li><span class="step-no">2</span><span><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누르고 <strong>설치</strong>를 선택합니다.</span></li>
+    </ul>
+    <div style="font-size:12.5px;color:var(--quiet);margin-top:10px;line-height:1.5">아이폰 사파리는 아래 <strong>공유</strong> 버튼 → <strong>홈 화면에 추가</strong>를 누르면 됩니다.</div>
+    <div class="btn-row" style="margin-top:14px">
+      <button type="button" class="btn primary block" id="install-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function() {
+  const D = window.NFIU_DATA;
+
+  // --- i18n ---
+  const I18N = {
+    ko: {
+      brandSub: "전국외국인산업노동조합",
+      tabJobs: "채용", tabVisa: "비자 무료", tabLbs: "내 주변",
+      heroTitle: "외국인 취업과 비자 무료, 한 번에",
+      heroSub: "잡플로이 경기도 실측 데이터 기준 · " + D.asOf,
+      statComp: "경기도 구인 업체", statPost: "실시간 공고", statVisa: "E-7 비자 지원",
+      searchPh: "회사명, 직무, 지역 검색",
+      fAll: "전체", fVisa: "비자지원(E-7)", fPick: "추천(PICK)", fDepop: "E74R 대상지역", fSaved: "저장한 공고",
+      jobsHeading: "경기도 채용 공고",
+      jobsNote: "대표 " + D.jobs.length + "건(비자지원·추천 전수 + 주요 시별 최신 공고) 표시 · 전체 2,251건은 잡플로이 원문과 연동",
+      vWork: "일반·취업<br>비자 무료", vSeasonal: "계절제(E-8)<br>비자 무료", vStudent: "유학생(D-2·D-4)<br>비자 무료",
+      stReady: "신청 가능", stExt: "체류기간 연장", stFee: "행정 대행 비용", stFeeSub: "조합원 비자 무료 · 상해보험 포함",
+      s1: "여권", s2: "서류", s3: "확인", s4: "완료",
+      lblPassport: "여권 사진 (유효기간 6개월 이상)", docPassport: "여권 인적사항면", btnUpload: "올리기",
+      lblName: "여권 영문 성명", lblPhone: "휴대폰 번호", lblExpiry: "현재 체류 만료일 (D-30 알림 자동 계산)",
+      nextDocs: "다음: 서류 제출", prev: "이전", nextConfirm: "다음: 신청 확인",
+      p3Title: "무료 신청 확인", kType: "신청 구분", kPlan: "조합비 선택", kFee: "비자 행정 대행비",
+      kIns: "상해보험 자동등록", vIncl: "포함", kDocs: "서류 준비",
+      agreeLoc: "[필수] 위치정보·푸시 알림 동의", agreeLocSub: "가까운 출입국·지부 안내 및 만료 D-30 알림 발송",
+      agreeTerms: "[필수] 조합원 가입 및 비자 무료 대행 신청 동의",
+      btnSubmit: "무료 신청 완료하기",
+      doneBadge: "신청 접수 완료 (데모)", tk1: "신청 접수 완료", tkNow: "방금",
+      tk2: "서류 검토 중", tkWait: "진행 중", tk3: "보완 요청 (필요 시)", tk4: "출입국 접수 대기",
+      btnEdit: "내용 수정", btnNearOffice: "가까운 출입국 보기",
+      visaNote: "하이어다이버시티 신청 흐름 참조 · 데모 화면으로 실제 접수·결제·푸시 발송은 서버 연동 후 동작합니다.",
+      btnGeo: "내 현재 위치로 가까운 곳 찾기", geoIdle: "위치 권한을 허용하거나 아래 기준 지역을 선택하세요.",
+      openMap: "지도 열기", lOffices: "출입국·외국인청", lCities: "가까운 구인 지역",
+      lbsNote: "출입국·시청 좌표는 실제 지도 데이터 기준 · 직선거리(km) 표시",
+      kLoc: "근무지", kInd: "직무/업종", kSal: "급여", kDl: "마감",
+      btnOrig: "잡플로이 원문", btnGoVisa: "비자 무료 신청",
+      tabTrack: "위치 확인", tkTotal: "전체 인원", tkOk: "정상 (3h 내)", tkWarn: "확인 필요",
+      btnCheckin: "+ 내 위치 보고하기", btnRefresh: "새로고침",
+      tfStudent: "유학생", tfSeasonal: "계절제", tfWarn: "확인 필요 (>3h)",
+      openGmap: "구글 맵 열기", btnRemindOne: "푸시·메일 확인 요청 (기록)",
+      ovTitle: "전체 분포 지도 (점 탭 → 구글 맵 이동)", ovInterval: "3시간 간격 점검",
+      lgOk: "정상 (3h 내)", lgLate: "지연 (3~6h)", lgMiss: "미응답·도움",
+      listTitle: "3시간 위치 보고 현황", btnRemindAll: "미응답 일괄 요청", btnCsv: "CSV 저장",
+      logTitle: "최근 보고 · 푸시/메일 요청 로그",
+      trackNote: "현재는 웹앱 체험·시범 버전으로 보고 기록이 이 기기에 저장됩니다. 여러 기기 실시간 공유와 실제 3시간 자동 백그라운드 GPS·푸시 메일 발송은 전용 서버 연동 후 동작합니다.",
+      ciTitle: "위치 보고 (동의 기반)", ciSub: "3시간 간격 안전 확인용 · 구글 맵에 즉시 표시됩니다",
+      ciStudent: "유학생 (D-2·D-4)", ciSeasonal: "계절제 근로자 (E-8)",
+      ciName: "성명 (필수)", ciEmail: "푸시·메일 수신 이메일 (선택)", ciStatus: "현재 상태",
+      ciSafe: "안전 · 이상 없음", ciHelp: "긴급 · 도움 필요", ciLocLbl: "위치 선택 또는 현재 GPS",
+      ciGps: "내 현재 위치 가져오기", ciNote: "메모 (선택)",
+      ciConsent: "[필수] 위치정보 제공 및 3시간 간격 확인 동의",
+      ciConsentSub: "긴급·사망 상황 시 본인 보호 및 최소한의 인권 보호 목적 · 언제든 삭제 요청 가능",
+      ciCancel: "취소", ciSubmit: "위치 보고 저장"
+    },
+    en: {
+      brandSub: "National Foreign Industrial Union",
+      tabJobs: "Jobs", tabVisa: "Free Visa", tabLbs: "Nearby",
+      heroTitle: "Jobs & Free Visa in One Place",
+      heroSub: "Live Jobploy Gyeonggi data · " + D.asOf,
+      statComp: "Hiring companies", statPost: "Active jobs", statVisa: "E-7 Visa support",
+      searchPh: "Search company, job, city",
+      fAll: "All", fVisa: "Visa (E-7)", fPick: "PICK", fDepop: "E74R Area", fSaved: "Saved",
+      jobsHeading: "Gyeonggi Jobs",
+      jobsNote: "Showing " + D.jobs.length + " curated listings from 2,251 active Gyeonggi posts on Jobploy",
+      vWork: "Work Visa<br>Free", vSeasonal: "Seasonal (E-8)<br>Free", vStudent: "Student (D-2·D-4)<br>Free",
+      stReady: "Ready", stExt: "Stay Extension", stFee: "Agency Fee", stFeeSub: "Free for union members · Insurance incl.",
+      s1: "Passport", s2: "Docs", s3: "Confirm", s4: "Done",
+      lblPassport: "Passport Photo (6+ months valid)", docPassport: "Passport bio page", btnUpload: "Upload",
+      lblName: "Full name (as in passport)", lblPhone: "Mobile number", lblExpiry: "Visa expiry date (D-30 alert)",
+      nextDocs: "Next: Upload docs", prev: "Back", nextConfirm: "Next: Confirm",
+      p3Title: "Confirm Free Application", kType: "Type", kPlan: "Membership fee", kFee: "Visa agency fee",
+      kIns: "Accident insurance", vIncl: "Included", kDocs: "Documents",
+      agreeLoc: "[Required] Location & push alerts", agreeLocSub: "Nearby office guide & D-30 expiry reminders",
+      agreeTerms: "[Required] Union membership & free visa consent",
+      btnSubmit: "Complete Free Application",
+      doneBadge: "Submitted (Demo)", tk1: "Application received", tkNow: "Now",
+      tk2: "Under review", tkWait: "Active", tk3: "Supplement (if needed)", tk4: "Awaiting immigration filing",
+      btnEdit: "Edit", btnNearOffice: "Nearest Office",
+      visaNote: "Modeled after HireVisa 4-step flow · Demo only (no live filing, billing, or push).",
+      btnGeo: "Use My Current Location", geoIdle: "Allow location or pick a city below.",
+      openMap: "Open Map", lOffices: "Immigration Offices", lCities: "Nearby Job Hubs",
+      lbsNote: "Verified coordinates · Straight-line distance (km)",
+      kLoc: "Location", kInd: "Category", kSal: "Pay", kDl: "Deadline",
+      btnOrig: "View on Jobploy", btnGoVisa: "Apply Free Visa",
+      tabTrack: "Locations", tkTotal: "Total", tkOk: "OK (≤3h)", tkWarn: "Check needed",
+      btnCheckin: "+ Report Location", btnRefresh: "Refresh",
+      tfStudent: "Students", tfSeasonal: "Seasonal", tfWarn: "Over 3h",
+      openGmap: "Google Maps", btnRemindOne: "Log Push/Mail Request",
+      ovTitle: "Overview Map (Tap pin → Google Maps)", ovInterval: "Every 3 hours",
+      lgOk: "OK (≤3h)", lgLate: "Late (3–6h)", lgMiss: "Missing / Help",
+      listTitle: "3-Hour Check-In Status", btnRemindAll: "Remind Overdue", btnCsv: "Export CSV",
+      logTitle: "Recent Check-ins & Requests",
+      trackNote: "This is a trial web app; check-in records are saved on this device. Live sharing across devices and automatic 3-hour background GPS / push-mail delivery require a dedicated server.",
+      ciTitle: "Location Check-In (Consent)", ciSub: "3-hour safety check · Shown on Google Maps",
+      ciStudent: "Student (D-2·D-4)", ciSeasonal: "Seasonal (E-8)",
+      ciName: "Name (required)", ciEmail: "Email for push/mail (optional)", ciStatus: "Status",
+      ciSafe: "Safe · OK", ciHelp: "Urgent · Need Help", ciLocLbl: "City or Current GPS",
+      ciGps: "Use Current GPS", ciNote: "Note (optional)",
+      ciConsent: "[Required] Consent to location & 3h safety checks",
+      ciConsentSub: "For emergency & basic human rights protection · Deletable anytime",
+      ciCancel: "Cancel", ciSubmit: "Save Check-In"
+    },
+    vi: {
+      brandSub: "Công đoàn Công nghiệp Nước ngoài",
+      tabJobs: "Việc làm", tabVisa: "Visa miễn phí", tabLbs: "Gần tôi",
+      heroTitle: "Tìm việc & Làm visa miễn phí",
+      heroSub: "Dữ liệu thực tế Jobploy Gyeonggi · " + D.asOf,
+      statComp: "Công ty tuyển", statPost: "Tin tuyển dụng", statVisa: "Hỗ trợ visa E-7",
+      searchPh: "Tìm công ty, ngành, khu vực",
+      fAll: "Tất cả", fVisa: "Hỗ trợ E-7", fPick: "Đề xuất", fDepop: "Khu E74R", fSaved: "Đã lưu",
+      jobsHeading: "Việc làm Gyeonggi",
+      jobsNote: "Hiển thị " + D.jobs.length + " tin tiêu biểu trong 2.251 tin tại Gyeonggi",
+      vWork: "Visa lao động<br>Miễn phí", vSeasonal: "Thời vụ (E-8)<br>Miễn phí", vStudent: "Du học (D-2·D-4)<br>Miễn phí",
+      stReady: "Sẵn sàng", stExt: "Gia hạn lưu trú", stFee: "Phí dịch vụ", stFeeSub: "Miễn phí cho đoàn viên · Có bảo hiểm",
+      s1: "Hộ chiếu", s2: "Hồ sơ", s3: "Xác nhận", s4: "Xong",
+      lblPassport: "Ảnh hộ chiếu (còn hạn 6 tháng)", docPassport: "Trang thông tin hộ chiếu", btnUpload: "Tải lên",
+      lblName: "Họ tên trên hộ chiếu", lblPhone: "Số điện thoại", lblExpiry: "Ngày hết hạn visa (báo trước 30 ngày)",
+      nextDocs: "Tiếp: Nộp hồ sơ", prev: "Quay lại", nextConfirm: "Tiếp: Xác nhận",
+      p3Title: "Xác nhận đăng ký miễn phí", kType: "Loại", kPlan: "Đoàn phí", kFee: "Phí làm visa",
+      kIns: "Bảo hiểm tai nạn", vIncl: "Bao gồm", kDocs: "Hồ sơ",
+      agreeLoc: "[Bắt buộc] Đồng ý vị trí & thông báo", agreeLocSub: "Tìm văn phòng gần nhất & nhắc hạn D-30",
+      agreeTerms: "[Bắt buộc] Đồng ý gia nhập & làm visa miễn phí",
+      btnSubmit: "Hoàn tất đăng ký",
+      doneBadge: "Đã tiếp nhận (Demo)", tk1: "Đã tiếp nhận", tkNow: "Vừa xong",
+      tk2: "Đang kiểm tra hồ sơ", tkWait: "Đang xử lý", tk3: "Bổ sung (nếu cần)", tk4: "Chờ nộp Xuất nhập cảnh",
+      btnEdit: "Chỉnh sửa", btnNearOffice: "Văn phòng gần nhất",
+      visaNote: "Theo quy trình 4 bước HireVisa · Bản demo chưa kết nối máy chủ.",
+      btnGeo: "Tìm theo vị trí hiện tại", geoIdle: "Cho phép vị trí hoặc chọn thành phố bên dưới.",
+      openMap: "Mở bản đồ", lOffices: "Văn phòng XNC", lCities: "Khu việc làm gần",
+      lbsNote: "Tọa độ xác thực · Khoảng cách đường thẳng (km)",
+      kLoc: "Địa điểm", kInd: "Ngành", kSal: "Lương", kDl: "Hạn nộp",
+      btnOrig: "Xem gốc Jobploy", btnGoVisa: "Làm visa miễn phí",
+      tabTrack: "Vị trí", tkTotal: "Tổng", tkOk: "Ổn (≤3h)", tkWarn: "Cần kiểm tra",
+      btnCheckin: "+ Báo vị trí", btnRefresh: "Làm mới",
+      tfStudent: "Du học sinh", tfSeasonal: "Thời vụ", tfWarn: "Quá 3h",
+      openGmap: "Google Maps", btnRemindOne: "Ghi yêu cầu push/mail",
+      ovTitle: "Bản đồ tổng quan (chạm → Google Maps)", ovInterval: "Mỗi 3 giờ",
+      lgOk: "Ổn (≤3h)", lgLate: "Trễ (3–6h)", lgMiss: "Chưa báo / Cần giúp",
+      listTitle: "Tình trạng báo vị trí 3 giờ", btnRemindAll: "Nhắc tất cả quá hạn", btnCsv: "Tải CSV",
+      logTitle: "Lịch sử báo cáo & yêu cầu",
+      trackNote: "Đây là bản web app dùng thử; báo cáo được lưu trên thiết bị này. Chia sẻ trực tiếp nhiều thiết bị và GPS nền tự động 3 giờ / gửi mail cần máy chủ riêng.",
+      ciTitle: "Báo vị trí (Có đồng ý)", ciSub: "Kiểm tra an toàn mỗi 3 giờ · Hiển thị trên Google Maps",
+      ciStudent: "Du học sinh (D-2·D-4)", ciSeasonal: "Lao động thời vụ (E-8)",
+      ciName: "Họ tên (bắt buộc)", ciEmail: "Email nhận thông báo (tùy chọn)", ciStatus: "Tình trạng",
+      ciSafe: "An toàn", ciHelp: "Khẩn cấp · Cần giúp", ciLocLbl: "Chọn khu vực hoặc GPS",
+      ciGps: "Lấy vị trí GPS hiện tại", ciNote: "Ghi chú (tùy chọn)",
+      ciConsent: "[Bắt buộc] Đồng ý cung cấp vị trí & kiểm tra 3 giờ",
+      ciConsentSub: "Bảo vệ an toàn & nhân quyền cơ bản · Có thể xóa bất cứ lúc nào",
+      ciCancel: "Hủy", ciSubmit: "Lưu vị trí"
+    },
+    zh: {
+      brandSub: "全国外国产业劳动组合",
+      tabJobs: "招聘", tabVisa: "免费签证", tabLbs: "附近",
+      heroTitle: "韩国就业与免费签证一站办",
+      heroSub: "Jobploy 京畿道实时数据 · " + D.asOf,
+      statComp: "招聘企业", statPost: "实时职位", statVisa: "支持 E-7 签证",
+      searchPh: "搜索公司、职位、地区",
+      fAll: "全部", fVisa: "签证支持(E-7)", fPick: "推荐(PICK)", fDepop: "E74R 地区", fSaved: "已收藏",
+      jobsHeading: "京畿道招聘职位",
+      jobsNote: "展示精选 " + D.jobs.length + " 条（共 2,251 条京畿道实时职位）",
+      vWork: "工作签证<br>免费", vSeasonal: "季节工(E-8)<br>免费", vStudent: "留学生(D-2·D-4)<br>免费",
+      stReady: "可申请", stExt: "滞留期延长", stFee: "代办费用", stFeeSub: "工会会员免费 · 含意外险",
+      s1: "护照", s2: "材料", s3: "确认", s4: "完成",
+      lblPassport: "护照照片（有效期6个月以上）", docPassport: "护照信息页", btnUpload: "上传",
+      lblName: "护照英文姓名", lblPhone: "手机号码", lblExpiry: "滞留到期日（提前30天提醒）",
+      nextDocs: "下一步：上传材料", prev: "上一步", nextConfirm: "下一步：确认申请",
+      p3Title: "确认免费申请", kType: "申请类别", kPlan: "会费方案", kFee: "签证代办费",
+      kIns: "意外险自动投保", vIncl: "包含", kDocs: "材料准备",
+      agreeLoc: "[必选] 位置与推送通知同意", agreeLocSub: "附近出入境指引及 D-30 到期提醒",
+      agreeTerms: "[必选] 入会及免费签证代办同意",
+      btnSubmit: "提交免费申请",
+      doneBadge: "已受理（演示）", tk1: "已受理", tkNow: "刚刚",
+      tk2: "审核材料中", tkWait: "进行中", tk3: "补交材料（如需）", tk4: "等待递交出入境",
+      btnEdit: "修改", btnNearOffice: "查看附近出入境",
+      visaNote: "参考 HireVisa 4步流程 · 演示界面，尚未连接后台服务器。",
+      btnGeo: "使用当前位置查找", geoIdle: "请授权位置或选择下方参考城市。",
+      openMap: "打开地图", lOffices: "出入境事务所", lCities: "附近招聘城市",
+      lbsNote: "经核实的坐标 · 直线距离 (km)",
+      kLoc: "工作地", kInd: "行业/岗位", kSal: "薪资", kDl: "截止",
+      btnOrig: "查看原文", btnGoVisa: "免费办签证",
+      tabTrack: "位置监控", tkTotal: "总人数", tkOk: "正常 (3h内)", tkWarn: "需确认",
+      btnCheckin: "+ 上报我的位置", btnRefresh: "刷新",
+      tfStudent: "留学生", tfSeasonal: "季节工", tfWarn: "超时 (>3h)",
+      openGmap: "谷歌地图", btnRemindOne: "记录推送/邮件请求",
+      ovTitle: "分布总览图（点选 → 谷歌地图）", ovInterval: "每3小时核查",
+      lgOk: "正常 (3h内)", lgLate: "延迟 (3–6h)", lgMiss: "未响应/求助",
+      listTitle: "3小时位置上报状态", btnRemindAll: "批量提醒超时人员", btnCsv: "导出CSV",
+      logTitle: "近期上报与提醒记录",
+      trackNote: "当前为网页应用试用·演示版，上报记录保存在本设备。多设备实时共享与每3小时后台自动GPS定位、推送邮件需接入专用服务器。",
+      ciTitle: "上报位置（经本人同意）", ciSub: "每3小时安全核查 · 即时显示在谷歌地图",
+      ciStudent: "留学生 (D-2·D-4)", ciSeasonal: "季节工 (E-8)",
+      ciName: "姓名（必填）", ciEmail: "接收通知邮箱（选填）", ciStatus: "当前状态",
+      ciSafe: "安全·正常", ciHelp: "紧急·求助", ciLocLbl: "选择地区或当前GPS",
+      ciGps: "获取当前GPS位置", ciNote: "备注（选填）",
+      ciConsent: "[必选] 同意提供位置及每3小时核查",
+      ciConsentSub: "用于紧急情况保护与基本人权保障 · 可随时申请删除",
+      ciCancel: "取消", ciSubmit: "保存位置上报"
+    }
+  };
+
+  let lang = sessionStorage.getItem("nfiu_lang") || "ko";
+  function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.ko[k] || k; }
+
+  function applyI18n() {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.innerHTML = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      el.placeholder = t(el.getAttribute("data-i18n-ph"));
+    });
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  }
+
+  // --- Tabs ---
+  let curTab = sessionStorage.getItem("nfiu_tab") || "jobs";
+  function setTab(tab) {
+    curTab = tab;
+    sessionStorage.setItem("nfiu_tab", tab);
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    sessionStorage.setItem("nfiu_lang", lang);
+    applyI18n();
+    renderVisaHeader();
+    renderJobs();
+    renderLbsList();
+    renderTrack();
+  }));
+
+  // --- Helpers for key-by-key localStorage ---
+  function lsGet(k, def) { try { const v = localStorage.getItem(k); return v !== null ? v : def; } catch { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  function isSaved(id) { return lsGet("bm_" + id, "0") === "1"; }
+
+  // --- TAB 1: JOBS ---
+  let qf = "all";
+  let selectedCity = "all";
+  let searchQ = "";
+
+  // Hero stats from real data
+  document.getElementById("stat-companies").innerHTML = D.gyeonggiCompanies.toLocaleString() + '<span class="hero-unit">곳</span>';
+  document.getElementById("stat-postings").innerHTML = D.gyeonggiPostings.toLocaleString() + '<span class="hero-unit">건</span>';
+  document.getElementById("stat-visa").innerHTML = D.visaPostings.toLocaleString() + '<span class="hero-unit">건</span>';
+
+  const cityStrip = document.getElementById("city-filters");
+  function renderCityFilters() {
+    let h = '<button class="chip sub ' + (selectedCity === "all" ? "active" : "") + '" data-city="all">' + t("fAll") + '</button>';
+    D.cities.slice(0, 12).forEach(c => {
+      h += '<button class="chip sub ' + (selectedCity === c.city ? "active" : "") + '" data-city="' + c.city + '">' + c.short + ' ' + c.companies + '</button>';
+    });
+    cityStrip.innerHTML = h;
+    cityStrip.querySelectorAll("[data-city]").forEach(b => b.addEventListener("click", () => {
+      selectedCity = b.dataset.city;
+      renderCityFilters();
+      renderJobs();
+    }));
+  }
+
+  document.querySelectorAll("[data-qf]").forEach(b => b.addEventListener("click", () => {
+    qf = b.dataset.qf;
+    document.querySelectorAll("[data-qf]").forEach(x => x.classList.toggle("active", x.dataset.qf === qf));
+    renderJobs();
+  }));
+  document.getElementById("job-search").addEventListener("input", e => {
+    searchQ = e.target.value.trim().toLowerCase();
+    renderJobs();
+  });
+
+  // Inline SVG glyphs (self-contained, no external sprite refs)
+  const GLYPHS = {
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "check-circle": '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    "map-pin": '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+    "arrow-right": '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>'
+  };
+  function glyphSvg(name, extra) {
+    return '<svg class="glyph sm"' + (extra || '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GLYPHS[name] || '') + '</svg>';
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  }
+
+  function renderJobs() {
+    const list = D.jobs.filter(j => {
+      if (qf === "visa" && !j.visa) return false;
+      if (qf === "pick" && !j.pick) return false;
+      if (qf === "depop" && !j.depop) return false;
+      if (qf === "saved" && !isSaved(j.id)) return false;
+      if (selectedCity !== "all" && j.city !== selectedCity) return false;
+      if (searchQ) {
+        const hay = (j.company + " " + j.title + " " + j.loc + " " + j.ind).toLowerCase();
+        if (!hay.includes(searchQ)) return false;
+      }
+      return true;
+    });
+
+    const el = document.getElementById("job-list");
+    document.getElementById("jobs-count").textContent = list.length + "건";
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">조건에 맞는 공고가 없어요.</div>';
+      return;
+    }
+
+    el.innerHTML = list.map(j => {
+      const saved = isSaved(j.id);
+      const badges = [];
+      if (j.visa) badges.push('<span class="badge green">' + esc(j.visaBadge || "E7 제공 가능") + '</span>');
+      if (j.pick) badges.push('<span class="badge blue">PICK</span>');
+      if (j.depop) badges.push('<span class="badge amber">' + esc(j.depop) + '</span>');
+      if (j.dl) badges.push('<span class="badge gray">' + esc(j.dl) + '</span>');
+      return '<article class="job-card tappable" data-jid="' + j.id + '">' +
+        '<div class="job-top">' +
+          '<div class="job-comp">' + esc(j.company) + '</div>' +
+          '<button class="bm-btn ' + (saved ? "saved" : "") + '" data-bm="' + j.id + '" aria-label="저장">' +
+            '<svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<h3 class="job-title">' + esc(j.title) + '</h3>' +
+        '<div class="job-meta">' +
+          '<span class="job-sal">' + esc(j.sal || "급여 협의") + '</span>' +
+          '<span>' + esc(j.loc) + '</span>' +
+          '<span>' + esc(j.ind) + '</span>' +
+        '</div>' +
+        (badges.length ? '<div class="badges">' + badges.join("") + '</div>' : '') +
+      '</article>';
+    }).join("");
+
+    el.querySelectorAll("[data-bm]").forEach(b => b.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const id = b.dataset.bm;
+      const next = isSaved(id) ? "0" : "1";
+      lsSet("bm_" + id, next);
+      b.classList.toggle("saved", next === "1");
+      if (qf === "saved") renderJobs();
+    }));
+    el.querySelectorAll("[data-jid]").forEach(card => card.addEventListener("click", () => {
+      const job = D.jobs.find(x => x.id === card.dataset.jid);
+      if (job) openJobSheet(job);
+    }));
+  }
+
+  // Job sheet
+  const sheet = document.getElementById("job-sheet");
+  function openJobSheet(j) {
+    document.getElementById("sh-comp").textContent = j.company;
+    document.getElementById("sh-title").textContent = j.title;
+    document.getElementById("sh-loc").textContent = j.loc;
+    document.getElementById("sh-ind").textContent = j.indRaw || j.ind;
+    document.getElementById("sh-sal").textContent = j.sal || "면접 후 결정";
+    document.getElementById("sh-dl").textContent = j.dl || "상시 채용";
+    document.getElementById("sh-url").href = j.url;
+    const bs = [];
+    if (j.visa) bs.push('<span class="badge green">' + esc(j.visaBadge || "E7 제공 가능") + '</span>');
+    if (j.pick) bs.push('<span class="badge blue">PICK</span>');
+    if (j.depop) bs.push('<span class="badge amber">' + esc(j.depop) + '</span>');
+    document.getElementById("sh-badges").innerHTML = bs.join("");
+    sheet.classList.add("open");
+  }
+  document.getElementById("sh-close").addEventListener("click", () => sheet.classList.remove("open"));
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+  document.getElementById("sh-visa").addEventListener("click", () => {
+    sheet.classList.remove("open");
+    setVisaType("work");
+    setTab("visa");
+  });
+
+  // --- TAB 2: FREE VISA (HireVisa exact 4-step wizard) ---
+  const VISA_CFG = {
+    work: {
+      label: "일반·취업 비자 무료",
+      st1: "신규 등록·근무처 변경",
+      st1Sub: "E-9 · E-7-4 · F비자 행정 무료",
+      services: ["신규 외국인등록", "체류기간 연장", "E-7-4 전환", "근무처 변경"],
+      subLabel: "",
+      subOpts: [],
+      docs: [
+        { id: "arc", name: "외국인등록증 (앞·뒷면)" },
+        { id: "contract", name: "표준근로계약서" },
+        { id: "biz", name: "사업자등록증 사본" },
+        { id: "stay", name: "체류지 입증서류 (기숙사·임대차)" }
+      ]
+    },
+    seasonal: {
+      label: "계절제 근로자(E-8) 비자 무료",
+      st1: "계절제 E-8 등록·연장",
+      st1Sub: "상해보험 자동등록 · 인권보호 동의",
+      services: ["E-8 신규 등록", "체류기간 연장", "사업장 변경", "귀국·재입국"],
+      subLabel: "계절제 유형",
+      subOpts: ["공공형", "농가형", "이주민가족 초청형"],
+      docs: [
+        { id: "e8_contract", name: "계절근로 표준계약서" },
+        { id: "e8_muni", name: "지자체 추천·배정 확인서" },
+        { id: "e8_health", name: "건강진단서 (결핵·마약 등)" },
+        { id: "e8_stay", name: "숙소 제공 확인서" },
+        { id: "e8_photo", name: "증명사진 (흰 배경)" }
+      ]
+    },
+    student: {
+      label: "유학생(D-2·D-4) 비자 무료",
+      st1: "D-2·D-4 연장·자격변경",
+      st1Sub: "하이어다이버시티 방식 4단계 간편 접수",
+      services: ["신규 외국인등록", "체류기간 연장", "D-4 → D-2 변경", "시간제 취업허가"],
+      subLabel: "거주지 유형 (HireVisa 기준 자동 서류)",
+      subOpts: ["기숙사", "본인 명의 계약", "타인 명의 계약", "고시원·쉐어하우스"],
+      resDocs: {
+        "기숙사": "기숙사 거주확인서 (발급 1개월 이내)",
+        "본인 명의 계약": "본인 명의 임대차계약서 (잔여 30일 이상)",
+        "타인 명의 계약": "거주제공확인서 + 임대차계약서 + 제공자 신분증",
+        "고시원·쉐어하우스": "입실계약서 + 사업자등록증 + 납부영수증"
+      },
+      docs: [
+        { id: "st_enroll", name: "재학증명서 / 표준입학허가서" },
+        { id: "st_grade", name: "성적·출석증명서" },
+        { id: "st_tuition", name: "등록금 납입증명서" },
+        { id: "st_photo", name: "증명사진 (흰 배경)" }
+      ]
+    }
+  };
+
+  let vType = lsGet("visa_type", "work");
+  let vStep = 1;
+  let vService = "";
+  let vSubOpt = "";
+  let docFiles = {};
+  let agreeLoc = lsGet("visa_agree_loc", "0") === "1";
+  let agreeRights = lsGet("visa_agree_rights", "0") === "1";
+  let agreeTerms = lsGet("visa_agree_terms", "0") === "1";
+
+  function setVisaType(type) {
+    vType = type;
+    lsSet("visa_type", type);
+    const cfg = VISA_CFG[type];
+    vService = lsGet("visa_svc_" + type, cfg.services[0]);
+    vSubOpt = cfg.subOpts.length ? lsGet("visa_sub_" + type, cfg.subOpts[0]) : "";
+    document.querySelectorAll("[data-vtype]").forEach(b => b.classList.toggle("active", b.dataset.vtype === type));
+    renderVisaHeader();
+    renderVisaServiceOpts();
+    renderVisaDocs();
+    document.getElementById("c-rights").style.display = type === "seasonal" ? "flex" : "none";
+    document.getElementById("cf-type").textContent = cfg.label + " · " + vService;
+  }
+
+  function renderVisaHeader() {
+    const cfg = VISA_CFG[vType];
+    document.getElementById("hv-st1-title").textContent = cfg.st1;
+    document.getElementById("hv-st1-sub").textContent = cfg.st1Sub;
+    document.getElementById("cf-type").textContent = cfg.label + " · " + vService;
+  }
+
+  function renderVisaServiceOpts() {
+    const cfg = VISA_CFG[vType];
+    const box = document.getElementById("v-service-opts");
+    box.innerHTML = cfg.services.map(s =>
+      '<button type="button" class="res-opt ' + (vService === s ? "active" : "") + '" data-svc="' + esc(s) + '">' + esc(s) + '</button>'
+    ).join("");
+    box.querySelectorAll("[data-svc]").forEach(b => b.addEventListener("click", () => {
+      vService = b.dataset.svc;
+      lsSet("visa_svc_" + vType, vService);
+      renderVisaServiceOpts();
+      renderVisaHeader();
+    }));
+  }
+
+  function renderVisaDocs() {
+    const cfg = VISA_CFG[vType];
+    const subWrap = document.getElementById("v-subopt-wrap");
+    if (cfg.subOpts.length) {
+      subWrap.style.display = "block";
+      subWrap.innerHTML = '<span class="label">' + esc(cfg.subLabel) + '</span>' +
+        '<div class="res-grid">' + cfg.subOpts.map(o =>
+          '<button type="button" class="res-opt ' + (vSubOpt === o ? "active" : "") + '" data-sub="' + esc(o) + '">' + esc(o) + '</button>'
+        ).join("") + '</div>';
+      subWrap.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => {
+        vSubOpt = b.dataset.sub;
+        lsSet("visa_sub_" + vType, vSubOpt);
+        renderVisaDocs();
+      }));
+    } else {
+      subWrap.style.display = "none";
+      subWrap.innerHTML = "";
+    }
+
+    const docs = cfg.docs.slice();
+    if (vType === "student" && cfg.resDocs[vSubOpt]) {
+      docs.unshift({ id: "st_res", name: "거주지 서류 · " + vSubOpt, hint: cfg.resDocs[vSubOpt] });
+    }
+
+    const listEl = document.getElementById("v-doc-list");
+    listEl.innerHTML = docs.map(d => {
+      const f = docFiles[d.id] || lsGet("doc_" + d.id, "");
+      return '<div class="doc-row">' +
+        '<div class="doc-main">' +
+          '<div class="doc-name">' + esc(d.name) + '</div>' +
+          '<div class="doc-file">' + esc(f || d.hint || "선택된 파일 없음") + '</div>' +
+        '</div>' +
+        '<label class="upload-btn ' + (f ? "ok" : "") + '">' +
+          glyphSvg(f ? "check" : "upload") +
+          '<span>' + (f ? "완료" : t("btnUpload")) + '</span>' +
+          '<input type="file" accept="image/*,.pdf" data-doc="' + d.id + '">' +
+        '</label>' +
+      '</div>';
+    }).join("");
+
+    listEl.querySelectorAll('input[type="file"]').forEach(inp => inp.addEventListener("change", () => {
+      const file = inp.files && inp.files[0];
+      if (!file) return;
+      docFiles[inp.dataset.doc] = file.name;
+      lsSet("doc_" + inp.dataset.doc, file.name);
+      renderVisaDocs();
+      updateDocCount();
+    }));
+    updateDocCount();
+  }
+
+  function updateDocCount() {
+    const cfg = VISA_CFG[vType];
+    const ids = cfg.docs.map(d => d.id);
+    if (vType === "student") ids.unshift("st_res");
+    const done = ids.filter(id => docFiles[id] || lsGet("doc_" + id, "")).length;
+    const total = ids.length;
+    const pDone = (docFiles.passport || lsGet("doc_passport", "")) ? 1 : 0;
+    document.getElementById("cf-docs").textContent = (done + pDone) + " / " + (total + 1);
+  }
+
+  function setStep(n) {
+    vStep = n;
+    document.querySelectorAll(".visa-panel").forEach(p => p.style.display = Number(p.dataset.panel) === n ? "block" : "none");
+    document.querySelectorAll(".step").forEach(s => {
+      const sn = Number(s.dataset.step);
+      s.classList.toggle("active", sn === n);
+      s.classList.toggle("done", sn < n);
+    });
+    updateDocCount();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  document.querySelectorAll("[data-vtype]").forEach(b => b.addEventListener("click", () => {
+    setVisaType(b.dataset.vtype);
+    setStep(1);
+  }));
+  document.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => setStep(Number(b.dataset.step))));
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => setStep(Number(b.dataset.go))));
+  document.getElementById("to-step-2").addEventListener("click", () => setStep(2));
+
+  // Restore saved passport & inputs
+  const pFileSaved = lsGet("doc_passport", "");
+  if (pFileSaved) {
+    document.getElementById("file-passport").textContent = pFileSaved;
+    document.getElementById("up-passport").classList.add("ok");
+  }
+  document.querySelector('input[data-doc="passport"]').addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    docFiles.passport = file.name;
+    lsSet("doc_passport", file.name);
+    document.getElementById("file-passport").textContent = file.name;
+    document.getElementById("up-passport").classList.add("ok");
+    updateDocCount();
+  });
+
+  const nameIn = document.getElementById("v-name");
+  const phoneIn = document.getElementById("v-phone");
+  const expIn = document.getElementById("v-expiry");
+  const planIn = document.getElementById("v-plan");
+  nameIn.value = lsGet("visa_name", "");
+  phoneIn.value = lsGet("visa_phone", "");
+  expIn.value = lsGet("visa_expiry", "");
+  planIn.value = lsGet("visa_plan", "month");
+  nameIn.addEventListener("input", () => lsSet("visa_name", nameIn.value));
+  phoneIn.addEventListener("input", () => lsSet("visa_phone", phoneIn.value));
+  planIn.addEventListener("change", () => lsSet("visa_plan", planIn.value));
+
+  function updateExpiry() {
+    const val = expIn.value;
+    const box = document.getElementById("expiry-alert");
+    const sum = document.getElementById("hv-expiry-summary");
+    const badge = document.getElementById("hv-expiry-badge");
+    if (!val) {
+      box.innerHTML = "";
+      sum.textContent = "만료일 입력 시 D-30 알림";
+      badge.className = "badge gray"; badge.textContent = "미등록";
+      return;
+    }
+    const today = new Date(); today.setHours(0,0,0,0);
+    const exp = new Date(val + "T00:00:00");
+    const diff = Math.round((exp - today) / 86400000);
+    const alertDate = new Date(exp.getTime() - 30 * 86400000);
+    const aStr = alertDate.toISOString().slice(0, 10);
+    let cls = "green", bText = "D-" + diff, msg = "D-30 자동 알림 예정일: <strong>" + aStr + "</strong>";
+    if (diff < 0) { cls = "red"; bText = "만료됨"; msg = "체류 만료일이 지났어요. 즉시 출입국·조합 상담이 필요합니다."; }
+    else if (diff <= 30) { cls = "amber"; msg = "<strong>지금 바로 연장 신청 가능</strong> (알림 시작일 " + aStr + ")"; }
+    box.innerHTML = '<div class="alert-box ' + cls + '">만료까지 <strong>' + bText + '</strong> · ' + msg + '</div>';
+    sum.textContent = "만료 " + val + " · 알림 " + aStr;
+    badge.className = "badge " + cls;
+    badge.textContent = bText;
+  }
+  expIn.addEventListener("change", () => { lsSet("visa_expiry", expIn.value); updateExpiry(); });
+  updateExpiry();
+
+  function syncChecks() {
+    const setC = (id, on) => {
+      const el = document.getElementById(id);
+      el.classList.toggle("checked", on);
+      el.innerHTML = on ? '<svg class="glyph sm" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : "";
+    };
+    setC("chk-loc", agreeLoc);
+    setC("chk-rights", agreeRights);
+    setC("chk-terms", agreeTerms);
+  }
+  document.getElementById("c-loc").addEventListener("click", () => { agreeLoc = !agreeLoc; lsSet("visa_agree_loc", agreeLoc ? "1" : "0"); syncChecks(); });
+  document.getElementById("c-rights").addEventListener("click", () => { agreeRights = !agreeRights; lsSet("visa_agree_rights", agreeRights ? "1" : "0"); syncChecks(); });
+  document.getElementById("c-terms").addEventListener("click", () => { agreeTerms = !agreeTerms; lsSet("visa_agree_terms", agreeTerms ? "1" : "0"); syncChecks(); });
+  syncChecks();
+
+  document.getElementById("btn-submit-visa").addEventListener("click", () => {
+    const err = document.getElementById("submit-err");
+    if (!agreeLoc || !agreeTerms || (vType === "seasonal" && !agreeRights)) {
+      err.style.display = "block";
+      err.textContent = "필수 동의 항목에 체크해 주세요.";
+      return;
+    }
+    err.style.display = "none";
+    const code = "NFIU-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.floor(100 + Math.random()*900);
+    lsSet("visa_last_code", code);
+    document.getElementById("done-meta").textContent = VISA_CFG[vType].label + " · " + vService + " · 접수번호 " + code;
+    setStep(4);
+  });
+  document.getElementById("btn-go-lbs").addEventListener("click", () => setTab("lbs"));
+
+  setVisaType(vType);
+
+  // --- TAB 3: LBS (verified coordinates + real Google Map embed) ---
+  let refLat = D.cities[0].lat;
+  let refLng = D.cities[0].lng;
+  let refName = D.cities[0].city;
+  let lbsMode = "offices";
+  let selectedLbsId = D.offices[0].id;
+
+  function haversine(lat1, lng1, lat2, lng2) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLng/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function setMap(lat, lng, name, addr, url) {
+    const src = "https://maps.google.com/maps?q=" + lat.toFixed(6) + "," + lng.toFixed(6) + "&z=13&output=embed";
+    const iframe = document.getElementById("lbs-map");
+    if (iframe.getAttribute("src") !== src) iframe.setAttribute("src", src);
+    document.getElementById("map-name").textContent = name;
+    document.getElementById("map-addr").textContent = addr;
+    document.getElementById("map-link").href = url;
+  }
+
+  function renderLbsRefChips() {
+    const strip = document.getElementById("lbs-ref-chips");
+    strip.innerHTML = D.cities.slice(0, 10).map(c =>
+      '<button class="chip sub ' + (refName === c.city ? "active" : "") + '" data-refcity="' + c.city + '">' + c.short + '</button>'
+    ).join("");
+    strip.querySelectorAll("[data-refcity]").forEach(b => b.addEventListener("click", () => {
+      const c = D.cities.find(x => x.city === b.dataset.refcity);
+      if (!c) return;
+      refLat = c.lat; refLng = c.lng; refName = c.city;
+      document.getElementById("geo-status").textContent = "기준 위치: " + c.city + " (시청·역 기준)";
+      renderLbsRefChips();
+      renderLbsList();
+    }));
+  }
+
+  document.getElementById("btn-geoloc").addEventListener("click", () => {
+    const st = document.getElementById("geo-status");
+    if (!navigator.geolocation) { st.textContent = "이 기기에서는 위치 기능을 쓸 수 없어요. 아래 지역을 골라 주세요."; return; }
+    st.textContent = "현재 위치를 확인하는 중…";
+    navigator.geolocation.getCurrentPosition(pos => {
+      refLat = pos.coords.latitude;
+      refLng = pos.coords.longitude;
+      refName = "내 위치";
+      st.textContent = "내 현재 위치 기준 가까운 순으로 정렬했어요.";
+      renderLbsRefChips();
+      renderLbsList();
+    }, () => {
+      st.textContent = "위치 권한이 꺼져 있어요. 아래 지역을 선택하면 거리를 계산해 드려요.";
+    }, { enableHighAccuracy: false, timeout: 8000 });
+  });
+
+  document.querySelectorAll("[data-lmode]").forEach(b => b.addEventListener("click", () => {
+    lbsMode = b.dataset.lmode;
+    document.querySelectorAll("[data-lmode]").forEach(x => x.classList.toggle("active", x.dataset.lmode === lbsMode));
+    renderLbsList();
+  }));
+
+  function renderLbsList() {
+    const box = document.getElementById("lbs-list");
+    if (lbsMode === "offices") {
+      const arr = D.offices.map(o => ({ ...o, dist: haversine(refLat, refLng, o.lat, o.lng) })).sort((a,b) => a.dist - b.dist);
+      box.innerHTML = arr.map(o =>
+        '<button class="lbs-card tappable ' + (selectedLbsId === o.id ? "selected" : "") + '" data-oid="' + o.id + '">' +
+          '<div class="lbs-info">' +
+            '<div class="lbs-title">' + esc(o.name) + '</div>' +
+            '<div class="lbs-sub">' + esc(o.addr) + '<br>' + esc(o.hours) + ' · ' + esc(o.phone) + '</div>' +
+          '</div>' +
+          '<div class="lbs-dist">' + o.dist.toFixed(1) + ' km</div>' +
+        '</button>'
+      ).join("");
+      box.querySelectorAll("[data-oid]").forEach(b => b.addEventListener("click", () => {
+        const o = arr.find(x => x.id === b.dataset.oid);
+        selectedLbsId = o.id;
+        setMap(o.lat, o.lng, o.name, o.addr, o.mapsUrl);
+        box.querySelectorAll(".lbs-card").forEach(c => c.classList.toggle("selected", c.dataset.oid === o.id));
+      }));
+    } else {
+      const arr = D.cities.map(c => ({ ...c, dist: haversine(refLat, refLng, c.lat, c.lng) })).sort((a,b) => a.dist - b.dist);
+      box.innerHTML = arr.map(c =>
+        '<div class="lbs-card ' + (selectedLbsId === c.city ? "selected" : "") + '" data-cid="' + c.city + '">' +
+          '<div class="lbs-info" style="cursor:pointer" data-pick-map="' + c.city + '">' +
+            '<div class="lbs-title">' + esc(c.city) + ' · ' + c.companies + '곳</div>' +
+            '<div class="lbs-sub">공고 ' + c.postings + '건 · 비자지원 ' + c.visas + '건<br>' + esc(c.topInds.slice(0,2).join(" / ")) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">' +
+            '<span class="lbs-dist">' + c.dist.toFixed(1) + ' km</span>' +
+            '<button class="map-link" style="height:32px;font-size:12px" data-jump-city="' + c.city + '">공고 보기</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+      box.querySelectorAll("[data-pick-map]").forEach(el => el.addEventListener("click", () => {
+        const c = arr.find(x => x.city === el.dataset.pickMap);
+        selectedLbsId = c.city;
+        setMap(c.lat, c.lng, c.city + " (대표 근무지)", c.addr, c.mapsUrl);
+        box.querySelectorAll(".lbs-card").forEach(k => k.classList.toggle("selected", k.dataset.cid === c.city));
+      }));
+      box.querySelectorAll("[data-jump-city]").forEach(b => b.addEventListener("click", () => {
+        selectedCity = b.dataset.jumpCity;
+        qf = "all";
+        document.querySelectorAll("[data-qf]").forEach(x => x.classList.toggle("active", x.dataset.qf === "all"));
+        renderCityFilters();
+        renderJobs();
+        setTab("jobs");
+      }));
+    }
+  }
+
+  // --- TAB 4: 3-HOUR SAFETY LOCATION MAP ---
+  // --- TAB 4: 3-HOUR SAFETY LOCATION MAP (PWA: device-local storage) ---
+  const TRACK_KEY = "nfiu_pwa_track_v1";
+  const DEMO_SEEDS = [
+    { id: "demo_st_1", name: "예시) NGUYEN MINH", group_type: "student", email: "minh.demo@example.org", site: "수원시 (수원역 인근 캠퍼스)", lat: 37.265790, lng: 127.000095, status: "safe", ago_sec: 45 * 60, note: "강의실 이동 완료 (예시 데이터)" },
+    { id: "demo_st_2", name: "예시) WANG LEI", group_type: "student", email: "lei.demo@example.org", site: "안산시 (단원구 실습지)", lat: 37.321909, lng: 126.830834, status: "safe", ago_sec: (3 * 60 + 40) * 60, note: "3시간 경과 · 재확인 필요 (예시 데이터)" },
+    { id: "demo_st_3", name: "예시) TRAN HOA", group_type: "student", email: "hoa.demo@example.org", site: "용인시 (처인구 기숙사)", lat: 37.241030, lng: 127.177482, status: "safe", ago_sec: (7 * 60 + 10) * 60, note: "장시간 미응답 · 연락 권장 (예시 데이터)" },
+    { id: "demo_e8_1", name: "예시) SOMCHAI K.", group_type: "seasonal", email: "somchai.demo@example.org", site: "포천시 (농가 숙소)", lat: 37.894993, lng: 127.200333, status: "safe", ago_sec: 80 * 60, note: "오전 작업 후 휴식 중 (예시 데이터)" },
+    { id: "demo_e8_2", name: "예시) MARIA SANTOS", group_type: "seasonal", email: "maria.demo@example.org", site: "평택시 (현장 숙소)", lat: 36.992261, lng: 127.112688, status: "safe", ago_sec: 130 * 60, note: "정상 근무 중 (예시 데이터)" },
+    { id: "demo_e8_3", name: "예시) BUI DUC", group_type: "seasonal", email: "duc.demo@example.org", site: "화성시 (남양읍 사업장)", lat: 37.199537, lng: 126.831477, status: "safe", ago_sec: (4 * 60 + 50) * 60, note: "3시간 경과 · 푸시/메일 확인 요청 대상 (예시 데이터)" }
+  ];
+
+  function buildSeedTrack() {
+    const now = Date.now();
+    const members = [];
+    const logs = [];
+    DEMO_SEEDS.forEach((sd, i) => {
+      const ts = now - sd.ago_sec * 1000;
+      members.push({
+        id: sd.id, name: sd.name, group_type: sd.group_type, email: sd.email, site: sd.site,
+        lat: sd.lat, lng: sd.lng, status: sd.status, last_checkin: ts,
+        consent_at: ts - 86400 * 1000, note: sd.note, is_demo: 1
+      });
+      logs.push({ id: i + 1, member_id: sd.id, member_name: sd.name, kind: "checkin", lat: sd.lat, lng: sd.lng, site: sd.site, detail: sd.note, created_at: ts });
+    });
+    logs.sort((a, b) => b.created_at - a.created_at || b.id - a.id);
+    return { intervalHours: 3, members, logs };
+  }
+
+  function saveTrackStore(data) {
+    try { localStorage.setItem(TRACK_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function loadTrackStore() {
+    try {
+      const raw = localStorage.getItem(TRACK_KEY);
+      if (raw) {
+        const j = JSON.parse(raw);
+        if (j && Array.isArray(j.members)) {
+          return { intervalHours: j.intervalHours || 3, members: j.members, logs: Array.isArray(j.logs) ? j.logs : [] };
+        }
+      }
+    } catch (e) {}
+    const seeded = buildSeedTrack();
+    saveTrackStore(seeded);
+    return seeded;
+  }
+
+  let trackData = loadTrackStore();
+  let trackLogSeq = trackData.logs.reduce((mx, l) => Math.max(mx, Number(l.id) || 0), 0) + 1;
+  let trackFilter = "all";
+  let selectedMemberId = trackData.members[0] ? trackData.members[0].id : null;
+  let lastTrackMapSrc = "";
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function memberState(m) {
+    const mins = Math.max(0, Math.floor((Date.now() - Number(m.last_checkin || 0)) / 60000));
+    if (m.status === "help") return { key: "help", rank: 0, label: "도움 필요", cls: "red", color: "#C62828", mins };
+    if (mins > 360) return { key: "miss", rank: 1, label: "미응답", cls: "red", color: "#C62828", mins };
+    if (mins > 180) return { key: "late", rank: 2, label: "지연", cls: "amber", color: "#D97706", mins };
+    return { key: "ok", rank: 3, label: "정상", cls: "green", color: "#0F7B45", mins };
+  }
+
+  function fmtAgo(mins) {
+    if (mins < 1) return "방금 전";
+    if (mins < 60) return mins + "분 전";
+    const h = Math.floor(mins / 60);
+    const r = mins % 60;
+    return r ? h + "시간 " + r + "분 전" : h + "시간 전";
+  }
+
+  function fmtTime(ms) {
+    const d = new Date(Number(ms));
+    const pad = n => String(n).padStart(2, "0");
+    return pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function groupLabel(g) { return g === "seasonal" ? "계절제" : "유학생"; }
+
+  function updateTrackMap(m) {
+    if (!m) return;
+    const lat = Number(m.lat), lng = Number(m.lng);
+    const src = "https://maps.google.com/maps?q=" + lat.toFixed(6) + "," + lng.toFixed(6) + "&z=14&output=embed";
+    const iframe = document.getElementById("track-map");
+    if (lastTrackMapSrc !== src) {
+      iframe.setAttribute("src", src);
+      lastTrackMapSrc = src;
+    }
+    const st = memberState(m);
+    const nextDue = Number(m.last_checkin || 0) + 3 * 3600 * 1000;
+    document.getElementById("tm-name").textContent = m.name;
+    document.getElementById("tm-addr").textContent = (m.site || "") + " · " + lat.toFixed(5) + ", " + lng.toFixed(5);
+    document.getElementById("tm-link").href = "https://maps.google.com/?q=" + lat.toFixed(6) + "," + lng.toFixed(6);
+    document.getElementById("tm-meta").innerHTML =
+      '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+      '<span class="badge ' + (m.group_type === "seasonal" ? "amber" : "blue") + '">' + groupLabel(m.group_type) + '</span>' +
+      '<span>보고 ' + fmtAgo(st.mins) + ' (' + fmtTime(m.last_checkin) + ')</span>' +
+      '<span>다음 점검 ' + fmtTime(nextDue) + '</span>' +
+      (m.note ? '<div style="width:100%;color:var(--text);font-size:12.5px">' + esc(m.note) + '</div>' : '');
+    const delBtn = document.getElementById("btn-del-one");
+    delBtn.style.display = "inline-flex";
+    delBtn.style.alignItems = "center";
+  }
+
+  function renderOverviewSvg(members) {
+    const svg = document.getElementById("overview-svg");
+    const minLat = 36.88, maxLat = 38.02, minLng = 126.60, maxLng = 127.55;
+    const W = 360, H = 290, P = 24;
+    const px = lng => P + ((lng - minLng) / (maxLng - minLng)) * (W - P * 2);
+    const py = lat => (H - P) - ((lat - minLat) / (maxLat - minLat)) * (H - P * 2);
+
+    let out = '';
+    // Subtle lat/lng grid lines
+    for (let i = 0; i <= 4; i++) {
+      const gx = P + (i / 4) * (W - P * 2);
+      const gy = P + (i / 4) * (H - P * 2);
+      out += '<line x1="' + gx + '" y1="' + P + '" x2="' + gx + '" y2="' + (H - P) + '" stroke="rgba(100,116,139,.18)" stroke-dasharray="3 4"/>';
+      out += '<line x1="' + P + '" y1="' + gy + '" x2="' + (W - P) + '" y2="' + gy + '" stroke="rgba(100,116,139,.18)" stroke-dasharray="3 4"/>';
+    }
+    // Reference Gyeonggi city labels from verified data.js
+    D.cities.forEach(c => {
+      const x = px(c.lng), y = py(c.lat);
+      if (x < 8 || x > W - 8 || y < 8 || y > H - 8) return;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.2" fill="rgba(100,116,139,.45)"/>';
+      out += '<text x="' + (x + 4).toFixed(1) + '" y="' + (y + 3).toFixed(1) + '" font-size="9.5" fill="rgba(100,116,139,.75)" font-family="Pretendard, sans-serif">' + esc(c.short) + '</text>';
+    });
+    // Member pins
+    members.forEach(m => {
+      const x = Math.max(P, Math.min(W - P, px(Number(m.lng))));
+      const y = Math.max(P, Math.min(H - P, py(Number(m.lat))));
+      const st = memberState(m);
+      const sel = m.id === selectedMemberId;
+      out += '<g class="ov-pin" data-mid="' + esc(m.id) + '" style="cursor:pointer">';
+      if (sel) {
+        out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="14" fill="' + st.color + '" opacity="0.22"/>';
+      }
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (sel ? 8.5 : 6.5) + '" fill="' + st.color + '" stroke="#FFFFFF" stroke-width="2"/>';
+      out += '<text x="' + x.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" style="color:var(--text)" font-family="Pretendard, sans-serif">' + esc(m.name.replace(/^예시\)\s*/, "").slice(0, 10)) + '</text>';
+      out += '</g>';
+    });
+    svg.innerHTML = out;
+    svg.querySelectorAll(".ov-pin").forEach(g => g.addEventListener("click", () => {
+      selectedMemberId = g.getAttribute("data-mid");
+      renderTrack();
+    }));
+  }
+
+  function renderCsvHref(members) {
+    const rows = [["이름", "구분", "상태", "마지막 보고", "위도", "경도", "위치", "이메일", "메모"]];
+    members.forEach(m => {
+      const st = memberState(m);
+      rows.push([m.name, groupLabel(m.group_type), st.label, fmtTime(m.last_checkin), Number(m.lat).toFixed(6), Number(m.lng).toFixed(6), m.site || "", m.email || "", m.note || ""]);
+    });
+    const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const a = document.getElementById("btn-export-csv");
+    if (a._url) URL.revokeObjectURL(a._url);
+    a._url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.href = a._url;
+  }
+
+  function renderTrack() {
+    const all = (trackData.members || []).map(m => ({ ...m, _st: memberState(m) }));
+    const okCnt = all.filter(m => m._st.key === "ok").length;
+    const warnCnt = all.length - okCnt;
+    document.getElementById("tk-total").textContent = all.length;
+    document.getElementById("tk-ok").textContent = okCnt;
+    document.getElementById("tk-warn").textContent = warnCnt;
+
+    const filtered = all.filter(m => {
+      if (trackFilter === "student" && m.group_type !== "student") return false;
+      if (trackFilter === "seasonal" && m.group_type !== "seasonal") return false;
+      if (trackFilter === "warn" && m._st.key === "ok") return false;
+      return true;
+    }).sort((a, b) => a._st.rank - b._st.rank || b._st.mins - a._st.mins);
+
+    document.getElementById("track-count").textContent = filtered.length + "명";
+    if (!selectedMemberId || !all.some(m => m.id === selectedMemberId)) {
+      selectedMemberId = filtered[0] ? filtered[0].id : (all[0] ? all[0].id : null);
+    }
+    const selObj = all.find(m => m.id === selectedMemberId);
+    if (selObj) updateTrackMap(selObj);
+    else {
+      document.getElementById("tm-name").textContent = "등록된 인원이 없어요";
+      document.getElementById("tm-addr").textContent = "'내 위치 보고하기'를 눌러 추가해 보세요";
+      document.getElementById("tm-meta").innerHTML = "";
+      document.getElementById("btn-del-one").style.display = "none";
+    }
+
+    renderOverviewSvg(filtered.length ? filtered : all);
+    renderCsvHref(all);
+
+    const listEl = document.getElementById("track-list");
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty">조건에 맞는 인원이 없어요.</div>';
+    } else {
+      listEl.innerHTML = filtered.map(m =>
+        '<button type="button" class="member-card tappable ' + (m.id === selectedMemberId ? "selected" : "") + '" data-mid="' + esc(m.id) + '">' +
+          '<div style="min-width:0;flex:1">' +
+            '<div class="member-name">' + esc(m.name) + ' <span class="badge ' + (m.group_type === "seasonal" ? "amber" : "blue") + '">' + groupLabel(m.group_type) + '</span></div>' +
+            '<div class="member-sub">' + esc(m.site) + (m.note ? '<br>' + esc(m.note) : '') + '</div>' +
+          '</div>' +
+          '<div class="member-right">' +
+            '<span class="badge ' + m._st.cls + '">' + m._st.label + '</span>' +
+            '<span class="member-ago">' + fmtAgo(m._st.mins) + '</span>' +
+          '</div>' +
+        '</button>'
+      ).join("");
+      listEl.querySelectorAll("[data-mid]").forEach(b => b.addEventListener("click", () => {
+        selectedMemberId = b.dataset.mid;
+        renderTrack();
+      }));
+    }
+
+    const logs = trackData.logs || [];
+    document.getElementById("log-count").textContent = logs.length + "건";
+    const logEl = document.getElementById("track-logs");
+    if (!logs.length) {
+      logEl.innerHTML = '<div style="font-size:12.5px;color:var(--faint);text-align:center;padding:8px">기록이 아직 없어요.</div>';
+    } else {
+      const kBadge = k => k === "help" ? '<span class="badge red">도움</span>' : (k === "push_mail" ? '<span class="badge amber">요청</span>' : '<span class="badge green">보고</span>');
+      logEl.innerHTML = logs.slice(0, 10).map(l =>
+        '<div class="log-row">' +
+          '<div style="min-width:0">' + kBadge(l.kind) + ' <strong>' + esc(l.member_name) + '</strong><br><span style="color:var(--quiet)">' + esc(l.detail || l.site) + '</span></div>' +
+          '<span class="log-time">' + fmtTime(l.created_at) + '</span>' +
+        '</div>'
+      ).join("");
+    }
+  }
+
+  function refreshTrack(silent) {
+    trackData = loadTrackStore();
+    renderTrack();
+    if (!silent) showToast("저장된 위치 기록을 새로고침했어요");
+  }
+
+  document.querySelectorAll("[data-tf]").forEach(b => b.addEventListener("click", () => {
+    trackFilter = b.dataset.tf;
+    document.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("active", x.dataset.tf === trackFilter));
+    renderTrack();
+  }));
+  document.getElementById("btn-track-refresh").addEventListener("click", () => refreshTrack(false));
+
+  function sendRemind(ids) {
+    if (!ids.length) { showToast("확인 요청할 미응답 인원이 없어요"); return; }
+    const now = Date.now();
+    let logged = 0;
+    ids.forEach(id => {
+      const m = trackData.members.find(x => x.id === id);
+      if (!m) return;
+      const channel = "푸시·메일";
+      const detail = m.email
+        ? channel + " 요청 기록 · " + m.email + " (실발송 전)"
+        : channel + " 요청 기록 (서버 발송 연동 전)";
+      trackData.logs.unshift({ id: trackLogSeq++, member_id: m.id, member_name: m.name, kind: "push_mail", lat: m.lat, lng: m.lng, site: m.site, detail, created_at: now });
+      logged++;
+    });
+    saveTrackStore(trackData);
+    renderTrack();
+    showToast(logged + "명에게 푸시·메일 확인 요청 기록 완료");
+  }
+
+  document.getElementById("btn-remind-one").addEventListener("click", () => {
+    if (selectedMemberId) sendRemind([selectedMemberId]);
+  });
+  document.getElementById("btn-remind-warn").addEventListener("click", () => {
+    const overdueIds = (trackData.members || []).filter(m => memberState(m).key !== "ok").map(m => m.id);
+    sendRemind(overdueIds);
+  });
+  document.getElementById("btn-del-one").addEventListener("click", () => {
+    if (!selectedMemberId) return;
+    const delId = selectedMemberId;
+    trackData.members = trackData.members.filter(m => m.id !== delId);
+    trackData.logs = (trackData.logs || []).filter(l => l.member_id !== delId);
+    saveTrackStore(trackData);
+    selectedMemberId = null;
+    renderTrack();
+    showToast("항목을 삭제했어요");
+  });
+
+  // Check-in sheet
+  const ciSheet = document.getElementById("checkin-sheet");
+  let ciGroup = "student";
+  let ciStatus = "safe";
+  let ciConsent = false;
+  let ciLat = D.cities[0].lat;
+  let ciLng = D.cities[0].lng;
+  let ciSite = D.cities[0].city;
+
+  const ciCitySel = document.getElementById("ci-city");
+  ciCitySel.innerHTML = D.cities.map(c => '<option value="' + esc(c.city) + '">' + esc(c.city) + ' (' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + ')</option>').join("");
+  function syncCiCoordInfo(src) {
+    document.getElementById("ci-coord-info").textContent = (src || ciSite) + " · 위도 " + ciLat.toFixed(5) + ", 경도 " + ciLng.toFixed(5);
+  }
+  ciCitySel.addEventListener("change", () => {
+    const c = D.cities.find(x => x.city === ciCitySel.value);
+    if (!c) return;
+    ciLat = c.lat; ciLng = c.lng; ciSite = c.city;
+    syncCiCoordInfo();
+  });
+  syncCiCoordInfo();
+
+  document.getElementById("btn-open-checkin").addEventListener("click", () => {
+    document.getElementById("ci-err").style.display = "none";
+    ciSheet.classList.add("open");
+  });
+  document.getElementById("ci-close").addEventListener("click", () => ciSheet.classList.remove("open"));
+  document.getElementById("ci-cancel").addEventListener("click", () => ciSheet.classList.remove("open"));
+  ciSheet.addEventListener("click", e => { if (e.target === ciSheet) ciSheet.classList.remove("open"); });
+
+  document.querySelectorAll("[data-cigroup]").forEach(b => b.addEventListener("click", () => {
+    ciGroup = b.dataset.cigroup;
+    document.querySelectorAll("[data-cigroup]").forEach(x => x.classList.toggle("active", x.dataset.cigroup === ciGroup));
+  }));
+  document.querySelectorAll("[data-cistatus]").forEach(b => b.addEventListener("click", () => {
+    ciStatus = b.dataset.cistatus;
+    document.querySelectorAll("[data-cistatus]").forEach(x => x.classList.toggle("active", x.dataset.cistatus === ciStatus));
+  }));
+  document.getElementById("ci-consent-row").addEventListener("click", () => {
+    ciConsent = !ciConsent;
+    const el = document.getElementById("ci-chk-consent");
+    el.classList.toggle("checked", ciConsent);
+    el.innerHTML = ciConsent ? '<svg class="glyph sm" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : "";
+  });
+  document.getElementById("ci-gps-btn").addEventListener("click", () => {
+    if (!navigator.geolocation) { showToast("이 기기에서는 GPS를 쓸 수 없어요"); return; }
+    document.getElementById("ci-coord-info").textContent = "현재 위치 확인 중…";
+    navigator.geolocation.getCurrentPosition(pos => {
+      ciLat = pos.coords.latitude;
+      ciLng = pos.coords.longitude;
+      ciSite = "현재 GPS 위치";
+      syncCiCoordInfo("GPS 수신 완료");
+    }, () => {
+      syncCiCoordInfo("GPS 권한이 꺼져 있어 선택 도시 사용");
+    }, { enableHighAccuracy: true, timeout: 8000 });
+  });
+  document.getElementById("ci-submit").addEventListener("click", () => {
+    const name = document.getElementById("ci-name").value.trim();
+    const email = document.getElementById("ci-email").value.trim();
+    const note = document.getElementById("ci-note").value.trim();
+    const err = document.getElementById("ci-err");
+    if (!name) { err.style.display = "block"; err.textContent = "성명을 입력해 주세요."; return; }
+    if (!ciConsent) { err.style.display = "block"; err.textContent = "위치정보 제공 및 3시간 간격 확인 동의가 필요합니다."; return; }
+    err.style.display = "none";
+
+    const now = Date.now();
+    const norm = v => String(v || "").trim().toLowerCase();
+    const site = ciSite || ("위도 " + Number(ciLat).toFixed(4) + ", 경도 " + Number(ciLng).toFixed(4));
+    const lat = Number(Number(ciLat).toFixed(6));
+    const lng = Number(Number(ciLng).toFixed(6));
+    const kind = ciStatus === "help" ? "help" : "checkin";
+    const detail = note || (kind === "help" ? "도움 요청과 함께 위치 보고" : "동의 기반 현재 위치 보고");
+
+    let rec = (trackData.members || []).find(m =>
+      m.group_type === ciGroup && norm(m.name) === norm(name) && norm(m.email) === norm(email));
+    if (rec) {
+      rec.name = name;
+      rec.site = site;
+      rec.lat = lat;
+      rec.lng = lng;
+      rec.status = ciStatus;
+      rec.last_checkin = now;
+      rec.note = note;
+      rec.is_demo = 0;
+      if (email) rec.email = email;
+    } else {
+      rec = {
+        id: "m_" + now + "_" + Math.floor(100 + Math.random() * 900),
+        name, group_type: ciGroup, email, site, lat, lng, status: ciStatus,
+        last_checkin: now, consent_at: now, note, is_demo: 0
+      };
+      trackData.members.unshift(rec);
+    }
+    trackData.logs = trackData.logs || [];
+    trackData.logs.unshift({ id: trackLogSeq++, member_id: rec.id, member_name: name, kind, lat, lng, site, detail, created_at: now });
+    saveTrackStore(trackData);
+    selectedMemberId = rec.id;
+    ciSheet.classList.remove("open");
+    renderTrack();
+    showToast("위치가 보고되어 구글 맵에 반영했어요");
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && curTab === "track") refreshTrack(true);
+  });
+
+  // --- PWA: install prompt (beforeinstallprompt) + guidance sheet ---
+  let deferredPrompt = null;
+  const installBanner = document.getElementById("install-banner");
+  const installSheet = document.getElementById("install-sheet");
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  function refreshInstallBanner() {
+    if (!installBanner) return;
+    const hidden = lsGet("nfiu_install_banner_hidden", "0") === "1";
+    installBanner.classList.toggle("show", !isStandalone() && !hidden);
+  }
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    refreshInstallBanner();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    lsSet("nfiu_install_banner_hidden", "1");
+    refreshInstallBanner();
+    showToast("홈 화면에 앱으로 설치되었어요");
+  });
+  document.getElementById("btn-install").addEventListener("click", async () => {
+    if (deferredPrompt) {
+      const ev = deferredPrompt;
+      deferredPrompt = null;
+      try { ev.prompt(); await ev.userChoice; } catch (e) {}
+      refreshInstallBanner();
+      return;
+    }
+    installSheet.classList.add("open");
+  });
+  document.getElementById("install-close").addEventListener("click", () => installSheet.classList.remove("open"));
+  document.getElementById("install-ok").addEventListener("click", () => installSheet.classList.remove("open"));
+  installSheet.addEventListener("click", e => { if (e.target === installSheet) installSheet.classList.remove("open"); });
+  refreshInstallBanner();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+  }
+
+  // Init
+  applyI18n();
+  renderCityFilters();
+  renderJobs();
+  renderLbsRefChips();
+  renderLbsList();
+  renderTrack();
+  setTab(curTab);
+})();
+</script>
+</body>
+</html>
