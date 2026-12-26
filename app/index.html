@@ -683,6 +683,9 @@ html[dir="rtl"] .welf-ar, html[dir="rtl"] .corner-mini-ar, html[dir="rtl"] .quic
 .ins-card.center .ins-card-t { padding-inline-end: 0; }
 .ins-phone { font-size: 27px; font-weight: 800; color: #FF7A00; letter-spacing: -0.02em; display: inline-block; margin: 2px 0 0; }
 .ins-phone-sub { font-size: 11.5px; color: #4A4F57; }
+.ins-kakao { font-size: 20px; font-weight: 800; color: #FF7A00; letter-spacing: -0.01em; line-height: 1.25; margin: 5px 0 3px; user-select: all; -webkit-user-select: all; }
+.ins-contact-small { font-size: 11px; color: var(--quiet); }
+.ins-contact-small a { color: inherit; font-weight: 600; }
 .ins-notice { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 12px 14px; font-size: 11.5px; color: var(--quiet); line-height: 1.55; }
 .ins-notice div + div { margin-top: 5px; }
 
@@ -1367,16 +1370,18 @@ html[dir="rtl"] .welf-ar, html[dir="rtl"] .corner-mini-ar, html[dir="rtl"] .quic
       </a>
       <div class="ins-card center">
         <div class="ins-card-t" data-i18n="insC6">고객센터</div>
-        <ul class="ins-card-list"><li data-i18n="insC6a">외국인 계절근로자 상담센터</li></ul>
-        <a class="ins-phone" href="tel:15225083">1522-5083</a>
-        <div class="ins-phone-sub" data-i18n="insC6b">평일 9시~18시</div>
+        <ul class="ins-card-list"><li data-i18n="insC6a">전국외국인산업노동조합 상담센터</li></ul>
+        <div class="ins-kakao" data-i18n="insKakao">카톡상담 : kyko9o9</div>
+        <div class="ins-phone-sub" data-i18n="insC6b">평일 09:00~18:00 · 주말·공휴일 휴무</div>
       </div>
     </div>
 
     <div class="ins-notice">
       <div data-i18n="insLaw">농어업고용인력 지원 특별법 제14조의2(2026. 2. 15. 시행) ⑤ 외국인계절근로자는 질병·사망 등에 대비한 상해보험에 가입해야 합니다.</div>
-      <div data-i18n="insExternal">외부 보험 플랫폼(어드민코리아(주) 운영)으로 연결됩니다.</div>
+      <div data-i18n="insExternal">외부 보험 플랫폼(코링카복지재단 운영)으로 연결됩니다.</div>
       <div data-i18n="insTerms">보험계약 체결 전 약관을 꼭 확인하시기 바랍니다.</div>
+      <div data-i18n="insAddr">서울 사무소: 서울특별시 영등포구 국제금융로6길 26 한국노총회관 801호</div>
+      <div class="ins-contact-small">TEL <a data-contact="tel"></a> · FAX <a data-contact="fax"></a> · <a data-contact="email"></a></div>
     </div>
   </section>
 
@@ -1606,6 +1611,22 @@ html[dir="rtl"] .welf-ar, html[dir="rtl"] .corner-mini-ar, html[dir="rtl"] .quic
 <script>
 (function() {
   const D = window.NFIU_DATA;
+
+  // --- 보험 코너 고객센터 연락처 (단일 관리 지점) ---
+  // 전화·팩스·이메일을 바꾸려면 아래 상수만 고치면 [data-contact] 표시와 링크가 모두 바뀐다.
+  const NFIU_INS_CONTACT = { tel: "02-6277-1301", fax: "02-6277-1302", email: "kyko9@nate.com" };
+  function applyInsContact() {
+    document.querySelectorAll("[data-contact]").forEach(el => {
+      const key = el.getAttribute("data-contact");
+      const v = NFIU_INS_CONTACT[key];
+      if (!v) return;
+      el.textContent = v;
+      if (el.tagName === "A") {
+        const isMail = key === "email";
+        el.setAttribute("href", (isMail ? "mailto:" : "tel:") + (isMail ? v : v.replace(/[^0-9+]/g, "")));
+      }
+    });
+  }
 
   // --- i18n (23 languages; dictionaries live in i18n.js) ---
   const NF = window.NFIU_I18N || { ko: [] };
@@ -3153,6 +3174,7 @@ html[dir="rtl"] .welf-ar, html[dir="rtl"] .corner-mini-ar, html[dir="rtl"] .quic
   // Init
   renderLangGrid();
   applyI18n();
+  applyInsContact();
   renderStats();
   renderCityFilters();
   renderJobs();
