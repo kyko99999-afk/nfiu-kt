@@ -1,730 +1,1254 @@
-<!doctype html>
-<html lang="ko" data-site="ko">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="nfil-alt-en" content="../eng/pages/join-apply.html">
-<meta name="nfil-alt-vi" content="../vietnam/pages/join-apply.html">
-<meta name="nfil-alt-zh" content="../china/pages/join-apply.html">
-<meta name="nfil-alt-th" content="../thai/pages/join-apply.html">
-<meta name="nfil-alt-id" content="../indonesia/pages/join-apply.html">
-<meta name="nfil-alt-mn" content="../mongolia/pages/join-apply.html">
-<meta name="nfil-alt-ne" content="../nepal/pages/join-apply.html">
-<meta name="nfil-alt-uz" content="../uzbekistan/pages/join-apply.html">
-<meta name="nfil-alt-km" content="../cambodia/pages/join-apply.html">
-<meta name="nfil-alt-tl" content="../philippines/pages/join-apply.html">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="전국외국인산업노동조합 가입 신청. 외국인 유학생 조합원 가입과 계절제 근로자 등록을 한 곳에서 신청하세요. 조합비 월납 4,900원 · 년 일시불 55,960원(5% 할인), 비자 무료 신청, 상해보험 자동 등록.">
-<meta name="theme-color" content="#16307A">
-<link rel="icon" href="../images/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B365D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NFIU">
+<meta name="description" content="전국외국인산업노동조합 조합원 가입 신청. 외국인 유학생 조합원 가입(D-2·D-4)과 계절제 근로자 등록(E-8). 조합비 월 4,900원 · 년 일시불 55,960원(5% 할인).">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
 <title>가입 신청 · 조합원 가입 · 전국외국인산업노동조합</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+Thai:wght@400;700&amp;family=Noto+Sans+Khmer:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/nfiu.css">
 <style>
-/* Unified NFIU app navigation bar (top & bottom) */
-.nfiu-uninav{background:#1B365D;color:#fff}
-.nfiu-uninav-in{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nfiu-uninav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
-.nfiu-uninav a:hover{text-decoration:none}
-.nfiu-uninav-home{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#B8933A;color:#10203A!important;font-weight:800;flex-shrink:0}
-.nfiu-uninav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
-.nfiu-uninav-links::-webkit-scrollbar{display:none}
-.nfiu-uninav-links a{padding:6px 10px;border-radius:999px;flex:0 0 auto}
-.nfiu-uninav-links a:hover{background:rgba(255,255,255,.14)}
-.nfiu-uninav-links a[aria-current="page"]{background:#fff;color:#1B365D}
-.nfiu-uninav-bottom{margin-top:24px}
-.nfiu-uninav-bottom .nfiu-uninav-in{padding:10px 16px}
-@media (max-width:560px){
-  .nfiu-uninav-in{padding:8px 12px;gap:6px}
-  .nfiu-uninav a{font-size:12px}
-  .nfiu-uninav-home{padding:6px 10px}
-  .nfiu-uninav-links{gap:2px}
-  .nfiu-uninav-links a{padding:6px 7px}
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8E95A0;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --accent: #1D4ED8;
+  --accent-soft: #EBF1FE;
+  --green: #0F7B45;
+  --green-soft: #E7F6EE;
+  --amber: #9A5B00;
+  --amber-soft: #FEF3DF;
+  --red: #C62828;
+  --red-soft: #FDECEC;
+  --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --r-card: 20px;
+  --r-part: 12px;
+  --nav-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --accent: #7AA7FF;
+    --accent-soft: rgb(122 167 255 / .16);
+    --green: #4ADE80;
+    --green-soft: rgb(74 222 128 / .14);
+    --amber: #FBBF24;
+    --amber-soft: rgb(251 191 36 / .15);
+    --red: #F87171;
+    --red-soft: rgb(248 113 113 / .15);
+    --shadow: 0 12px 32px rgb(0 0 0 / .45);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  border: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+button { cursor: pointer; }
+button:active, .tappable:active { transform: scale(.97); }
+button, .tappable { transition: transform 120ms ease-out, opacity 150ms ease-out; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap; }
+.glyph { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+.glyph.sm { width: 16px; height: 16px; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--ground);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+}
+.topbar-inner {
+  max-width: 960px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.brand-mark { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.brand-sub { font-size: 13px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang-row { display: flex; gap: 4px; background: var(--fill); padding: 3px; border-radius: 999px; flex-shrink: 0; }
+.lang-btn {
+  min-width: 34px; height: 30px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--quiet);
+}
+.lang-btn.active { background: var(--card); color: var(--text); }
+
+/* Desktop top tabs */
+.top-tabs { display: none; gap: 6px; background: var(--fill); padding: 4px; border-radius: 999px; }
+.top-tab {
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; gap: 6px;
+}
+.top-tab.active { background: var(--key); color: var(--on-key); }
+
+/* Main container */
+.wrap { max-width: 960px; margin: 0 auto; padding: 4px 16px 24px; }
+
+/* Card base */
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 12px;
+}
+.hero {
+  background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%);
+  color: #FFFFFF;
+  border-radius: var(--r-card);
+  padding: 20px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.hero-title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; text-wrap: balance; }
+.hero-sub { font-size: 13px; color: rgb(255 255 255 / .76); margin: 0; line-height: 1.5; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 10px 2px 10px; gap: 8px;
+}
+.section-title { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.35; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.card-sub { font-size: 12.5px; color: var(--quiet); margin: -4px 0 12px; line-height: 1.5; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  white-space: nowrap;
+}
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.badge.red { background: var(--red-soft); color: var(--red); }
+.badge.gray { background: var(--fill); color: var(--quiet); }
+
+/* Segmented control (unused fallback) */
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; background: var(--fill); padding: 4px; border-radius: 14px; }
+
+/* Selectable cards (join type / plan) */
+.pick-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.pick-card {
+  background: var(--card); border-radius: 18px; padding: 15px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--fill);
+  cursor: pointer; width: 100%;
+  transition: box-shadow 120ms ease-out, transform 120ms ease-out;
+}
+.pick-card:active { transform: scale(.99); }
+.pick-card.selected { box-shadow: 0 0 0 2px var(--key); }
+.pick-body { min-width: 0; flex: 1; }
+.pick-title { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.pick-sub { display: block; font-size: 12.5px; color: var(--quiet); margin-top: 3px; line-height: 1.4; }
+.pick-dot {
+  width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+  border: 1.5px solid var(--faint); display: grid; place-items: center; color: transparent;
+}
+.pick-card.selected .pick-dot { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.pick-dot::after { content: ""; width: 9px; height: 5px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translate(1px, -1px); }
+
+/* Form fields */
+.field { margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.label { display: block; font-size: 13px; font-weight: 600; color: var(--quiet); margin-bottom: 6px; }
+.input, .select {
+  width: 100%; height: 48px; padding: 0 14px; border-radius: var(--r-part);
+  background: var(--fill); color: var(--text); outline: none;
+}
+.input:focus, .select:focus { box-shadow: 0 0 0 2px var(--key); }
+.input::placeholder { color: var(--faint); }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+/* Document rows */
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-row {
+  background: var(--fill); border-radius: 14px; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px;
+}
+.doc-main { min-width: 0; flex: 1; }
+.doc-name { font-size: 14px; font-weight: 600; }
+.doc-file { font-size: 12px; color: var(--quiet); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-btn {
+  position: relative; overflow: hidden;
+  flex-shrink: 0; height: 38px; padding: 0 12px; border-radius: 10px;
+  background: var(--card); color: var(--text); font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  white-space: nowrap;
+}
+.upload-btn.ok { background: var(--green-soft); color: var(--green); }
+.upload-btn.danger { background: var(--red-soft); color: var(--red); }
+
+/* Checkbox row */
+.check-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 0; cursor: pointer; min-height: 44px;
+}
+.check-row + .check-row { border-top: 1px solid var(--fill); }
+.chk {
+  width: 22px; height: 22px; border-radius: 6px;
+  border: 1.5px solid var(--quiet); flex-shrink: 0; margin-top: 1px;
+  display: grid; place-items: center;
+  background: transparent; color: transparent;
+}
+.chk.checked { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.chk::after { content: ""; width: 10px; height: 5px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translate(1px, -1px); }
+.check-txt { font-size: 14px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.check-sub { display: block; font-size: 12px; font-weight: 400; color: var(--quiet); margin-top: 2px; line-height: 1.45; }
+
+/* Action buttons */
+.btn-row { display: flex; gap: 8px; margin-top: 14px; }
+.btn {
+  flex: 1; height: 50px; border-radius: 14px; padding: 0 18px;
+  font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 120ms ease-out, opacity 150ms ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--key); color: var(--on-key); }
+.btn.ghost { background: var(--fill); color: var(--text); }
+.btn.accent { background: var(--accent); color: #FFFFFF; }
+.btn.block { width: 100%; }
+.btn.sm { height: 42px; font-size: 13px; border-radius: 12px; }
+
+/* Alert / notice box */
+.alert-box {
+  border-radius: 14px; padding: 14px; margin-top: 10px;
+  background: var(--fill); font-size: 13.5px; line-height: 1.5;
+}
+.alert-box.green { background: var(--green-soft); color: var(--green); }
+.alert-box.amber { background: var(--amber-soft); color: var(--amber); }
+.alert-box.red { background: var(--red-soft); color: var(--red); }
+.alert-box strong { display: block; }
+
+/* kv rows */
+.kv-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; gap: 12px; font-size: 14px; }
+.kv-k { color: var(--quiet); }
+.kv-v { font-weight: 700; text-align: right; }
+
+/* Selectable chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-pick {
+  flex: 0 0 auto; height: 36px; padding: 0 13px;
+  border-radius: 999px; background: var(--fill); color: var(--quiet);
+  font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.chip-pick:active { transform: scale(.96); }
+.chip-pick.on { background: var(--key); color: var(--on-key); }
+
+/* Option grids */
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.res-opt {
+  min-height: 52px; padding: 10px 12px; border-radius: 12px;
+  background: var(--fill); font-size: 13px; font-weight: 600; color: var(--quiet);
+  text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; line-height: 1.3;
+}
+.res-opt.on { background: var(--key); color: var(--on-key); }
+.res-opt small { font-size: 11.5px; font-weight: 500; opacity: .78; }
+.res-opt .tag { display: inline-block; margin-left: 4px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 46px; padding: 10px 14px; border-radius: 12px;
+  background: var(--fill); font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  cursor: pointer;
+}
+.opt-row.on { background: var(--key); color: var(--on-key); }
+.opt-dot { width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid var(--faint); flex-shrink: 0; display: grid; place-items: center; }
+.opt-row.on .opt-dot { border-color: currentColor; }
+.opt-row.on .opt-dot::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 18px);
+  transform: translateX(-50%); background: var(--key); color: var(--on-key);
+  padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  z-index: 90; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+  transition: opacity 180ms ease; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; }
+
+.demo-note { text-align: center; font-size: 12px; color: var(--faint); padding: 16px 8px 4px; line-height: 1.45; }
+.log-list { display: flex; flex-direction: column; gap: 6px; }
+.log-row {
+  background: var(--fill); border-radius: 12px; padding: 10px 12px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  font-size: 12.5px; line-height: 1.4;
+}
+.log-row b { flex-shrink: 0; font-weight: 600; }
+.log-row span { text-align: right; color: var(--quiet); min-width: 0; }
+
+/* Bottom nav (mobile) */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: var(--card);
+  padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  box-shadow: 0 -4px 20px rgb(0 0 0 / .06);
+}
+.nav-btn {
+  min-height: 50px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11.5px; font-weight: 600; color: var(--quiet);
+}
+.nav-btn.active { color: var(--text); }
+
+/* Unified quick links: union join + 24h AI counsel (always visible under header) */
+.quick-bar {
+  max-width: 960px; margin: 8px auto 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.quick-btn {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  min-height: 44px; padding: 7px 10px; border-radius: 14px;
+  background: var(--card); color: var(--text);
+}
+.quick-btn.join { background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%); color: #FFFFFF; }
+.quick-btn.counsel { box-shadow: inset 0 0 0 1.5px #B8933A; }
+.quick-btn.join.current { box-shadow: 0 0 0 2px #B8933A; }
+.quick-btn.counsel.current { background: #FBF3E2; box-shadow: inset 0 0 0 2px #B8933A; }
+.quick-ic { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; }
+.quick-btn.join .quick-ic { background: rgb(255 255 255 / .14); color: #E3C15B; }
+.quick-btn.counsel .quick-ic { background: #FBF3E2; color: #8C6D22; }
+.quick-btn.counsel.current .quick-ic { background: #F3E6C8; }
+.quick-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.quick-tx strong { font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick-tx small { font-size: 10.5px; line-height: 1.25; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick-btn.join .quick-tx small { color: rgb(255 255 255 / .8); }
+.quick-ar { flex-shrink: 0; font-size: 14px; font-weight: 700; color: #B8933A; }
+.quick-btn.join .quick-ar { color: #E3C15B; }
+@media (prefers-color-scheme: dark) {
+  .quick-btn.counsel .quick-ic { background: rgb(184 147 58 / .18); color: #E3C15B; }
+  .quick-btn.counsel.current { background: rgb(184 147 58 / .22); }
+  .quick-btn.counsel.current .quick-ic { background: rgb(184 147 58 / .3); }
+}
+@media (max-width: 520px) {
+  .quick-btn { justify-content: center; padding: 7px 8px; }
+  .quick-ic, .quick-ar { display: none; }
+  .quick-tx { flex: 0 1 auto; text-align: center; align-items: center; }
+  .quick-tx small { font-size: 9.5px; }
+}
+
+/* Visa tab CTA */
+.visa-cta {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 10px 14px; margin-bottom: 12px; border-radius: 14px;
+  background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%);
+  color: #FFFFFF; font-size: 13px; font-weight: 800; text-align: center; line-height: 1.4;
+  box-shadow: 0 4px 14px rgb(27 54 93 / .18);
+}
+.visa-cta:active { transform: scale(.98); }
+
+/* Footer */
+.site-foot {
+  max-width: 960px; margin: 6px auto 0; padding: 16px 16px 6px;
+  border-top: 1px solid rgb(0 0 0 / .07);
+  text-align: center; font-size: 12px; line-height: 1.55; color: var(--quiet);
+}
+.site-foot strong { color: var(--text); font-weight: 700; }
+.site-foot p { margin: 4px 0 0; }
+@media (prefers-color-scheme: dark) { .site-foot { border-top-color: rgb(255 255 255 / .08); } }
+
+@media (min-width: 760px) {
+  body { padding-bottom: 40px; }
+  .bottom-nav { display: none; }
+  .top-tabs { display: flex; }
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .toast { bottom: 28px; }
 }
 </style>
 </head>
 <body>
-<a class="sr" href="#main">본문 바로가기</a>
-<nav class="nfiu-uninav" aria-label="NFIU 앱 바로가기">
-<div class="nfiu-uninav-in">
-<a class="nfiu-uninav-home" href="../">← NFIU 앱 홈</a>
-<span class="nfiu-uninav-links">
-<a href="../#jobs">채용</a>
-<a href="../#visa">비자 무료</a>
-<a href="join-apply.html" aria-current="page">조합원 가입</a>
-<a href="counsel.html">24h AI 상담</a>
-</span>
-</div>
-</nav>
-<div class="util">
-<div class="wrap util-in">
-<span class="util-l"><b>한국노총 외기노련</b> 전국외국인산업노동조합 <i class="ut-sep"></i><svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg> 대표전화 <a href="tel:042-824-7472">042-824-7472</a> · <a href="tel:042-824-7473">042-824-7473</a> <i class="ut-sep"></i>평일 09:00~18:00</span>
-<div class="util-r">
-<a class="ut-em" href="http://www.nfiu.store/pages/counsel-emergency.html">긴급 신고 · 신문고</a>
-<a href="http://www.nfiu.store/pages/login.html">로그인</a>
-<a href="http://www.nfiu.store/pages/login.html#signup">회원가입</a>
-<a href="http://www.nfiu.store/partner/index.html">기관·지자체</a>
-<button type="button" class="langbtn" id="langBtn" aria-expanded="false" aria-controls="langPanel"><svg class="ico" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span id="langCur">한국어</span><span aria-hidden="true">▾</span></button>
-</div>
-</div>
-</div>
-<div class="langpanel" id="langPanel" hidden>
-<div class="wrap">
-<div class="langgrid" id="langGrid"></div>
-<p>브라우저·기기 언어를 감지해 첫 화면 언어를 자동 추천합니다. 조합 규약·개인정보 동의·법률·비자 안내는 AI 번역 후 전문 검수본으로 제공됩니다. <span class="langnote-l">한국어 외 언어를 선택하시면 조합 다국어 안내 페이지(www.nfiu.store)로 이동합니다.</span></p>
-</div>
-</div>
-<header class="hd">
-<div class="wrap hd-in">
-<a class="logo" href="../"><img src="../images/logo.png" alt="한국노총 전국외국인산업노동조합" width="210" height="42"></a>
-<nav class="gnb" id="gnb" aria-label="주 메뉴"><ul class="gnb-l"><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/about.html">조합소개</a><div class="sub"><a href="http://www.nfiu.store/pages/about.html">위원장 인사말 · 조합 개요</a><a href="http://www.nfiu.store/pages/about-branches.html">전국 지부 안내</a><a href="http://www.nfiu.store/pages/about-rules.html">조합 규약</a><a href="http://www.nfiu.store/pages/about-location.html">오시는 길</a></div></li><li class="m on"><a class="m-a" href="join-apply.html" aria-current="true">조합원 가입</a><div class="sub"><a href="join-apply.html">가입 안내 · 가입 대상</a><a href="join-apply.html">가입 신청</a><a href="http://www.nfiu.store/pages/join-status.html">심사 현황</a><a href="http://www.nfiu.store/pages/mypage.html">디지털 조합원증</a></div></li><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/welfare.html">복지안내</a><div class="sub"><a href="http://www.nfiu.store/pages/welfare.html">조합원 복지 혜택</a><a href="http://www.nfiu.store/pages/welfare.html#tiers">등급별 혜택 비교</a><a href="http://www.nfiu.store/pages/welfare-mobile.html">외국인 통신요금 지원</a></div></li><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/job-support.html">취업지원</a><div class="sub"><a href="http://www.nfiu.store/pages/job-support.html">비자별 취업지원</a><a href="http://www.nfiu.store/pages/job-student.html">유학생 취업안내</a><a href="http://www.nfiu.store/pages/job-support.html#mou">국가별 지자체 MOU</a><a href="http://www.nfiu.store/pages/kolinka-jobs.html">코링카 잡매칭 연계</a></div></li><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/visa.html">비자·행정</a><div class="sub"><a href="http://www.nfiu.store/pages/visa.html">체류자격 안내</a><a href="http://www.nfiu.store/pages/visa-regional.html">광역비자 안내</a><a href="http://www.nfiu.store/pages/visa-apply.html">비자 대행 신청</a><a href="http://www.nfiu.store/pages/visa-track.html">진행 현황</a><a href="http://www.nfiu.store/pages/visa-alert.html">만료 알림</a></div></li><li class="m"><a class="m-a" href="counsel.html">상담·법률</a><div class="sub"><a href="counsel.html">24h AI 다국어 상담</a><a href="counsel.html">법률상담</a><a href="http://www.nfiu.store/pages/counsel-expert.html">전문가 1:1 비밀상담</a><a href="http://www.nfiu.store/pages/counsel-emergency.html">긴급 신고 · 신문고</a></div></li><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/academy.html">교육센터</a><div class="sub"><a href="http://www.nfiu.store/pages/academy.html">교육 과정</a><a href="http://www.nfiu.store/pages/academy-e74.html">비자 전환 교육</a><a href="http://www.nfiu.store/pages/academy-files.html">다국어 자료실</a></div></li><li class="m"><a class="m-a" href="http://www.nfiu.store/pages/kolinka.html">코링카 연계</a><div class="sub"><a href="http://www.nfiu.store/pages/kolinka.html">이관 절차</a><a href="http://www.nfiu.store/pages/kolinka-study.html">유학 정보 신청</a><a href="http://www.nfiu.store/pages/kolinka-jobs.html">잡매칭 · 계절근로</a><a href="http://www.nfiu.store/pages/kolinka-tour.html">관광 · 월드캠프</a></div></li><li class="m"><a class="m-a" href="../">게시판</a><div class="sub"><a href="../">공지사항</a><a href="http://www.nfiu.store/pages/board-free.html">자유게시판</a></div></li></ul></nav>
-<div class="hd-act">
-<a class="btn btn-red" href="join-apply.html">조합원 가입</a>
-</div>
-<button type="button" class="menubtn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">NFIU</span>
+      <span class="brand-sub" data-i18n="brandSub">전국외국인산업노동조합</span>
+    </div>
+    <nav class="top-tabs" aria-label="Primary">
+      <a class="top-tab" href="../#jobs">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span data-i18n="tabJobs">채용</span>
+      </a>
+      <a class="top-tab" href="../#visa">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span data-i18n="tabVisa">비자 무료</span>
+      </a>
+      <a class="top-tab" href="../#nearby">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="tabLbs">내 주변</span>
+      </a>
+      <a class="top-tab" href="../#track">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        <span data-i18n="tabTrack">위치 확인</span>
+      </a>
+    </nav>
+    <div class="lang-row" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="vi">VI</button>
+      <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+    </div>
+  </div>
+  <nav class="quick-bar" aria-label="가입 · 상담 바로가기">
+    <a class="quick-btn join current" href="join-apply.html" aria-current="page">
+      <span class="quick-ic" aria-hidden="true"><svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+      <span class="quick-tx"><strong data-i18n="qaJoin">조합원 가입</strong><small data-i18n="qaJoinSub">월 4,900원 · 비자 무료 · 상해보험</small></span>
+      <span class="quick-ar" aria-hidden="true">→</span>
+    </a>
+    <a class="quick-btn counsel" href="counsel.html">
+      <span class="quick-ic" aria-hidden="true"><svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="quick-tx"><strong data-i18n="qaCounsel">24h AI 상담</strong><small data-i18n="qaCounselSub">대학정보·입학상담·비자 문의</small></span>
+      <span class="quick-ar" aria-hidden="true">→</span>
+    </a>
+  </nav>
 </header>
-<main id="main">
-<section class="pghead">
-<svg class="hero-deco" viewBox="0 0 200 200" aria-hidden="true" style="opacity:.10;width:460px;height:460px;top:-160px"><path d="M30 120 C10 60 70 10 140 30" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"></path><path d="M170 80 C190 140 130 190 60 170" fill="none" stroke="#E44A66" stroke-width="16" stroke-linecap="round"></path></svg>
-<div class="wrap">
-<div class="crumb"><a href="../">홈</a> › <a href="join-apply.html">조합원 가입</a> › 가입 신청</div>
-<h1>조합원 가입 신청</h1>
-<p>외국인 유학생 조합원 가입과 계절제 근로자 등록을 한 곳에서 신청하세요. 조합비는 월납 4,900원 · 년 일시불 55,960원(5% 할인) 중 선택할 수 있으며, 비자 무료 신청과 상해보험 자동 등록이 함께 제공됩니다.</p>
-</div>
-</section>
-<nav class="lnb" aria-label="하위 메뉴"><div class="wrap"><a href="join-apply.html">가입 안내 · 가입 대상</a><a href="join-apply.html" class="on" aria-current="page">가입 신청</a><a href="http://www.nfiu.store/pages/join-status.html">심사 현황</a><a href="http://www.nfiu.store/pages/mypage.html">디지털 조합원증</a></div></nav>
-<section class="sec" id="apply" style="padding-top:40px">
-<div class="wrap split">
-<form class="card stack jform" id="joinForm" style="padding:32px;gap:24px" novalidate>
 
-<div class="stack" style="gap:6px">
-<h2 class="h3">가입 유형 선택</h2>
-<p class="muted" style="font-size:14px">유형을 선택하면 해당 신청서가 펼쳐집니다.</p>
-</div>
-<fieldset class="stack" style="gap:10px;border:0;padding:0;margin:0">
-<legend class="sr">가입 유형</legend>
-<div class="jpicks">
-<label class="jpick"><input type="radio" name="jtype" value="student" checked><span class="jpick-in"><em>1</em><span><b>외국인 유학생 조합원 가입</b><span class="hint">D-2 · D-4 유학생 · 비자무료·상해보험</span></span></span></label>
-<label class="jpick"><input type="radio" name="jtype" value="season"><span class="jpick-in"><em>2</em><span><b>계절제 근로자 등록</b><span class="hint">E-8 농축산 · 어업 계절근로</span></span></span></label>
-</div>
-</fieldset>
+<main class="wrap">
+  <div class="hero">
+    <h1 class="hero-title" data-i18n="heroTitle">조합원 가입 신청</h1>
+    <p class="hero-sub" data-i18n="heroSub">외국인 유학생 조합원 가입 · 계절제 근로자 등록 — 조합비 월 4,900원, 비자 무료, 상해보험 자동 등록</p>
+  </div>
 
-<!-- 1. 위치정보 · 푸시 · 메일 동의 -->
-<div class="fsec">
-<div class="fsec-h"><span class="fno">1</span><h3>위치정보 · 푸시 · 메일 동의</h3></div>
-<div class="stack" style="gap:10px">
-<label class="check"><input type="checkbox" id="agreeRules"><span><b>[필수]</b> 조합 규약 동의 <span class="hint">(선택 언어 번역본 제공)</span></span></label>
-<label class="check"><input type="checkbox" id="agreePrivacy"><span><b>[필수]</b> 개인정보(민감정보 포함) 수집·이용 동의</span></label>
-<label class="check"><input type="checkbox" id="agreeLoc"><span><b>[필수]</b> 위치정보 이용 동의</span></label>
-<label class="check"><input type="checkbox" id="agreePush"><span><b>[선택]</b> 푸시 알림 수신 동의 <span class="hint">— 비자 체류 만기 1개월 전부터 자동 푸시 알림 전송 포함</span></span></label>
-<label class="check"><input type="checkbox" id="agreeMail"><span><b>[선택]</b> 이메일 수신 동의</span></label>
-</div>
-<div class="notice n-info" data-only="season" hidden>
-<svg class="ico" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
-<span><b>계절제 근로자 위치정보 동의 안내</b><br>“사망, 긴급 상황 시 나를 보호하고 최소한의 인권을 보호하고자 합니다.”</span>
-</div>
-</div>
+  <form id="joinForm" novalidate>
 
-<!-- 2. 여권 사진 찍어서 등록 -->
-<div class="fsec">
-<div class="fsec-h"><span class="fno">2</span><h3>여권 사진 찍어서 등록</h3></div>
-<p class="fsec-sub">스마트폰 카메라로 여권을 촬영하면 본인확인이 완료됩니다. 여권 사진은 본인확인 목적으로만 사용합니다.</p>
-<label class="shot-drop" id="passportDrop" for="passportFile">
-<svg class="ico" style="width:34px;height:34px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-<b>여권 사진 촬영하기</b>
-<span class="hint">탭하면 카메라가 바로 열립니다</span>
-</label>
-<input type="file" id="passportFile" class="sr" accept="image/*" capture="environment">
-<div class="shot-prev" id="passportPrev" hidden>
-<img id="passportImg" alt="여권 사진 미리보기">
-<div class="shot-meta">
-<b id="passportName"></b>
-<div class="row" style="gap:8px">
-<label class="btn btn-line btn-sm" for="passportFile">다시 찍기</label>
-<button type="button" class="btn btn-g btn-sm" id="passportDel">삭제</button>
-</div>
-</div>
-</div>
-<div class="ocr" id="ocrDemo" hidden>
-<div class="ocr-h"><b>여권 정보 자동 인식 체험 <span class="tag t-navy">데모</span></b></div>
-<p class="ocr-sub">운영 시에는 여권 사진에서 성명·국적·여권번호·만료일을 자동으로 읽어 입력합니다. 지금은 샘플 값으로 화면을 확인해 보세요.</p>
-<button type="button" class="btn btn-line btn-sm" id="ocrFill">샘플 인식 결과 채우기</button>
-<div class="ocr-out" id="ocrOut" hidden>
-<div class="ocr-row"><span>성명</span><b>KHAN ABDUL</b></div>
-<div class="ocr-row"><span>국적</span><b>파키스탄 (PAK)</b></div>
-<div class="ocr-row"><span>여권번호</span><b>AP1234567</b></div>
-<div class="ocr-row"><span>만료일</span><b>2031-05-14</b></div>
-<p class="ocr-note">데모용 샘플 값입니다. 실제 여권 정보가 아니며 서버로 전송되지 않습니다.</p>
-</div>
-</div>
-</div>
+    <!-- 가입 유형 선택 -->
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="secType">가입 유형 선택</h2>
+    </div>
+    <fieldset style="border:0;padding:0;margin:0 0 12px">
+      <legend class="vh" data-i18n="secType">가입 유형 선택</legend>
+      <div class="pick-list" style="margin-bottom:0">
+        <label class="pick-card selected" id="pickStudent">
+          <input class="vh" type="radio" name="jtype" value="student" checked>
+          <span class="pick-body">
+            <span class="pick-title" data-i18n="typeStudentTitle">1. 외국인 유학생 조합원 가입</span>
+            <span class="pick-sub" data-i18n="typeStudentHint">D-2 · D-4 유학생 · 월 4,900원 · 비자 무료 · 상해보험</span>
+          </span>
+          <span class="pick-dot" aria-hidden="true"></span>
+        </label>
+        <label class="pick-card" id="pickSeason">
+          <input class="vh" type="radio" name="jtype" value="season">
+          <span class="pick-body">
+            <span class="pick-title" data-i18n="typeSeasonTitle">2. 계절제 근로자 등록</span>
+            <span class="pick-sub" data-i18n="typeSeasonHint">E-8 농축산 · 어업 계절근로</span>
+          </span>
+          <span class="pick-dot" aria-hidden="true"></span>
+        </label>
+      </div>
+    </fieldset>
 
-<!-- 3. 연락처 / 간편 등록 -->
-<div class="fsec">
-<div class="fsec-h"><span class="fno">3</span><h3>연락처 · 간편 등록</h3></div>
-<div class="g2" style="gap:12px">
-<div class="field"><label for="jphone">전화번호</label><input class="in" id="jphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
-<div class="field"><label for="jemail">이메일</label><input class="in" id="jemail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com"></div>
-</div>
-<div class="sso">
-<button type="button" class="btn btn-g" id="googleBtn"><span class="gmark" aria-hidden="true">G</span> Google로 간편 등록</button>
-<button type="button" class="btn btn-kakao" id="kakaoBtn"><svg class="ico" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.1c0 2.5 1.7 4.7 4.2 6l-1 3.7 4.2-2.8c.6.1 1.2.1 1.8.1 5.1 0 9.2-3.2 9.2-7S17.1 4 12 4z"></path></svg> 카카오로 간편 등록</button>
-</div>
-<div class="sso-badge" id="ssoBadge" role="status" hidden>정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동</div>
-</div>
+    <!-- 필수 · 선택 동의 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title" data-i18n="secAgree">필수 · 선택 동의</h2>
+      </div>
+      <div>
+        <label class="check-row">
+          <input class="vh" type="checkbox" id="agreeRules">
+          <span class="chk" aria-hidden="true"></span>
+          <span class="check-txt"><span data-i18n="agreeRules">[필수] 조합 규약 동의</span><span class="check-sub" data-i18n="agreeRulesSub">(선택 언어 번역본 제공)</span></span>
+        </label>
+        <label class="check-row">
+          <input class="vh" type="checkbox" id="agreePrivacy">
+          <span class="chk" aria-hidden="true"></span>
+          <span class="check-txt"><span data-i18n="agreePrivacy">[필수] 개인정보(민감정보 포함) 수집·이용 동의</span></span>
+        </label>
+        <label class="check-row">
+          <input class="vh" type="checkbox" id="agreeLoc">
+          <span class="chk" aria-hidden="true"></span>
+          <span class="check-txt"><span data-i18n="agreeLoc">[필수] 위치정보 이용 동의</span></span>
+        </label>
+        <label class="check-row">
+          <input class="vh" type="checkbox" id="agreePush">
+          <span class="chk" aria-hidden="true"></span>
+          <span class="check-txt"><span data-i18n="agreePush">[선택] 푸시 알림 수신 동의</span><span class="check-sub" data-i18n="agreePushSub">비자 체류 만기 D-30 알림 등</span></span>
+        </label>
+        <label class="check-row">
+          <input class="vh" type="checkbox" id="agreeMail">
+          <span class="chk" aria-hidden="true"></span>
+          <span class="check-txt"><span data-i18n="agreeMail">[선택] 이메일 수신 동의</span></span>
+        </label>
+      </div>
+      <div class="alert-box amber" id="seasonRights" hidden>
+        <strong data-i18n="seasonRightsTitle">계절제 근로자 위치정보 동의 안내</strong>
+        <span>“<span id="seasonRightsQuote">사망, 긴급 상황 시 나를 보호하고 최소한의 인권을 보호하고자 합니다.</span>”</span>
+      </div>
+    </section>
 
-<!-- 4. 보유 언어 / 희망 근무 분야 (선택) -->
-<div class="fsec">
-<div class="fsec-h"><span class="fno">4</span><h3>보유 언어 · 희망 근무 분야 <span class="tag t-gray" style="margin-left:4px">선택</span></h3></div>
-<p class="fsec-sub">일자리 매칭과 정착 상담에 활용됩니다. 선택하지 않아도 신청할 수 있습니다.</p>
-<div class="stack" style="gap:8px">
-<span class="lbl">보유 언어 <span class="hint" style="font-weight:500">· 복수 선택</span></span>
-<div class="chips" id="langChips" role="group" aria-label="보유 언어">
-<label class="chipx"><input type="checkbox" name="lang" value="한국어"><span>한국어</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="English"><span>English</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="Tiếng Việt"><span>Tiếng Việt</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="中文"><span>中文</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="ภาษาไทย"><span>ภาษาไทย</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="O‘zbek"><span>O‘zbek</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="ខ្មែរ"><span>ខ្មែរ</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="नेपाली"><span>नेपाली</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="Монгол"><span>Монгол</span></label>
-<label class="chipx"><input type="checkbox" name="lang" value="Filipino"><span>Filipino</span></label>
-</div>
-</div>
-<div class="stack" style="gap:8px">
-<span class="lbl">희망 근무 분야 <span class="hint" style="font-weight:500">· 복수 선택</span></span>
-<div class="chips" id="fieldChips" role="group" aria-label="희망 근무 분야">
-<label class="chipx"><input type="checkbox" name="field" value="농업·축산"><span>농업·축산</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="어업"><span>어업</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="제조·포장"><span>제조·포장</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="음식점·서빙"><span>음식점·서빙</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="편의점·매장"><span>편의점·매장</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="물류·배송"><span>물류·배송</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="사무·번역"><span>사무·번역</span></label>
-<label class="chipx"><input type="checkbox" name="field" value="기타"><span>기타</span></label>
-</div>
-</div>
-</div>
+    <!-- 여권 사진 촬영 · 등록 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title" data-i18n="secPassport">여권 사진 촬영 · 등록</h2>
+      </div>
+      <p class="card-sub" data-i18n="passportHint">스마트폰 카메라로 여권을 촬영하면 본인확인이 완료됩니다. 여권 사진은 본인확인 목적으로만 사용합니다.</p>
 
-<!-- 5. 조합비 납부 안내 및 선택 -->
-<div class="fsec">
-<div class="fsec-h"><span class="fno">5</span><h3>조합비 납부 안내 및 선택</h3></div>
-<p class="fsec-sub">조합비는 월납 4,900원 또는 년 일시불 55,960원(5% 할인) 중 선택할 수 있습니다.</p>
-<fieldset class="stack" style="gap:10px;border:0;padding:0;margin:0">
-<legend class="lbl" style="margin-bottom:8px">요금 선택</legend>
-<div class="g2" style="gap:10px">
-<label class="opt"><input type="radio" name="fee" value="monthly" checked><span><b>월납 4,900원</b><br><span class="hint">매월 납부</span></span></label>
-<label class="opt"><input type="radio" name="fee" value="yearly"><span><b>년 일시불 납부 55,960원</b> <span class="tag t-red">5% 할인</span><br><span class="hint">1년치 일시불 납부</span></span></label>
-</div>
-</fieldset>
-<fieldset class="stack" style="gap:10px;border:0;padding:0;margin:0">
-<legend class="lbl" style="margin-bottom:8px">납부 수단 선택</legend>
-<div class="stack" style="gap:8px">
-<label class="opt"><input type="radio" name="pay" value="card" checked><span><b>1) 카드 일시불</b></span></label>
-<label class="opt"><input type="radio" name="pay" value="cms"><span><b>2) CMS 등록 매월 납부</b></span></label>
-<label class="opt"><input type="radio" name="pay" value="cash"><span><b>3) 현금 온라인 계좌 납부</b></span></label>
-</div>
-<div class="cashopts" id="cashOpts" hidden>
-<div class="lbl">현금 온라인 계좌 납부 옵션</div>
-<div class="g2" style="gap:8px">
-<label class="opt"><input type="radio" name="cashOpt" value="연체납부"><span><b>연체납부</b></span></label>
-<label class="opt"><input type="radio" name="cashOpt" value="1회 납부"><span><b>1회 납부</b></span></label>
-<label class="opt"><input type="radio" name="cashOpt" value="6회 납부"><span><b>6회 납부</b></span></label>
-<label class="opt"><input type="radio" name="cashOpt" value="12회 납부"><span><b>12회 납부</b></span></label>
-</div>
-</div>
-</fieldset>
-</div>
+      <div class="doc-row" id="passportDrop">
+        <div class="doc-main">
+          <div class="doc-name" data-i18n="docPassportName">여권 인적사항면</div>
+          <div class="doc-file" id="passportEmptyTxt" data-i18n="passportEmpty">선택된 사진 없음</div>
+        </div>
+        <label class="upload-btn" for="passportCam">
+          <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span data-i18n="btnCam">촬영</span>
+        </label>
+        <label class="upload-btn" for="passportFile">
+          <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-i18n="btnFile">파일</span>
+        </label>
+      </div>
+      <input class="vh" type="file" id="passportCam" accept="image/*" capture="environment">
+      <input class="vh" type="file" id="passportFile" accept="image/*">
 
-<!-- 1. 외국인 유학생 전용 -->
-<div class="stack" data-type-panel="student" style="gap:14px">
-<div class="fsec" style="background:var(--bg2)">
-<div class="fsec-h"><span class="fno">6</span><h3>비자 무료 신청</h3></div>
-<div class="visa-card on" id="visaCardStudent">
-<div class="visa-head">
-<label class="check"><input type="checkbox" id="visaStudent" class="visa-toggle" checked><span>비자 무료 신청</span></label>
-<span class="tag t-navy">무료</span>
-</div>
-<div class="visa-body">
-<div class="stack" style="gap:8px">
-<div class="lbl">비자 유형 선택</div>
-<div class="vtype-list">
-<label class="opt"><input type="radio" name="visaTypeStudent" value="공공형" checked><span><b>1. 공공형</b></span></label>
-<label class="opt"><input type="radio" name="visaTypeStudent" value="농가형"><span><b>2. 농가형</b></span></label>
-<label class="opt"><input type="radio" name="visaTypeStudent" value="이주민가족 초청형"><span><b>3. 이주민가족 초청형</b></span></label>
-</div>
-</div>
-<div class="stack" style="gap:8px">
-<div class="expiry" data-expiry="student">
-<div class="expiry-h"><b>비자 체류 만기 알림</b><span class="tag t-red">D-30 푸시</span></div>
-<div class="expiry-g">
-<div class="field"><label for="visaExpStudent">현재 비자(체류) 만료일</label><input class="in" type="date" id="visaExpStudent" name="visaExpStudent"></div>
-<label class="check expiry-tg"><input type="checkbox" id="visaAlertStudent" checked><span>만기 1개월 전(D-30)부터 자동 푸시 알림 신청</span></label>
-</div>
-<p class="expiry-note" id="visaExpNoteStudent">만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)</p>
-</div>
-<div class="lbl"><span id="visaTypeLabel">공공형</span> 첨부서류 <span class="hint" style="font-weight:500">· 서류 1 ~ 서류 5 (카메라 스캔 또는 파일 선택)</span></div>
-<div class="slots">
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 1</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-1">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-1" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-1">파일 선택</label><input class="sr slot-input" type="file" id="st-file-1" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 1 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 2</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-2">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-2" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-2">파일 선택</label><input class="sr slot-input" type="file" id="st-file-2" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 2 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 3</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-3">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-3" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-3">파일 선택</label><input class="sr slot-input" type="file" id="st-file-3" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 3 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 4</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-4">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-4" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-4">파일 선택</label><input class="sr slot-input" type="file" id="st-file-4" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 4 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 5</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="st-cam-5">카메라로 스캔</label><input class="sr slot-input" type="file" id="st-cam-5" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="st-file-5">파일 선택</label><input class="sr slot-input" type="file" id="st-file-5" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 5 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-</div>
-</div>
-</div>
-</div>
-<div class="visa-ins">
-<input type="checkbox" id="insurance" checked disabled aria-label="상해보험 무료 신청 자동 등록" style="width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none">
-<div>
-<b style="font-size:15px">상해보험 무료 신청 <span class="tag t-green" style="margin-left:4px">자동 등록</span></b>
-<p>조합원 가입 신청 시 자동 등록됩니다</p>
-</div>
-</div>
-</div>
-</div>
+      <div id="passportPrev" hidden style="margin-top:10px">
+        <img id="passportImg" class="passport-img" alt="여권 사진 미리보기" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;background:var(--fill);display:block">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px">
+          <span class="doc-file" id="passportName" style="min-width:0"></span>
+          <span style="display:flex;gap:6px;flex-shrink:0">
+            <label class="upload-btn" for="passportCam"><span data-i18n="btnRetake">다시 찍기</span></label>
+            <button type="button" class="upload-btn danger" id="passportDel"><span data-i18n="btnDelete">삭제</span></button>
+          </span>
+        </div>
+      </div>
 
-<!-- 2. 계절제 근로자 전용 -->
-<div class="stack" data-type-panel="season" style="gap:14px" hidden>
-<div class="fsec" style="background:var(--bg2)">
-<div class="fsec-h"><span class="fno">6</span><h3>비자 무료 신청 · 비자 등록</h3></div>
-<div class="visa-card on" id="visaCardSeason">
-<div class="visa-head">
-<label class="check"><input type="checkbox" id="visaSeason" class="visa-toggle" checked><span>비자 무료 신청</span></label>
-<span class="tag t-navy">무료</span>
-</div>
-<div class="visa-body">
-<div class="stack" style="gap:8px">
-<div class="expiry" data-expiry="season">
-<div class="expiry-h"><b>비자 체류 만기 알림</b><span class="tag t-red">D-30 푸시</span></div>
-<div class="expiry-g">
-<div class="field"><label for="visaExpSeason">현재 비자(체류) 만료일</label><input class="in" type="date" id="visaExpSeason" name="visaExpSeason"></div>
-<label class="check expiry-tg"><input type="checkbox" id="visaAlertSeason" checked><span>만기 1개월 전(D-30)부터 자동 푸시 알림 신청</span></label>
-</div>
-<p class="expiry-note" id="visaExpNoteSeason">만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)</p>
-</div>
-<div class="lbl">비자 등록 첨부서류 <span class="hint" style="font-weight:500">· 서류 1 ~ 서류 5 (카메라 스캔 또는 파일 선택)</span></div>
-<div class="slots">
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 1</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-1">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-1" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-1">파일 선택</label><input class="sr slot-input" type="file" id="se-file-1" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 1 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 2</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-2">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-2" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-2">파일 선택</label><input class="sr slot-input" type="file" id="se-file-2" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 2 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 3</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-3">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-3" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-3">파일 선택</label><input class="sr slot-input" type="file" id="se-file-3" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 3 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 4</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-4">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-4" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-4">파일 선택</label><input class="sr slot-input" type="file" id="se-file-4" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 4 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-<div class="slot"><div class="slot-hd"><span class="slot-no">서류 5</span><span class="slot-st">미등록</span></div><div class="slot-btns"><label class="btn btn-line btn-sm" for="se-cam-5">카메라로 스캔</label><input class="sr slot-input" type="file" id="se-cam-5" accept="image/*" capture="environment"><label class="btn btn-g btn-sm" for="se-file-5">파일 선택</label><input class="sr slot-input" type="file" id="se-file-5" accept="image/*"></div><div class="slot-prev" hidden><img alt="서류 5 미리보기"><div class="slot-meta"><b class="slot-name"></b><button type="button" class="slot-del">삭제</button></div></div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+      <div class="alert-box" id="ocrDemo" hidden style="margin-top:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong data-i18n="ocrTitle">여권 정보 자동 인식 체험</strong>
+          <span class="badge gray" data-i18n="ocrTag">데모</span>
+        </div>
+        <p style="margin:6px 0 10px;color:var(--quiet);font-size:12.5px" data-i18n="ocrSub">운영 시에는 여권 사진에서 성명·국적·여권번호·만료일을 자동으로 읽어 입력합니다. 지금은 샘플 값으로 화면을 확인해 보세요.</p>
+        <button type="button" class="btn ghost sm" id="ocrFill" data-i18n="btnOcr">샘플 인식 결과 채우기</button>
+        <div id="ocrOut" hidden style="margin-top:10px">
+          <div class="kv-row" style="padding:5px 0"><span class="kv-k" data-i18n="ocrName">성명</span><span class="kv-v">KHAN ABDUL</span></div>
+          <div class="kv-row" style="padding:5px 0"><span class="kv-k" data-i18n="ocrNat">국적</span><span class="kv-v">파키스탄 (PAK)</span></div>
+          <div class="kv-row" style="padding:5px 0"><span class="kv-k" data-i18n="ocrNo">여권번호</span><span class="kv-v">AP1234567</span></div>
+          <div class="kv-row" style="padding:5px 0"><span class="kv-k" data-i18n="ocrExp">만료일</span><span class="kv-v">2031-05-14</span></div>
+          <p style="margin:6px 0 0;font-size:11.5px;color:var(--quiet)" data-i18n="ocrNote">데모용 샘플 값입니다. 실제 여권 정보가 아니며 서버로 전송되지 않습니다.</p>
+        </div>
+      </div>
+    </section>
 
-<button type="submit" class="btn btn-red btn-lg">가입 신청 접수하기</button>
-<div class="demo" id="demoResult" role="status" hidden>
-<h3>접수 화면 데모 완료</h3>
-<p class="demo-sub">실제 운영 시 서버·결제 연동 필요</p>
-<ul id="demoList"></ul>
-</div>
-</form>
+    <!-- 연락처 · 간편 등록 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title" data-i18n="secContact">연락처 · 간편 등록</h2>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label class="label" for="jphone" data-i18n="lblPhoneF">전화번호</label>
+          <input class="input" id="jphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label class="label" for="jemail" data-i18n="lblEmailF">이메일</label>
+          <input class="input" id="jemail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <button type="button" class="btn ghost sm block" id="googleBtn">
+          <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span data-i18n="btnGoogle">Google로 간편 등록</span>
+        </button>
+        <button type="button" class="btn ghost sm block" id="kakaoBtn">
+          <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.1c0 2.5 1.7 4.7 4.2 6l-1 3.7 4.2-2.8c.6.1 1.2.1 1.8.1 5.1 0 9.2-3.2 9.2-7S17.1 4 12 4z"/></svg>
+          <span data-i18n="btnKakao">카카오로 간편 등록</span>
+        </button>
+      </div>
+      <div class="alert-box" id="ssoBadge" role="status" hidden style="margin-top:10px;color:var(--quiet)" data-i18n="ssoBadge">정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동</div>
+    </section>
 
-<aside class="card pad stack" id="summary" style="gap:14px;position:sticky;top:96px">
-<span class="eyebrow">신청 요약</span>
-<h3 style="font-size:21px;line-height:1.35" id="sumType">1. 외국인 유학생 조합원 가입</h3>
-<div class="sumlist">
-<div><span>조합비</span><b id="sumFee">월납 4,900원</b></div>
-<div><span>납부 방식</span><b id="sumPay">카드 일시불</b></div>
-<div><span>비자 무료 신청</span><b id="sumVisa">신청</b></div>
-<div><span>비자 만기 알림</span><b id="sumVisaAlert">만료 1개월 전(D-30)부터 푸시 전송</b></div>
-<div><span>여권 정보 인식</span><b id="sumOcr" class="no">미인식</b></div>
-<div><span>보유 언어</span><b id="sumLang" class="no">미선택</b></div>
-<div><span>희망 분야</span><b id="sumField" class="no">미선택</b></div>
-<div data-sum-for="student"><span>비자 유형</span><b id="sumVisaType">공공형</b></div>
-<div><span>첨부서류</span><b id="sumDocs">0 / 5</b></div>
-<div data-sum-for="student"><span>상해보험</span><b id="sumIns" class="ok">자동 등록</b></div>
-</div>
-<div style="border-top:1px solid var(--line2);padding-top:14px" class="stack">
-<b style="font-size:14px">접수 후 안내</b>
-<span class="row" style="gap:8px;font-size:14px"><svg class="ico" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c1-1.5 5-1.5 6 0"></path><path d="M14 10h4M14 13h4"></path></svg> QR 디지털 조합원증</span>
-<span class="row" style="gap:8px;font-size:14px"><svg class="ico" style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg> 비자 무료 신청 진행 현황 알림</span>
-</div>
-<p class="hint">이 화면은 정적 데모입니다. 실제 운영 시 서버 저장·결제·본인확인 연동이 필요합니다.</p>
-</aside>
-</div>
-</section>
+    <!-- 보유 언어 · 희망 근무 분야 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title"><span data-i18n="secLang">보유 언어 · 희망 근무 분야</span> <span class="badge gray" style="margin-left:4px" data-i18n="tagOptional">선택</span></h2>
+      </div>
+      <p class="card-sub" data-i18n="secLangSub">일자리 매칭과 정착 상담에 활용됩니다. 선택하지 않아도 신청할 수 있습니다.</p>
+
+      <div class="field">
+        <span class="label" data-i18n="lblLang">보유 언어 (복수 선택)</span>
+        <div class="chips" id="langChips" role="group" aria-label="보유 언어">
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="한국어"><span>한국어</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="English"><span>English</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="Tiếng Việt"><span>Tiếng Việt</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="中文"><span>中文</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="ภาษาไทย"><span>ภาษาไทย</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="O‘zbek"><span>O‘zbek</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="ខ្មែរ"><span>ខ្មែរ</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="नेपाली"><span>नेपाली</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="Монгол"><span>Монгол</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="lang" value="Filipino"><span>Filipino</span></label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <span class="label" data-i18n="lblField">희망 근무 분야 (복수 선택)</span>
+        <div class="chips" id="fieldChips" role="group" aria-label="희망 근무 분야">
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="농업·축산"><span data-i18n="fld1">농업·축산</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="어업"><span data-i18n="fld2">어업</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="제조·포장"><span data-i18n="fld3">제조·포장</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="음식점·서빙"><span data-i18n="fld4">음식점·서빙</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="편의점·매장"><span data-i18n="fld5">편의점·매장</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="물류·배송"><span data-i18n="fld6">물류·배송</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="사무·번역"><span data-i18n="fld7">사무·번역</span></label>
+          <label class="chip-pick"><input class="vh" type="checkbox" name="field" value="기타"><span data-i18n="fld8">기타</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 조합비 납부 선택 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="section-title" data-i18n="secFee">조합비 납부 선택</h2>
+      </div>
+      <div class="field">
+        <span class="label" data-i18n="lblFee">요금 선택</span>
+        <div class="res-grid" role="radiogroup" aria-label="요금 선택">
+          <label class="res-opt on" data-fee="monthly">
+            <input class="vh" type="radio" name="fee" value="monthly" checked>
+            <span data-i18n="feeMonthlyTitle">월납 4,900원</span>
+            <small data-i18n="feeMonthlySub">매월 납부</small>
+          </label>
+          <label class="res-opt" data-fee="yearly">
+            <input class="vh" type="radio" name="fee" value="yearly">
+            <span><span data-i18n="feeYearlyTitle">년 일시불 55,960원</span> <span class="badge red" style="padding:2px 6px;font-size:10.5px" data-i18n="feeYearlyTag">5% 할인</span></span>
+            <small data-i18n="feeYearlySub">1년치 일시불 납부</small>
+          </label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <span class="label" data-i18n="lblPay">납부 수단 선택</span>
+        <div class="opt-list" role="radiogroup" aria-label="납부 수단 선택">
+          <label class="opt-row on" data-pay="card">
+            <span data-i18n="payCard">카드 일시불</span>
+            <input class="vh" type="radio" name="pay" value="card" checked>
+            <span class="opt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="opt-row" data-pay="cms">
+            <span data-i18n="payCms">CMS 등록 매월 납부</span>
+            <input class="vh" type="radio" name="pay" value="cms">
+            <span class="opt-dot" aria-hidden="true"></span>
+          </label>
+          <label class="opt-row" data-pay="cash">
+            <span data-i18n="payCash">현금 온라인 계좌 납부</span>
+            <input class="vh" type="radio" name="pay" value="cash">
+            <span class="opt-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div id="cashOpts" hidden style="margin-top:10px">
+          <span class="label" data-i18n="lblCash">현금 온라인 계좌 납부 옵션</span>
+          <div class="res-grid">
+            <label class="res-opt" data-cash="연체납부"><input class="vh" type="radio" name="cashOpt" value="연체납부"><span data-i18n="cashLate">연체납부</span></label>
+            <label class="res-opt" data-cash="1회 납부"><input class="vh" type="radio" name="cashOpt" value="1회 납부"><span data-i18n="cash1">1회 납부</span></label>
+            <label class="res-opt" data-cash="6회 납부"><input class="vh" type="radio" name="cashOpt" value="6회 납부"><span data-i18n="cash6">6회 납부</span></label>
+            <label class="res-opt" data-cash="12회 납부"><input class="vh" type="radio" name="cashOpt" value="12회 납부"><span data-i18n="cash12">12회 납부</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 비자 무료 이동 배너 (1줄) -->
+    <a class="visa-cta" href="../#visa" data-i18n="visaBanner">비자 무료 신청·서류 제출·만료 D-30 알림은 [비자 무료] 탭에서 바로 진행하세요 →</a>
+
+    <!-- 선택 요약 1줄 -->
+    <div class="alert-box" style="margin:0 0 10px;padding:12px 14px;font-size:13px">
+      <span class="kv-k" data-i18n="sumLabel">선택</span> · <span id="planSummary" style="font-weight:600"></span>
+    </div>
+
+    <button type="submit" class="btn primary block" id="btnSubmitJoin" data-i18n="btnSubmitJoin">가입 신청 접수하기</button>
+
+    <div class="card" id="demoResult" role="status" hidden style="margin-top:12px">
+      <span class="badge green" data-i18n="demoBadge">접수 완료 (데모)</span>
+      <h2 class="section-title" style="margin:8px 0 4px" data-i18n="demoTitle">접수 화면 데모 완료</h2>
+      <p style="font-size:12.5px;color:var(--quiet);margin:0 0 10px;line-height:1.5" data-i18n="demoSub">실제 운영 시 서버·결제 연동 필요 — 이 화면은 정적 데모로 실제 결제·저장·전송이 되지 않습니다.</p>
+      <div class="log-list" id="demoList"></div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--quiet);line-height:1.5" data-i18n="demoAfter">접수 후: QR 디지털 조합원증 발급 · 비자 무료 신청 진행 현황 알림</p>
+    </div>
+  </form>
 </main>
-<nav class="nfiu-uninav nfiu-uninav-bottom" aria-label="NFIU 앱 바로가기 하단">
-<div class="nfiu-uninav-in">
-<a class="nfiu-uninav-home" href="../">← NFIU 앱 홈</a>
-<span class="nfiu-uninav-links">
-<a href="../#jobs">채용</a>
-<a href="../#visa">비자 무료</a>
-<a href="join-apply.html" aria-current="page">조합원 가입</a>
-<a href="counsel.html">24h AI 상담</a>
-</span>
-</div>
-</nav>
-<footer class="ft">
-<div class="wrap ft-top">
-<nav class="ft-links" aria-label="하단 메뉴">
-<a href="http://www.nfiu.store/pages/sitemap.html#policy"><b>개인정보처리방침</b></a>
-<a href="http://www.nfiu.store/pages/sitemap.html#policy">이용약관</a>
-<a href="http://www.nfiu.store/pages/about-rules.html">조합 규약</a>
-<a href="http://www.nfiu.store/pages/about-location.html">오시는 길</a>
-<a href="http://www.nfiu.store/pages/sitemap.html">사이트맵</a>
-<a href="http://www.nfiu.store/partner/index.html">기관 포털</a>
-<a href="http://www.nfiu.store/webadmin/index.html">관리자</a>
-</nav>
-</div>
-<div class="wrap ft-in">
-<div class="ft-info">
-<p><b>전국외국인산업노동조합</b> (한국노총 외기노련) <i class="ft-sep"></i>위원장 강영구 <i class="ft-sep"></i>비영리단체 고유번호 412-82-75904</p>
-<p>대전 사무소 : 대전 유성구 학하중앙로128번길 23-8 (학하동) <i class="ft-sep"></i>서울 사무소 : 서울특별시 영등포구 국제금융로6길 26 한국노총회관 801호</p>
-<p>대표전화 042-824-7472 · 042-824-7473 <i class="ft-sep"></i>이메일 <a href="mailto:kyko9@nate.com">kyko9@nate.com</a> <i class="ft-sep"></i>www.nfiu.kr</p>
-<p class="ft-copy">Copyright © 전국외국인산업노동조합. All rights reserved.</p>
-</div>
-</div>
+
+<footer class="site-foot">
+  <div><strong>전국외국인산업노동조합 (한국노총 외기노련)</strong> | 위원장 강영구</div>
+  <p data-i18n="footNote">시범 데모 버전 · 실제 결제/저장/발송은 서버 연동 전</p>
 </footer>
-<a class="fab" href="counsel.html" aria-label="24시간 AI 상담"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg><span>24시간 AI 상담</span></a>
-<script src="../js/common.js"></script>
-<script src="../js/nfiu.js"></script>
+
+<nav class="bottom-nav" aria-label="Bottom navigation">
+  <a class="nav-btn" href="../#jobs">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    <span data-i18n="tabJobs">채용</span>
+  </a>
+  <a class="nav-btn" href="../#visa">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span data-i18n="tabVisa">비자 무료</span>
+  </a>
+  <a class="nav-btn" href="../#nearby">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span data-i18n="tabLbs">내 주변</span>
+  </a>
+  <a class="nav-btn" href="../#track">
+    <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+    <span data-i18n="tabTrack">위치 확인</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 (function () {
   "use strict";
-  var form = document.getElementById("joinForm");
-  if (!form) return;
+  var I18N = {
+    ko: {
+      brandSub: "전국외국인산업노동조합", tabJobs: "채용", tabVisa: "비자 무료", tabLbs: "내 주변", tabTrack: "위치 확인",
+      qaJoin: "조합원 가입", qaJoinSub: "월 4,900원 · 비자 무료 · 상해보험",
+      qaCounsel: "24h AI 상담", qaCounselSub: "대학정보·입학상담·비자 문의",
+      footNote: "시범 데모 버전 · 실제 결제/저장/발송은 서버 연동 전",
+      heroTitle: "조합원 가입 신청",
+      heroSub: "외국인 유학생 조합원 가입 · 계절제 근로자 등록 — 조합비 월 4,900원, 비자 무료, 상해보험 자동 등록",
+      secType: "가입 유형 선택",
+      typeStudentTitle: "1. 외국인 유학생 조합원 가입",
+      typeStudentHint: "D-2 · D-4 유학생 · 월 4,900원 · 비자 무료 · 상해보험",
+      typeSeasonTitle: "2. 계절제 근로자 등록",
+      typeSeasonHint: "E-8 농축산 · 어업 계절근로",
+      secAgree: "필수 · 선택 동의",
+      agreeRules: "[필수] 조합 규약 동의", agreeRulesSub: "(선택 언어 번역본 제공)",
+      agreePrivacy: "[필수] 개인정보(민감정보 포함) 수집·이용 동의",
+      agreeLoc: "[필수] 위치정보 이용 동의",
+      agreePush: "[선택] 푸시 알림 수신 동의", agreePushSub: "비자 체류 만기 D-30 알림 등",
+      agreeMail: "[선택] 이메일 수신 동의",
+      seasonRightsTitle: "계절제 근로자 위치정보 동의 안내",
+      secPassport: "여권 사진 촬영 · 등록",
+      passportHint: "스마트폰 카메라로 여권을 촬영하면 본인확인이 완료됩니다. 여권 사진은 본인확인 목적으로만 사용합니다.",
+      docPassportName: "여권 인적사항면", passportEmpty: "선택된 사진 없음",
+      btnCam: "촬영", btnFile: "파일", btnRetake: "다시 찍기", btnDelete: "삭제",
+      ocrTitle: "여권 정보 자동 인식 체험", ocrTag: "데모",
+      ocrSub: "운영 시에는 여권 사진에서 성명·국적·여권번호·만료일을 자동으로 읽어 입력합니다. 지금은 샘플 값으로 화면을 확인해 보세요.",
+      btnOcr: "샘플 인식 결과 채우기", btnOcrHide: "샘플 인식 결과 숨기기", btnOcrReading: "여권 정보를 읽는 중…",
+      ocrName: "성명", ocrNat: "국적", ocrNo: "여권번호", ocrExp: "만료일",
+      ocrNote: "데모용 샘플 값입니다. 실제 여권 정보가 아니며 서버로 전송되지 않습니다.",
+      secContact: "연락처 · 간편 등록", lblPhoneF: "전화번호", lblEmailF: "이메일",
+      btnGoogle: "Google로 간편 등록", btnKakao: "카카오로 간편 등록",
+      ssoBadge: "정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동",
+      secLang: "보유 언어 · 희망 근무 분야", tagOptional: "선택",
+      secLangSub: "일자리 매칭과 정착 상담에 활용됩니다. 선택하지 않아도 신청할 수 있습니다.",
+      lblLang: "보유 언어 (복수 선택)", lblField: "희망 근무 분야 (복수 선택)",
+      fld1: "농업·축산", fld2: "어업", fld3: "제조·포장", fld4: "음식점·서빙", fld5: "편의점·매장", fld6: "물류·배송", fld7: "사무·번역", fld8: "기타",
+      secFee: "조합비 납부 선택",
+      lblFee: "요금 선택", feeMonthlyTitle: "월납 4,900원", feeMonthlySub: "매월 납부",
+      feeYearlyTitle: "년 일시불 55,960원", feeYearlyTag: "5% 할인", feeYearlySub: "1년치 일시불 납부",
+      lblPay: "납부 수단 선택", payCard: "카드 일시불", payCms: "CMS 등록 매월 납부", payCash: "현금 온라인 계좌 납부",
+      lblCash: "현금 온라인 계좌 납부 옵션", cashLate: "연체납부", cash1: "1회 납부", cash6: "6회 납부", cash12: "12회 납부",
+      visaBanner: "비자 무료 신청·서류 제출·만료 D-30 알림은 [비자 무료] 탭에서 바로 진행하세요 →",
+      sumLabel: "선택",
+      btnSubmitJoin: "가입 신청 접수하기",
+      demoBadge: "접수 완료 (데모)", demoTitle: "접수 화면 데모 완료",
+      demoSub: "실제 운영 시 서버·결제 연동 필요 — 이 화면은 정적 데모로 실제 결제·저장·전송이 되지 않습니다.",
+      demoAfter: "접수 후: QR 디지털 조합원증 발급 · 비자 무료 신청 진행 현황 알림",
+      agRules: "조합 규약", agPrivacy: "개인정보", agLoc: "위치정보", agPush: "푸시", agMail: "이메일",
+      demoLblType: "가입 유형", demoLblAgree: "동의", demoLblPassport: "여권 사진", demoLblPhone: "전화번호",
+      demoLblEmail: "이메일", demoLblFee: "조합비", demoLblPay: "납부 수단", demoLblLang: "보유 언어",
+      demoLblField: "희망 근무 분야", demoLblOcr: "여권 정보 인식", demoLblIns: "상해보험", demoLblVisa: "비자 무료",
+      vAgree: "동의", vNoAgree: "미동의", vNone: "미선택", vNoPhoto: "미등록", vNoInput: "미입력",
+      vRegistered: "등록됨", vOcrDone: "데모 인식 완료", vInsAuto: "자동 등록", vVisaTab: "[비자 무료] 탭에서 진행",
+      toastImg: "이미지 파일만 등록할 수 있습니다.",
+      toastOcrDone: "여권 자동 인식 데모: 샘플 값이 표시됩니다.",
+      toastSso: "정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동",
+      toastDone: "접수 화면 데모 완료 (실제 운영 시 서버·결제 연동 필요)"
+    },
+    en: {
+      brandSub: "National Foreign Industrial Union", tabJobs: "Jobs", tabVisa: "Free Visa", tabLbs: "Nearby", tabTrack: "Locations",
+      qaJoin: "Join Union", qaJoinSub: "₩4,900/mo · Free visa · Insurance",
+      qaCounsel: "24h AI Help", qaCounselSub: "University · Admission · Visa",
+      footNote: "Demo version · No real payment, storage or delivery until server integration",
+      heroTitle: "Membership Application",
+      heroSub: "Foreign student membership · Seasonal worker registration — ₩4,900/month, free visa, accident insurance included",
+      secType: "Membership type",
+      typeStudentTitle: "1. Foreign student membership",
+      typeStudentHint: "D-2 · D-4 students · ₩4,900/mo · Free visa · Insurance",
+      typeSeasonTitle: "2. Seasonal worker registration",
+      typeSeasonHint: "E-8 Agriculture · Livestock · Fishery",
+      secAgree: "Required & optional consent",
+      agreeRules: "[Required] Union rules", agreeRulesSub: "(translation in your language)",
+      agreePrivacy: "[Required] Privacy consent (incl. sensitive data)",
+      agreeLoc: "[Required] Location data consent",
+      agreePush: "[Optional] Push notifications", agreePushSub: "e.g. D-30 visa expiry reminder",
+      agreeMail: "[Optional] Email updates",
+      seasonRightsTitle: "Seasonal worker location consent notice",
+      secPassport: "Passport photo",
+      passportHint: "Take a photo of your passport to verify your identity. It is used only for identity verification.",
+      docPassportName: "Passport bio page", passportEmpty: "No photo selected",
+      btnCam: "Camera", btnFile: "File", btnRetake: "Retake", btnDelete: "Delete",
+      ocrTitle: "Passport auto-read demo", ocrTag: "Demo",
+      ocrSub: "In live use, name, nationality, passport number and expiry are read automatically. For now, try it with sample values.",
+      btnOcr: "Fill sample result", btnOcrHide: "Hide sample result", btnOcrReading: "Reading passport…",
+      ocrName: "Name", ocrNat: "Nationality", ocrNo: "Passport No.", ocrExp: "Expiry",
+      ocrNote: "Sample values for demo. Not real passport data; nothing is sent to a server.",
+      secContact: "Contact & quick sign-up", lblPhoneF: "Phone number", lblEmailF: "Email",
+      btnGoogle: "Continue with Google", btnKakao: "Continue with Kakao",
+      ssoBadge: "Static demo: Google/Kakao OAuth is connected in live service",
+      secLang: "Languages · Preferred field", tagOptional: "Optional",
+      secLangSub: "Used for job matching and settlement counseling. Optional.",
+      lblLang: "Languages (multiple)", lblField: "Preferred field (multiple)",
+      fld1: "Agriculture · Livestock", fld2: "Fishery", fld3: "Manufacturing · Packing", fld4: "Restaurant · Serving", fld5: "Convenience store · Retail", fld6: "Logistics · Delivery", fld7: "Office · Translation", fld8: "Other",
+      secFee: "Membership fee & payment",
+      lblFee: "Plan", feeMonthlyTitle: "₩4,900 / month", feeMonthlySub: "Monthly billing",
+      feeYearlyTitle: "₩55,960 / year", feeYearlyTag: "5% off", feeYearlySub: "One payment for a year",
+      lblPay: "Payment method", payCard: "Card (one-time)", payCms: "CMS monthly debit", payCash: "Bank transfer",
+      lblCash: "Bank transfer option", cashLate: "Arrears", cash1: "1 payment", cash6: "6 payments", cash12: "12 payments",
+      visaBanner: "Free visa application, documents and D-30 expiry alerts are in the [Free Visa] tab →",
+      sumLabel: "Selected",
+      btnSubmitJoin: "Submit membership application",
+      demoBadge: "Submitted (Demo)", demoTitle: "Demo submission complete",
+      demoSub: "Server & payment integration required for live service — this demo does not process real payment, storage or delivery.",
+      demoAfter: "After submit: QR digital member card · Free visa progress notifications",
+      agRules: "Rules", agPrivacy: "Privacy", agLoc: "Location", agPush: "Push", agMail: "Email",
+      demoLblType: "Type", demoLblAgree: "Consent", demoLblPassport: "Passport photo", demoLblPhone: "Phone",
+      demoLblEmail: "Email", demoLblFee: "Fee", demoLblPay: "Payment", demoLblLang: "Languages",
+      demoLblField: "Preferred field", demoLblOcr: "Passport read", demoLblIns: "Insurance", demoLblVisa: "Free visa",
+      vAgree: "Agreed", vNoAgree: "Not agreed", vNone: "Not selected", vNoPhoto: "Not registered", vNoInput: "Not entered",
+      vRegistered: "Registered", vOcrDone: "Demo read done", vInsAuto: "Auto-enrolled", vVisaTab: "Proceed in [Free Visa] tab",
+      toastImg: "Only image files are allowed.",
+      toastOcrDone: "Passport auto-read demo: sample values shown.",
+      toastSso: "Static demo: Google/Kakao OAuth in live service",
+      toastDone: "Demo submission complete (server & payment needed for live service)"
+    },
+    vi: {
+      brandSub: "Công đoàn Công nghiệp Nước ngoài", tabJobs: "Việc làm", tabVisa: "Visa miễn phí", tabLbs: "Gần tôi", tabTrack: "Vị trí",
+      qaJoin: "Gia nhập Công đoàn", qaJoinSub: "4.900₩/tháng · Visa miễn phí · Bảo hiểm",
+      qaCounsel: "Tư vấn AI 24h", qaCounselSub: "Đại học · Nhập học · Visa",
+      footNote: "Phiên bản demo · Chưa thanh toán/lưu/gửi thật cho đến khi kết nối máy chủ",
+      heroTitle: "Đăng ký gia nhập Công đoàn",
+      heroSub: "Hội viên du học sinh · Đăng ký lao động thời vụ — 4.900₩/tháng, visa miễn phí, bảo hiểm tai nạn tự động",
+      secType: "Chọn loại đăng ký",
+      typeStudentTitle: "1. Đăng ký hội viên du học sinh nước ngoài",
+      typeStudentHint: "Du học sinh D-2 · D-4 · 4.900₩/tháng · Visa miễn phí · Bảo hiểm",
+      typeSeasonTitle: "2. Đăng ký lao động thời vụ",
+      typeSeasonHint: "E-8 Nông nghiệp · Chăn nuôi · Thủy sản",
+      secAgree: "Đồng ý bắt buộc · tùy chọn",
+      agreeRules: "[Bắt buộc] Quy chế Công đoàn", agreeRulesSub: "(có bản dịch theo ngôn ngữ đã chọn)",
+      agreePrivacy: "[Bắt buộc] Đồng ý thu thập·sử dụng thông tin cá nhân (kể cả nhạy cảm)",
+      agreeLoc: "[Bắt buộc] Đồng ý sử dụng thông tin vị trí",
+      agreePush: "[Tùy chọn] Nhận thông báo đẩy", agreePushSub: "VD: nhắc hạn visa D-30",
+      agreeMail: "[Tùy chọn] Nhận email",
+      seasonRightsTitle: "Thông báo đồng ý vị trí cho lao động thời vụ",
+      secPassport: "Chụp & đăng ký ảnh hộ chiếu",
+      passportHint: "Chụp ảnh hộ chiếu bằng camera điện thoại để xác minh danh tính. Ảnh chỉ dùng để xác minh danh tính.",
+      docPassportName: "Trang thông tin hộ chiếu", passportEmpty: "Chưa chọn ảnh",
+      btnCam: "Chụp", btnFile: "Tệp", btnRetake: "Chụp lại", btnDelete: "Xóa",
+      ocrTitle: "Thử tự động đọc thông tin hộ chiếu", ocrTag: "Demo",
+      ocrSub: "Khi vận hành, tên·quốc tịch·số hộ chiếu·ngày hết hạn được tự động đọc. Hiện hãy xem thử với giá trị mẫu.",
+      btnOcr: "Điền kết quả mẫu", btnOcrHide: "Ẩn kết quả mẫu", btnOcrReading: "Đang đọc hộ chiếu…",
+      ocrName: "Họ tên", ocrNat: "Quốc tịch", ocrNo: "Số hộ chiếu", ocrExp: "Ngày hết hạn",
+      ocrNote: "Giá trị mẫu cho demo. Không phải dữ liệu hộ chiếu thật và không gửi lên máy chủ.",
+      secContact: "Liên hệ · Đăng ký nhanh", lblPhoneF: "Số điện thoại", lblEmailF: "Email",
+      btnGoogle: "Đăng ký nhanh bằng Google", btnKakao: "Đăng ký nhanh bằng Kakao",
+      ssoBadge: "Màn hình demo: khi vận hành sẽ liên kết OAuth Google/Kakao",
+      secLang: "Ngôn ngữ · Lĩnh vực mong muốn", tagOptional: "Tùy chọn",
+      secLangSub: "Dùng để ghép việc và tư vấn định cư. Có thể bỏ qua.",
+      lblLang: "Ngôn ngữ (chọn nhiều)", lblField: "Lĩnh vực mong muốn (chọn nhiều)",
+      fld1: "Nông nghiệp · Chăn nuôi", fld2: "Thủy sản", fld3: "Sản xuất · Đóng gói", fld4: "Nhà hàng · Phục vụ", fld5: "Cửa hàng tiện lợi · Bán hàng", fld6: "Kho vận · Giao hàng", fld7: "Văn phòng · Phiên dịch", fld8: "Khác",
+      secFee: "Chọn phí công đoàn & thanh toán",
+      lblFee: "Chọn gói", feeMonthlyTitle: "4.900₩ / tháng", feeMonthlySub: "Thanh toán hàng tháng",
+      feeYearlyTitle: "55.960₩ / năm", feeYearlyTag: "Giảm 5%", feeYearlySub: "Thanh toán 1 lần cho 1 năm",
+      lblPay: "Hình thức thanh toán", payCard: "Thẻ (một lần)", payCms: "CMS trừ tiền hàng tháng", payCash: "Chuyển khoản ngân hàng",
+      lblCash: "Tùy chọn chuyển khoản", cashLate: "Nộp trễ", cash1: "1 lần", cash6: "6 lần", cash12: "12 lần",
+      visaBanner: "Nộp visa miễn phí, hồ sơ và nhắc hạn D-30 tại tab [Visa miễn phí] →",
+      sumLabel: "Đã chọn",
+      btnSubmitJoin: "Gửi đăng ký gia nhập",
+      demoBadge: "Đã gửi (Demo)", demoTitle: "Hoàn tất demo gửi hồ sơ",
+      demoSub: "Cần liên kết máy chủ·thanh toán khi vận hành thật — màn hình demo này không thanh toán·lưu·gửi thật.",
+      demoAfter: "Sau khi gửi: thẻ hội viên QR · thông báo tiến độ visa miễn phí",
+      agRules: "Quy chế", agPrivacy: "Thông tin cá nhân", agLoc: "Vị trí", agPush: "Thông báo đẩy", agMail: "Email",
+      demoLblType: "Loại đăng ký", demoLblAgree: "Đồng ý", demoLblPassport: "Ảnh hộ chiếu", demoLblPhone: "Điện thoại",
+      demoLblEmail: "Email", demoLblFee: "Phí", demoLblPay: "Thanh toán", demoLblLang: "Ngôn ngữ",
+      demoLblField: "Lĩnh vực mong muốn", demoLblOcr: "Đọc hộ chiếu", demoLblIns: "Bảo hiểm", demoLblVisa: "Visa miễn phí",
+      vAgree: "Đồng ý", vNoAgree: "Không đồng ý", vNone: "Chưa chọn", vNoPhoto: "Chưa đăng ký", vNoInput: "Chưa nhập",
+      vRegistered: "Đã đăng ký", vOcrDone: "Đã đọc (demo)", vInsAuto: "Tự động đăng ký", vVisaTab: "Thực hiện tại tab [Visa miễn phí]",
+      toastImg: "Chỉ chấp nhận tệp ảnh.",
+      toastOcrDone: "Demo đọc hộ chiếu: hiển thị giá trị mẫu.",
+      toastSso: "Demo: khi vận hành sẽ liên kết OAuth Google/Kakao",
+      toastDone: "Hoàn tất demo gửi hồ sơ (vận hành thật cần máy chủ·thanh toán)"
+    },
+    zh: {
+      brandSub: "全国外国产业劳动组合", tabJobs: "招聘", tabVisa: "免费签证", tabLbs: "附近", tabTrack: "位置监控",
+      qaJoin: "工会入会", qaJoinSub: "月4,900韩元 · 免费签证 · 意外险",
+      qaCounsel: "24h AI咨询", qaCounselSub: "大学信息·入学咨询·签证",
+      footNote: "试用演示版 · 实际支付/保存/发送需接入服务器",
+      heroTitle: "工会入会申请",
+      heroSub: "外国留学生工会入会 · 季节制劳动者登记 — 月4,900韩元、免费签证、自动加入意外险",
+      secType: "选择加入类型",
+      typeStudentTitle: "1. 外国留学生工会入会",
+      typeStudentHint: "D-2·D-4 留学生 · 月4,900韩元 · 免费签证 · 意外险",
+      typeSeasonTitle: "2. 季节制劳动者登记",
+      typeSeasonHint: "E-8 农蓄产业·渔业 季节劳动",
+      secAgree: "必需 · 选择同意",
+      agreeRules: "[必需] 同意工会规约", agreeRulesSub: "(提供所选语言译本)",
+      agreePrivacy: "[必需] 同意收集·使用个人信息(含敏感信息)",
+      agreeLoc: "[必需] 同意使用位置信息",
+      agreePush: "[可选] 同意接收推送通知", agreePushSub: "如：签证到期 D-30 提醒",
+      agreeMail: "[可选] 同意接收电子邮件",
+      seasonRightsTitle: "季节制劳动者位置信息同意须知",
+      secPassport: "护照照片拍摄·登记",
+      passportHint: "用手机相机拍摄护照即可完成本人确认。护照照片仅用于本人确认。",
+      docPassportName: "护照资料页", passportEmpty: "未选择照片",
+      btnCam: "拍摄", btnFile: "文件", btnRetake: "重新拍摄", btnDelete: "删除",
+      ocrTitle: "护照信息自动识别体验", ocrTag: "演示",
+      ocrSub: "正式运营时会从护照照片自动读取姓名·国籍·护照号码·有效期。现在请用示例值体验画面。",
+      btnOcr: "填入示例识别结果", btnOcrHide: "隐藏示例识别结果", btnOcrReading: "正在读取护照信息…",
+      ocrName: "姓名", ocrNat: "国籍", ocrNo: "护照号码", ocrExp: "有效期",
+      ocrNote: "演示用示例值，并非真实护照信息，不会传送至服务器。",
+      secContact: "联系方式·快捷注册", lblPhoneF: "电话号码", lblEmailF: "电子邮箱",
+      btnGoogle: "使用 Google 快捷注册", btnKakao: "使用 Kakao 快捷注册",
+      ssoBadge: "静态演示画面：正式运营时对接 Google/Kakao OAuth",
+      secLang: "掌握语言·希望工作领域", tagOptional: "可选",
+      secLangSub: "用于岗位匹配与定居咨询，不选也可申请。",
+      lblLang: "掌握语言（可多选）", lblField: "希望工作领域（可多选）",
+      fld1: "农业·畜产", fld2: "渔业", fld3: "制造·包装", fld4: "餐饮·服务", fld5: "便利店·卖场", fld6: "物流·配送", fld7: "办公·翻译", fld8: "其他",
+      secFee: "工会费缴纳选择",
+      lblFee: "选择方案", feeMonthlyTitle: "月缴 4,900韩元", feeMonthlySub: "每月缴纳",
+      feeYearlyTitle: "年一次缴 55,960韩元", feeYearlyTag: "5%优惠", feeYearlySub: "一次性缴一年",
+      lblPay: "选择缴纳方式", payCard: "银行卡一次缴", payCms: "CMS 登记每月缴纳", payCash: "现金线上账户缴纳",
+      lblCash: "现金线上账户缴纳选项", cashLate: "补缴欠款", cash1: "一次缴清", cash6: "分6次", cash12: "分12次",
+      visaBanner: "免费签证申请·材料提交·到期 D-30 提醒请在[免费签证]标签直接办理 →",
+      sumLabel: "已选",
+      btnSubmitJoin: "提交入会申请",
+      demoBadge: "已受理（演示）", demoTitle: "受理画面演示完成",
+      demoSub: "正式运营需接入服务器·支付 — 本画面为静态演示，不会实际支付·保存·发送。",
+      demoAfter: "受理后：发放 QR 电子会员证 · 免费签证申请进度通知",
+      agRules: "规约", agPrivacy: "个人信息", agLoc: "位置信息", agPush: "推送", agMail: "邮件",
+      demoLblType: "加入类型", demoLblAgree: "同意", demoLblPassport: "护照照片", demoLblPhone: "电话",
+      demoLblEmail: "邮箱", demoLblFee: "工会费", demoLblPay: "缴纳方式", demoLblLang: "掌握语言",
+      demoLblField: "希望工作领域", demoLblOcr: "护照信息识别", demoLblIns: "意外险", demoLblVisa: "免费签证",
+      vAgree: "已同意", vNoAgree: "未同意", vNone: "未选择", vNoPhoto: "未登记", vNoInput: "未输入",
+      vRegistered: "已登记", vOcrDone: "演示识别完成", vInsAuto: "自动加入", vVisaTab: "在[免费签证]标签办理",
+      toastImg: "只能上传图片文件。",
+      toastOcrDone: "护照自动识别演示：显示示例值。",
+      toastSso: "静态演示：正式运营时对接 Google/Kakao OAuth",
+      toastDone: "受理画面演示完成（正式运营需接入服务器·支付）"
+    }
+  };
+
+  var lang = "ko";
+  try { lang = sessionStorage.getItem("nfiu_lang") || localStorage.getItem("nfiu_lang") || "ko"; } catch (e) {}
+  if (!I18N[lang]) lang = "ko";
+  function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.ko[k] || k; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function toast(msg) { if (window.nfilToast) window.nfilToast(msg); }
-  function checkedVal(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
 
-  var TYPE_NAMES = { student: "1. 외국인 유학생 조합원 가입", season: "2. 계절제 근로자 등록" };
-  var FEE_NAMES = { monthly: "월납 4,900원", yearly: "년 일시불 55,960원 (5% 할인)" };
-  var PAY_NAMES = { card: "카드 일시불", cms: "CMS 등록 매월 납부", cash: "현금 온라인 계좌 납부" };
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
 
+  var form = document.getElementById("joinForm");
+  function checkedVal(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : "";
+  }
+  function selectedVals(name) {
+    return $$('input[name="' + name + '"]:checked', form).map(function (c) { return c.value; });
+  }
   function currentType() { return checkedVal("jtype") || "student"; }
-  function selectedVals(name) { return $$('input[name="' + name + '"]:checked').map(function (c) { return c.value; }); }
-  function panelFor(t) { return document.querySelector('[data-type-panel="' + t + '"]'); }
-  function filledSlots(t) { var p = panelFor(t); return p ? $$(".slot.on", p).length : 0; }
 
-  /* 비자 체류 만기 알림: 만료일 → D-30(만료 1개월 전) 알림 시작일 계산 */
-  function dminus(v, days) {
-    if (!v) return "";
-    var d = new Date(v + "T00:00:00");
-    if (isNaN(d.getTime())) return "";
-    d.setDate(d.getDate() - days);
-    function p2(n) { return (n < 10 ? "0" : "") + n; }
-    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  /* ---------- i18n ---------- */
+  function applyI18n() {
+    $$("[data-i18n]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n"));
+    });
+    $$(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.lang === lang); });
+    document.documentElement.lang = lang;
+    refreshDynamic();
   }
-  function expIds(t) {
-    return t === "season"
-      ? { inp: "visaExpSeason", tg: "visaAlertSeason", note: "visaExpNoteSeason" }
-      : { inp: "visaExpStudent", tg: "visaAlertStudent", note: "visaExpNoteStudent" };
-  }
-  function expInfo(t) {
-    var ids = expIds(t);
-    var inp = document.getElementById(ids.inp);
-    var tg = document.getElementById(ids.tg);
-    var note = document.getElementById(ids.note);
-    var exp = inp ? inp.value : "";
-    var on = tg ? tg.checked : false;
-    var start = exp ? dminus(exp, 30) : "";
-    if (note) {
-      if (!on) {
-        note.textContent = "만기 푸시 알림을 신청하지 않습니다. (체크하면 만기 1개월 전부터 자동 전송)";
-      } else if (start) {
-        note.innerHTML = "만료 1개월 전(<b>" + start + "</b>)부터 푸시 알림 시작 · 만료일 " + exp;
-      } else {
-        note.textContent = "만료일을 입력하면 알림 시작일이 표시됩니다. (기본: 만기 1개월 전부터 자동 전송)";
-      }
-    }
-    return { exp: exp, on: on, start: start };
-  }
-  function alertText(t) {
-    var ex = expInfo(t);
-    if (!ex.on) return "미신청";
-    var txt = "만료 1개월 전(D-30)부터 푸시 전송";
-    if (ex.start && ex.exp) txt += " · " + ex.start + " 시작 (만료 " + ex.exp + ")";
-    return txt;
-  }
-
-  function renderSummary() {
-    var t = currentType();
-    $("#sumType").textContent = TYPE_NAMES[t];
-    var fee = checkedVal("fee") || "monthly";
-    $("#sumFee").textContent = FEE_NAMES[fee];
-    var pay = checkedVal("pay") || "card";
-    var cash = checkedVal("cashOpt");
-    var payTxt = PAY_NAMES[pay];
-    if (pay === "cash" && cash) payTxt += " · " + cash;
-    $("#sumPay").textContent = payTxt;
-    var langs = selectedVals("lang"), fields = selectedVals("field");
-    $("#sumLang").textContent = langs.length ? langs.join(" · ") : "미선택";
-    $("#sumLang").className = langs.length ? "" : "no";
-    $("#sumField").textContent = fields.length ? fields.join(" · ") : "미선택";
-    $("#sumField").className = fields.length ? "" : "no";
-    var ocrB = document.getElementById("sumOcr");
-    if (ocrB) {
-      var ocrOn = !document.getElementById("ocrOut").hidden;
-      ocrB.textContent = ocrOn ? "데모 인식 완료" : (pState.file ? "인식 대기" : "미인식");
-      ocrB.className = ocrOn ? "ok" : "no";
-    }
-    if (t === "student") {
-      var vs = $("#visaStudent").checked;
-      $("#sumVisa").textContent = vs ? "신청" : "미신청";
-      $("#sumVisa").className = vs ? "ok" : "no";
-      $("#sumVisaType").textContent = vs ? (checkedVal("visaTypeStudent") || "공공형") : "-";
-      $("#sumDocs").textContent = (vs ? filledSlots("student") : 0) + " / 5";
-      $("#sumIns").textContent = "자동 등록";
-    } else {
-      var vs2 = $("#visaSeason").checked;
-      $("#sumVisa").textContent = vs2 ? "신청" : "미신청";
-      $("#sumVisa").className = vs2 ? "ok" : "no";
-      $("#sumDocs").textContent = (vs2 ? filledSlots("season") : 0) + " / 5";
-    }
-    var sumAlert = document.getElementById("sumVisaAlert");
-    if (sumAlert) {
-      var at = alertText(t);
-      sumAlert.textContent = at;
-      sumAlert.className = at === "미신청" ? "no" : "ok";
-    }
-  }
-
-  function applyType() {
-    var t = currentType();
-    $$("[data-type-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-type-panel") !== t; });
-    $$("[data-only]").forEach(function (el) { el.hidden = el.getAttribute("data-only") !== t; });
-    $$("[data-sum-for]").forEach(function (el) { el.hidden = el.getAttribute("data-sum-for") !== t; });
-    renderSummary();
-  }
-
-  $$('input[name="jtype"]').forEach(function (r) { r.addEventListener("change", applyType); });
-
-  /* 비자 무료 신청 토글 */
-  $$(".visa-toggle").forEach(function (cb) {
-    var card = cb.closest(".visa-card");
-    function upd() {
-      var body = $(".visa-body", card);
-      if (body) body.hidden = !cb.checked;
-      card.classList.toggle("on", cb.checked);
-    }
-    cb.addEventListener("change", function () { upd(); renderSummary(); });
-    upd();
+  $$(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.dataset.lang;
+      try { sessionStorage.setItem("nfiu_lang", lang); localStorage.setItem("nfiu_lang", lang); } catch (e) {}
+      applyI18n();
+    });
   });
 
-  /* 유학생 비자 유형 라벨 */
-  var typeRadios = $$('input[name="visaTypeStudent"]');
-  typeRadios.forEach(function (r) {
-    r.addEventListener("change", function () {
-      var v = checkedVal("visaTypeStudent");
-      var lb = document.getElementById("visaTypeLabel");
-      if (lb) lb.textContent = v || "공공형";
+  /* ---------- type / consent cards ---------- */
+  function applyType() {
+    var ty = currentType();
+    $("#pickStudent").classList.toggle("selected", ty === "student");
+    $("#pickSeason").classList.toggle("selected", ty === "season");
+    $("#seasonRights").hidden = ty !== "season";
+    renderSummary();
+  }
+  $$('input[name="jtype"]', form).forEach(function (r) { r.addEventListener("change", applyType); });
+
+  $$(".check-row input[type=checkbox]", form).forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      var chk = inp.parentNode.querySelector(".chk");
+      if (chk) chk.classList.toggle("checked", inp.checked);
+    });
+  });
+
+  /* ---------- chips ---------- */
+  $$('#langChips input, #fieldChips input', form).forEach(function (c) {
+    c.addEventListener("change", function () {
+      c.parentNode.classList.toggle("on", c.checked);
       renderSummary();
     });
   });
-  var lb0 = document.getElementById("visaTypeLabel");
-  if (lb0) lb0.textContent = checkedVal("visaTypeStudent") || "공공형";
 
-  /* 비자 체류 만기일 입력 · 만기 알림 토글 */
-  ["student", "season"].forEach(function (t) {
-    var ids = expIds(t);
-    var inp = document.getElementById(ids.inp);
-    var tg = document.getElementById(ids.tg);
-    if (inp) inp.addEventListener("input", function () { expInfo(t); renderSummary(); });
-    if (inp) inp.addEventListener("change", function () { expInfo(t); renderSummary(); });
-    if (tg) tg.addEventListener("change", function () { expInfo(t); renderSummary(); });
-  });
-
-  /* 납부 수단: 현금 온라인 계좌 납부 하위 옵션 */
+  /* ---------- fee / pay / cash radios ---------- */
+  function syncRadio(name) {
+    $$('input[name="' + name + '"]', form).forEach(function (r) {
+      var box = r.closest("label");
+      if (box) box.classList.toggle("on", r.checked);
+    });
+  }
   function updCash() {
-    var pay = checkedVal("pay");
+    var pay = checkedVal("pay") || "card";
     $("#cashOpts").hidden = pay !== "cash";
   }
-  $$('input[name="pay"]').forEach(function (r) { r.addEventListener("change", function () { updCash(); renderSummary(); }); });
-  $$('input[name="cashOpt"]').forEach(function (r) { r.addEventListener("change", renderSummary); });
-  $$('input[name="fee"]').forEach(function (r) { r.addEventListener("change", renderSummary); });
-  updCash();
+  $$('input[name="fee"]', form).forEach(function (r) { r.addEventListener("change", function () { syncRadio("fee"); renderSummary(); }); });
+  $$('input[name="pay"]', form).forEach(function (r) { r.addEventListener("change", function () { syncRadio("pay"); updCash(); renderSummary(); }); });
+  $$('input[name="cashOpt"]', form).forEach(function (r) { r.addEventListener("change", function () { syncRadio("cashOpt"); renderSummary(); }); });
 
-  /* 라벨 클릭 시 같은 파일을 다시 골라도 change 이벤트가 나도록 input 값을 비움 */
-  $$('label[for="passportFile"], label[for$="-cam"], label[for$="-file"]').forEach(function (l) {
-    l.addEventListener("click", function () {
-      var inp = document.getElementById(l.getAttribute("for"));
-      if (inp) inp.value = "";
-    });
-  });
-
-  /* 여권 사진 미리보기 */
-  var pIn = document.getElementById("passportFile");
+  /* ---------- passport photo ---------- */
+  var pCam = document.getElementById("passportCam");
+  var pFile = document.getElementById("passportFile");
   var pDrop = document.getElementById("passportDrop");
   var pPrev = document.getElementById("passportPrev");
   var pImg = document.getElementById("passportImg");
   var pName = document.getElementById("passportName");
   var pDel = document.getElementById("passportDel");
-  var pState = { file: null, url: null };
-  pIn.addEventListener("change", function () {
-    var f = pIn.files && pIn.files[0];
-    if (!f) return;
-    if (f.type && f.type.indexOf("image/") !== 0) { toast("이미지 파일만 등록할 수 있습니다."); pIn.value = ""; return; }
-    if (pState.url) URL.revokeObjectURL(pState.url);
-    pState.file = f;
-    pState.url = URL.createObjectURL(f);
-    pImg.src = pState.url;
-    pName.textContent = f.name;
-    pPrev.hidden = false;
-    pDrop.hidden = true;
-    ocrDemo.hidden = false;
-    renderSummary();
+  var ocrDemo = document.getElementById("ocrDemo");
+  var ocrFill = document.getElementById("ocrFill");
+  var ocrOut = document.getElementById("ocrOut");
+  var pState = { file: null, url: null, ocr: "idle" /* idle | reading | shown */ };
+
+  [pCam, pFile].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener("change", function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.type && f.type.indexOf("image/") !== 0) {
+        toast(t("toastImg"));
+        input.value = "";
+        return;
+      }
+      if (pState.url) URL.revokeObjectURL(pState.url);
+      pState.file = f;
+      pState.url = URL.createObjectURL(f);
+      pImg.src = pState.url;
+      pName.textContent = f.name;
+      pPrev.hidden = false;
+      pDrop.hidden = true;
+      ocrDemo.hidden = false;
+      [pCam, pFile].forEach(function (o) { if (o !== input) o.value = ""; });
+      renderSummary();
+    });
+  });
+  $$('label[for="passportCam"], label[for="passportFile"]').forEach(function (l) {
+    l.addEventListener("click", function () {
+      var inp = document.getElementById(l.getAttribute("for"));
+      if (inp) inp.value = "";
+    });
   });
   pDel.addEventListener("click", function () {
     if (pState.url) URL.revokeObjectURL(pState.url);
-    pState.file = null; pState.url = null;
-    pIn.value = "";
+    pState.file = null; pState.url = null; pState.ocr = "idle";
+    pCam.value = ""; pFile.value = "";
     pImg.removeAttribute("src");
     pName.textContent = "";
     pPrev.hidden = true;
     pDrop.hidden = false;
     ocrDemo.hidden = true;
     ocrOut.hidden = true;
-    ocrFill.textContent = "샘플 인식 결과 채우기";
+    setOcrLabel();
     renderSummary();
   });
 
-  /* 여권 정보 자동 인식 체험(데모) */
-  var ocrDemo = document.getElementById("ocrDemo");
-  var ocrFill = document.getElementById("ocrFill");
-  var ocrOut = document.getElementById("ocrOut");
+  function setOcrLabel() {
+    if (!ocrFill) return;
+    ocrFill.textContent = pState.ocr === "shown" ? t("btnOcrHide") : pState.ocr === "reading" ? t("btnOcrReading") : t("btnOcr");
+  }
   if (ocrFill) ocrFill.addEventListener("click", function () {
-    if (!ocrOut.hidden) {
+    if (pState.ocr === "shown") {
+      pState.ocr = "idle";
       ocrOut.hidden = true;
-      ocrFill.textContent = "샘플 인식 결과 채우기";
+      setOcrLabel();
       renderSummary();
       return;
     }
-    ocrFill.textContent = "여권 정보를 읽는 중…";
+    pState.ocr = "reading";
+    setOcrLabel();
     setTimeout(function () {
+      if (pState.ocr !== "reading") return;
+      pState.ocr = "shown";
       ocrOut.hidden = false;
-      ocrFill.textContent = "샘플 인식 결과 숨기기";
+      setOcrLabel();
       renderSummary();
-      toast("여권 자동 인식 데모: 샘플 값이 표시됩니다.");
-      if (ocrOut.scrollIntoView) ocrOut.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      toast(t("toastOcrDone"));
     }, 600);
   });
 
-  /* 보유 언어 · 희망 근무 분야 */
-  $$('input[name="lang"], input[name="field"]').forEach(function (c) {
-    c.addEventListener("change", renderSummary);
-  });
-
-  /* 첨부서류 슬롯 (서류 1~5) */
-  $$(".slot-input").forEach(function (inp) {
-    inp.addEventListener("change", function () {
-      var f = inp.files && inp.files[0];
-      if (!f) return;
-      var slot = inp.closest(".slot");
-      if (f.type && f.type.indexOf("image/") !== 0) {
-        toast("이미지 파일만 등록할 수 있습니다.");
-        inp.value = "";
-        return;
-      }
-      if (slot._url) URL.revokeObjectURL(slot._url);
-      slot._file = f;
-      slot._url = URL.createObjectURL(f);
-      $(".slot-prev img", slot).src = slot._url;
-      $(".slot-name", slot).textContent = f.name;
-      $(".slot-st", slot).textContent = "등록됨";
-      $(".slot-prev", slot).hidden = false;
-      $(".slot-btns", slot).hidden = true;
-      slot.classList.add("on");
-      $$(".slot-input", slot).forEach(function (o) { if (o !== inp) o.value = ""; });
-      renderSummary();
-    });
-  });
-  $$(".slot-del").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var slot = b.closest(".slot");
-      if (slot._url) URL.revokeObjectURL(slot._url);
-      slot._url = null; slot._file = null;
-      $$(".slot-input", slot).forEach(function (o) { o.value = ""; });
-      $(".slot-prev img", slot).removeAttribute("src");
-      $(".slot-name", slot).textContent = "";
-      $(".slot-prev", slot).hidden = true;
-      $(".slot-btns", slot).hidden = false;
-      $(".slot-st", slot).textContent = "미등록";
-      slot.classList.remove("on");
-      renderSummary();
-    });
-  });
-
-  /* 간편 등록 (정적 데모) */
+  /* ---------- SSO demo ---------- */
   function ssoClick() {
     var badge = document.getElementById("ssoBadge");
     if (badge) badge.hidden = false;
-    toast("정적 데모 화면: 실제 운영 시 Google/Kakao OAuth 연동");
+    toast(t("toastSso"));
   }
   document.getElementById("googleBtn").addEventListener("click", ssoClick);
   document.getElementById("kakaoBtn").addEventListener("click", ssoClick);
 
-  /* 접수 화면 데모 */
-  function yn(id) { var el = document.getElementById(id); return el && el.checked ? "동의" : "미동의"; }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    renderSummary();
-    var t = currentType();
+  /* ---------- summary / labels ---------- */
+  function typeName(ty) { return ty === "season" ? t("typeSeasonTitle") : t("typeStudentTitle"); }
+  function feeName(fee) { return fee === "yearly" ? t("feeYearlyTitle") + " (" + t("feeYearlyTag") + ")" : t("feeMonthlyTitle"); }
+  function payName(pay) { return pay === "cash" ? t("payCash") : pay === "cms" ? t("payCms") : t("payCard"); }
+
+  function summaryText() {
+    var ty = currentType();
+    var fee = checkedVal("fee") || "monthly";
+    var pay = checkedVal("pay") || "card";
+    var txt = typeName(ty) + " · " + feeName(fee) + " · " + payName(pay);
+    if (pay === "cash") {
+      var cash = checkedVal("cashOpt");
+      if (cash) txt += " · " + cash;
+    }
+    return txt;
+  }
+  function renderSummary() {
+    var el = document.getElementById("planSummary");
+    if (el) el.textContent = summaryText();
+    if (pState.file) pName.textContent = pState.file.name;
+    if (!pState.file && !pPrev.hidden) pName.textContent = "";
+  }
+
+  /* ---------- demo submission ---------- */
+  var lastLines = null;
+  function yn(id) {
+    var el = document.getElementById(id);
+    return el && el.checked ? t("vAgree") : t("vNoAgree");
+  }
+  function buildLines() {
+    var ty = currentType();
     var fee = checkedVal("fee") || "monthly";
     var pay = checkedVal("pay") || "card";
     var cash = checkedVal("cashOpt");
     var lines = [];
-    lines.push(["가입 유형", TYPE_NAMES[t]]);
-    lines.push(["동의", "조합 규약 " + yn("agreeRules") + " · 개인정보 " + yn("agreePrivacy") + " · 위치정보 " + yn("agreeLoc") + " · 푸시 " + yn("agreePush") + " · 이메일 " + yn("agreeMail")]);
-    lines.push(["여권 사진", pState.file ? "등록됨 (" + pState.file.name + ")" : "미등록"]);
+    lines.push([t("demoLblType"), typeName(ty)]);
+    function mark(id) { var el = document.getElementById(id); return el && el.checked ? "✓" : "–"; }
+    lines.push([t("demoLblAgree"), t("agRules") + " " + mark("agreeRules") + " · " + t("agPrivacy") + " " + mark("agreePrivacy") + " · " + t("agLoc") + " " + mark("agreeLoc") + " · " + t("agPush") + " " + mark("agreePush") + " · " + t("agMail") + " " + mark("agreeMail")]);
+    lines.push([t("demoLblPassport"), pState.file ? t("vRegistered") + " (" + pState.file.name + ")" : t("vNoPhoto")]);
     var phone = document.getElementById("jphone").value.trim();
     var email = document.getElementById("jemail").value.trim();
-    lines.push(["전화번호", phone || "미입력"]);
-    lines.push(["이메일", email || "미입력"]);
-    lines.push(["조합비", FEE_NAMES[fee]]);
-    lines.push(["납부 수단", PAY_NAMES[pay] + (pay === "cash" ? " · " + (cash || "옵션 미선택") : "")]);
-    var langs2 = selectedVals("lang"), fields2 = selectedVals("field");
-    lines.push(["보유 언어", langs2.length ? langs2.join(", ") : "미선택"]);
-    lines.push(["희망 근무 분야", fields2.length ? fields2.join(", ") : "미선택"]);
-    if (!ocrOut.hidden) lines.push(["여권 정보 인식", "데모 인식 완료 (샘플 값)"]);
-    if (t === "student") {
-      var vs = document.getElementById("visaStudent").checked;
-      lines.push(["비자 무료 신청", vs ? "신청 · " + (checkedVal("visaTypeStudent") || "공공형") + " · 첨부서류 " + filledSlots("student") + "/5" : "미신청"]);
-      lines.push(["상해보험 무료 신청", "자동 등록 (조합원 가입 신청 시 자동 등록됩니다)"]);
-    } else {
-      var vs2 = document.getElementById("visaSeason").checked;
-      lines.push(["비자 무료 신청", vs2 ? "신청 · 첨부서류 " + filledSlots("season") + "/5" : "미신청"]);
-    }
-    lines.push(["비자 만기 알림", alertText(t)]);
-    var box = document.getElementById("demoResult");
+    lines.push([t("demoLblPhone"), phone || t("vNoInput")]);
+    lines.push([t("demoLblEmail"), email || t("vNoInput")]);
+    lines.push([t("demoLblFee"), feeName(fee)]);
+    lines.push([t("demoLblPay"), payName(pay) + (pay === "cash" ? " · " + (cash || t("vNone")) : "")]);
+    var langs = selectedVals("lang");
+    var fields = selectedVals("field");
+    lines.push([t("demoLblLang"), langs.length ? langs.join(", ") : t("vNone")]);
+    lines.push([t("demoLblField"), fields.length ? fields.join(", ") : t("vNone")]);
+    if (pState.ocr === "shown") lines.push([t("demoLblOcr"), t("vOcrDone")]);
+    if (ty === "student") lines.push([t("demoLblIns"), t("vInsAuto")]);
+    lines.push([t("demoLblVisa"), t("vVisaTab")]);
+    return lines;
+  }
+  function paintDemo(lines) {
     var ul = document.getElementById("demoList");
     ul.innerHTML = "";
     lines.forEach(function (pair) {
-      var li = document.createElement("li");
+      var row = document.createElement("div");
+      row.className = "log-row";
       var b = document.createElement("b");
-      b.textContent = pair[0] + ": ";
-      li.appendChild(b);
-      li.appendChild(document.createTextNode(pair[1]));
-      ul.appendChild(li);
+      b.textContent = pair[0];
+      var s = document.createElement("span");
+      s.textContent = pair[1];
+      row.appendChild(b);
+      row.appendChild(s);
+      ul.appendChild(row);
     });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    renderSummary();
+    lastLines = buildLines();
+    paintDemo(lastLines);
+    var box = document.getElementById("demoResult");
     box.hidden = false;
-    toast("접수 화면 데모 완료 (실제 운영 시 서버·결제 연동 필요)");
+    toast(t("toastDone"));
     if (box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
-  /* #type1 / #type2 / #student / #season 해시 지원 */
+  /* dynamic labels that data-i18n cannot cover */
+  function refreshDynamic() {
+    setOcrLabel();
+    renderSummary();
+    var badge = document.getElementById("ssoBadge");
+    if (badge) badge.innerHTML = t("ssoBadge");
+    if (lastLines && !document.getElementById("demoResult").hidden) {
+      lastLines = buildLines();
+      paintDemo(lastLines);
+    }
+  }
+
+  /* #type1 / #type2 / #student / #season hash support */
   var HASH = { type1: "student", type2: "season", student: "student", season: "season" };
   function pickHash() {
-    var h = location.hash.replace("#", "");
-    var v = HASH[h];
+    var v = HASH[location.hash.replace("#", "")];
     if (!v) return;
     var r = form.querySelector('input[name="jtype"][value="' + v + '"]');
     if (r && !r.checked) { r.checked = true; applyType(); }
   }
   window.addEventListener("hashchange", pickHash);
   pickHash();
+
+  /* init state mirrors */
+  syncRadio("fee"); syncRadio("pay");
+  updCash();
+  $$(".check-row input[type=checkbox]", form).forEach(function (inp) {
+    var chk = inp.parentNode.querySelector(".chk");
+    if (chk) chk.classList.toggle("checked", inp.checked);
+  });
   applyType();
+  applyI18n();
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* NFIU 취업·비자 PWA service worker (minimal, static assets only) */
-const CACHE_NAME = "nfiu-pwa-v2";
+const CACHE_NAME = "nfiu-pwa-v3";
 const SCOPE_PATH = new URL("./", self.location.href).pathname;
 
 const PRECACHE_ASSETS = [
