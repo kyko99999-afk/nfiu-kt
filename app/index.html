@@ -493,6 +493,57 @@ a { color: inherit; text-decoration: none; }
   background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
 }
+
+/* Unified quick links: union join + 24h AI counsel (always visible under header) */
+.quick-bar {
+  max-width: 960px; margin: 8px auto 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.quick-btn {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  min-height: 44px; padding: 7px 10px; border-radius: 14px;
+  background: var(--card); color: var(--text);
+}
+.quick-btn.join { background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%); color: #FFFFFF; }
+.quick-btn.counsel { box-shadow: inset 0 0 0 1.5px #B8933A; }
+.quick-ic { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; }
+.quick-btn.join .quick-ic { background: rgb(255 255 255 / .14); color: #E3C15B; }
+.quick-btn.counsel .quick-ic { background: #FBF3E2; color: #8C6D22; }
+.quick-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.quick-tx strong { font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick-tx small { font-size: 10.5px; line-height: 1.25; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick-btn.join .quick-tx small { color: rgb(255 255 255 / .8); }
+.quick-ar { flex-shrink: 0; font-size: 14px; font-weight: 700; color: #B8933A; }
+.quick-btn.join .quick-ar { color: #E3C15B; }
+@media (prefers-color-scheme: dark) {
+  .quick-btn.counsel .quick-ic { background: rgb(184 147 58 / .18); color: #E3C15B; }
+}
+@media (max-width: 520px) {
+  .quick-btn { justify-content: center; padding: 7px 8px; }
+  .quick-ic, .quick-ar { display: none; }
+  .quick-tx { flex: 0 1 auto; text-align: center; align-items: center; }
+  .quick-tx small { font-size: 9.5px; }
+}
+
+/* Visa tab CTA to the full union join application */
+.visa-cta {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 10px 14px; margin-bottom: 12px; border-radius: 14px;
+  background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%);
+  color: #FFFFFF; font-size: 13.5px; font-weight: 800; text-align: center;
+  box-shadow: 0 4px 14px rgb(27 54 93 / .18);
+}
+.visa-cta:active { transform: scale(.98); }
+
+/* Footer */
+.site-foot {
+  max-width: 960px; margin: 6px auto 0; padding: 16px 16px 6px;
+  border-top: 1px solid rgb(0 0 0 / .07);
+  text-align: center; font-size: 12px; line-height: 1.55; color: var(--quiet);
+}
+.site-foot strong { color: var(--text); font-weight: 700; }
+.site-foot p { margin: 4px 0 0; }
+@media (prefers-color-scheme: dark) { .site-foot { border-top-color: rgb(255 255 255 / .08); } }
 </style>
 </head>
 <body>
@@ -528,6 +579,18 @@ a { color: inherit; text-decoration: none; }
       <button class="lang-btn" data-lang="zh">ZH</button>
     </div>
   </div>
+  <nav class="quick-bar" aria-label="가입 · 상담 바로가기">
+    <a class="quick-btn join" href="../pages/join-apply.html">
+      <span class="quick-ic" aria-hidden="true"><svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+      <span class="quick-tx"><strong data-i18n="qaJoin">조합원 가입</strong><small data-i18n="qaJoinSub">월 4,900원 · 비자 무료 · 상해보험</small></span>
+      <span class="quick-ar" aria-hidden="true">→</span>
+    </a>
+    <a class="quick-btn counsel" href="../pages/counsel.html">
+      <span class="quick-ic" aria-hidden="true"><svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="quick-tx"><strong data-i18n="qaCounsel">24h AI 상담</strong><small data-i18n="qaCounselSub">대학정보·입학상담·비자 문의</small></span>
+      <span class="quick-ar" aria-hidden="true">→</span>
+    </a>
+  </nav>
 </header>
 
 <main class="wrap">
@@ -627,6 +690,10 @@ a { color: inherit; text-decoration: none; }
         <span class="badge green">0원</span>
       </div>
     </div>
+
+    <a class="visa-cta" href="../pages/join-apply.html">
+      <span data-i18n="qaGoVisa">조합원 가입하고 비자 평생무료 받기 →</span>
+    </a>
 
     <!-- HireVisa exact 4-step bar -->
     <div class="steps" id="step-bar">
@@ -895,6 +962,11 @@ a { color: inherit; text-decoration: none; }
 
 </main>
 
+<footer class="site-foot">
+  <div><strong>전국외국인산업노동조합 (한국노총 외기노련)</strong> | 위원장 강영구</div>
+  <p data-i18n="footNote">현재 위치 기록은 이 기기에만 시범 저장됩니다 (서버 연동 전).</p>
+</footer>
+
 <nav class="bottom-nav" aria-label="Bottom navigation">
   <button class="nav-btn active" data-tab="jobs">
     <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -1081,7 +1153,11 @@ a { color: inherit; text-decoration: none; }
       ciGps: "내 현재 위치 가져오기", ciNote: "메모 (선택)",
       ciConsent: "[필수] 위치정보 제공 및 3시간 간격 확인 동의",
       ciConsentSub: "긴급·사망 상황 시 본인 보호 및 최소한의 인권 보호 목적 · 언제든 삭제 요청 가능",
-      ciCancel: "취소", ciSubmit: "위치 보고 저장"
+      ciCancel: "취소", ciSubmit: "위치 보고 저장",
+      qaJoin: "조합원 가입", qaJoinSub: "월 4,900원 · 비자 무료 · 상해보험",
+      qaCounsel: "24h AI 상담", qaCounselSub: "대학정보·입학상담·비자 문의",
+      qaGoVisa: "조합원 가입하고 비자 평생무료 받기 →",
+      footNote: "현재 위치 기록은 이 기기에만 시범 저장됩니다 (서버 연동 전)."
     },
     en: {
       brandSub: "National Foreign Industrial Union",
@@ -1129,7 +1205,11 @@ a { color: inherit; text-decoration: none; }
       ciGps: "Use Current GPS", ciNote: "Note (optional)",
       ciConsent: "[Required] Consent to location & 3h safety checks",
       ciConsentSub: "For emergency & basic human rights protection · Deletable anytime",
-      ciCancel: "Cancel", ciSubmit: "Save Check-In"
+      ciCancel: "Cancel", ciSubmit: "Save Check-In",
+      qaJoin: "Join Union", qaJoinSub: "₩4,900/mo · Free visa · Insurance",
+      qaCounsel: "24h AI Help", qaCounselSub: "University · Admission · Visa",
+      qaGoVisa: "Join & get lifetime free visa →",
+      footNote: "Location records are saved on this device only for now (before server integration)."
     },
     vi: {
       brandSub: "Công đoàn Công nghiệp Nước ngoài",
@@ -1177,7 +1257,11 @@ a { color: inherit; text-decoration: none; }
       ciGps: "Lấy vị trí GPS hiện tại", ciNote: "Ghi chú (tùy chọn)",
       ciConsent: "[Bắt buộc] Đồng ý cung cấp vị trí & kiểm tra 3 giờ",
       ciConsentSub: "Bảo vệ an toàn & nhân quyền cơ bản · Có thể xóa bất cứ lúc nào",
-      ciCancel: "Hủy", ciSubmit: "Lưu vị trí"
+      ciCancel: "Hủy", ciSubmit: "Lưu vị trí",
+      qaJoin: "Gia nhập Công đoàn", qaJoinSub: "4.900₩/tháng · Visa miễn phí · Bảo hiểm",
+      qaCounsel: "Tư vấn AI 24h", qaCounselSub: "Đại học · Nhập học · Visa",
+      qaGoVisa: "Gia nhập & nhận visa miễn phí trọn đời →",
+      footNote: "Báo cáo vị trí hiện chỉ được lưu thử trên thiết bị này (chưa kết nối máy chủ)."
     },
     zh: {
       brandSub: "全国外国产业劳动组合",
@@ -1225,7 +1309,11 @@ a { color: inherit; text-decoration: none; }
       ciGps: "获取当前GPS位置", ciNote: "备注（选填）",
       ciConsent: "[必选] 同意提供位置及每3小时核查",
       ciConsentSub: "用于紧急情况保护与基本人权保障 · 可随时申请删除",
-      ciCancel: "取消", ciSubmit: "保存位置上报"
+      ciCancel: "取消", ciSubmit: "保存位置上报",
+      qaJoin: "工会入会", qaJoinSub: "月4,900韩元 · 免费签证 · 意外险",
+      qaCounsel: "24h AI咨询", qaCounselSub: "大学信息·入学咨询·签证",
+      qaGoVisa: "入会即享终身免费签证 →",
+      footNote: "位置记录目前仅暂存于本设备（尚未接入服务器）。"
     }
   };
 
@@ -1242,16 +1330,33 @@ a { color: inherit; text-decoration: none; }
     document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   }
 
-  // --- Tabs ---
-  let curTab = sessionStorage.getItem("nfiu_tab") || "jobs";
-  function setTab(tab) {
+  // --- Tabs (URL hash: #jobs / #visa / #nearby / #track) ---
+  const TAB_TO_HASH = { jobs: "jobs", visa: "visa", lbs: "nearby", track: "track" };
+  const HASH_TO_TAB = { jobs: "jobs", visa: "visa", nearby: "lbs", lbs: "lbs", track: "track" };
+  function tabFromHash() {
+    const h = String(location.hash || "").replace(/^#/, "").toLowerCase();
+    return HASH_TO_TAB[h] || null;
+  }
+  let curTab = tabFromHash() || sessionStorage.getItem("nfiu_tab") || "jobs";
+  function setTab(tab, fromHash) {
+    if (!document.getElementById("view-" + tab)) tab = "jobs";
     curTab = tab;
-    sessionStorage.setItem("nfiu_tab", tab);
+    try { sessionStorage.setItem("nfiu_tab", tab); } catch (e) {}
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
     document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    if (!fromHash) {
+      const want = "#" + (TAB_TO_HASH[tab] || tab);
+      if (location.hash !== want) {
+        try { history.replaceState(null, "", want); } catch (e) {}
+      }
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  window.addEventListener("hashchange", () => {
+    const h = tabFromHash();
+    if (h && h !== curTab) setTab(h, true);
+  });
   document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
     lang = b.dataset.lang;
     sessionStorage.setItem("nfiu_lang", lang);
@@ -2221,7 +2326,7 @@ a { color: inherit; text-decoration: none; }
   renderLbsRefChips();
   renderLbsList();
   renderTrack();
-  setTab(curTab);
+  setTab(curTab, true);
 })();
 </script>
 </body>
