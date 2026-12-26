@@ -1,11 +1,12 @@
 /* NFIU 취업·비자 PWA service worker (root, minimal, static assets only) */
-const CACHE_NAME = "nfiu-root-pwa-v2";
+const CACHE_NAME = "nfiu-root-pwa-v3";
 const SCOPE_PATH = new URL("./", self.location.href).pathname;
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./data.js",
+  "./i18n.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",

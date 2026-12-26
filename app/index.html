@@ -11,6 +11,9 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Sans+Lao:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
 <title>NFIU 취업·비자</title>
 <style>
 :root {
@@ -62,7 +65,7 @@ html, body { margin: 0; padding: 0; }
 body {
   background: var(--ground);
   color: var(--text);
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family: Pretendard, "Noto Sans KR", "Noto Sans Thai", "Noto Sans Khmer", "Noto Sans Lao", "Noto Sans Myanmar", "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans Bengali", "Noto Sans Devanagari", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -273,7 +276,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0;
 }
 
-/* Checkbox row */
+/* Check row */
 .check-row {
   display: flex; align-items: flex-start; gap: 10px;
   padding: 12px 0; cursor: pointer; min-height: 44px;
@@ -353,7 +356,7 @@ a { color: inherit; text-decoration: none; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   background: var(--card);
   padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px);
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
   box-shadow: 0 -4px 20px rgb(0 0 0 / .06);
 }
 
@@ -544,6 +547,182 @@ a { color: inherit; text-decoration: none; }
 .site-foot strong { color: var(--text); font-weight: 700; }
 .site-foot p { margin: 4px 0 0; }
 @media (prefers-color-scheme: dark) { .site-foot { border-top-color: rgb(255 255 255 / .08); } }
+
+/* ===== v3: language picker, welfare corner, year-end settlement, insurance, KOLINKA ===== */
+.lang-pick {
+  display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px;
+  border-radius: 999px; background: var(--fill); color: var(--text);
+  font-size: 12.5px; font-weight: 700; flex-shrink: 0; max-width: 132px;
+}
+#lang-cur { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 420px) { .lang-sheet-grid { grid-template-columns: repeat(2, 1fr); } }
+.lang-opt {
+  min-height: 46px; padding: 8px 6px; border-radius: 12px; background: var(--fill);
+  font-size: 13px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.25;
+}
+.lang-opt.active { background: var(--key); color: var(--on-key); }
+html[dir="rtl"] .welf-ar, html[dir="rtl"] .corner-mini-ar, html[dir="rtl"] .quick-ar { transform: scaleX(-1); }
+
+/* corner strip on jobs tab */
+.corner-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+.corner-mini {
+  background: var(--card); border-radius: 16px; padding: 11px 6px 9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px;
+  min-height: 96px; text-align: center; box-shadow: 0 2px 10px rgb(0 0 0 / .05);
+}
+.corner-mini-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+.corner-mini-ic.ye { background: #EAF6EE; } .corner-mini-ic.ins { background: #E6F2FD; } .corner-mini-ic.kol { background: #FFF3E0; }
+.corner-mini-t { font-size: 11.5px; font-weight: 700; line-height: 1.28; color: var(--text); overflow-wrap: anywhere; }
+
+/* welfare menu + corner headers */
+.welf-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: start;
+  background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 10px;
+}
+.welf-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; flex-shrink: 0; }
+.welf-t { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.welf-s { font-size: 12.5px; color: var(--quiet); margin-top: 3px; line-height: 1.35; }
+.welf-ar { margin-inline-start: auto; font-size: 18px; color: var(--faint); font-weight: 700; flex-shrink: 0; }
+.corner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 10px; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 13px 0 9px;
+  border-radius: 999px; background: var(--fill); font-size: 13px; font-weight: 700; color: var(--text);
+}
+.corner-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; line-height: 1.25; }
+.corner-sub { font-size: 12.5px; color: var(--quiet); margin: 0 0 14px; line-height: 1.45; }
+
+/* year-end settlement flow */
+.ye-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.ye-step {
+  background: var(--card); border-radius: 14px; min-height: 58px; padding: 8px 5px;
+  font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.25;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+}
+.ye-step .n { font-size: 10.5px; font-weight: 800; color: var(--faint); letter-spacing: .02em; }
+.ye-step.active { background: var(--key); color: var(--on-key); }
+.ye-step.active .n { color: var(--on-key); opacity: .8; }
+.ye-step.done { background: var(--green-soft); color: var(--green); }
+.ye-step.done .n { color: var(--green); }
+.ye-progress {
+  display: flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent);
+  border-radius: 14px; padding: 10px 14px; font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
+}
+.ye-bar { flex: 1; height: 8px; border-radius: 999px; background: rgb(29 78 216 / .16); overflow: hidden; }
+.ye-bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 220ms ease; }
+.ye-slot { background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 8px; }
+.ye-slot.has { box-shadow: inset 0 0 0 1.5px rgb(15 123 69 / .3); }
+.ye-slot-head { display: flex; align-items: flex-start; gap: 10px; }
+.ye-slot-n {
+  width: 24px; height: 24px; border-radius: 8px; background: var(--fill); font-size: 11.5px; font-weight: 800;
+  color: var(--quiet); display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+}
+.ye-slot-tx { min-width: 0; flex: 1; }
+.ye-slot-t { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.ye-slot-s { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.35; }
+.ye-drop { margin-top: 10px; border: 1.5px dashed rgb(120 130 145 / .38); border-radius: 13px; background: var(--fill); padding: 10px; text-align: center; }
+.ye-drop-hint { font-size: 12px; color: var(--quiet); }
+.ye-drop-rule { font-size: 10.5px; color: var(--faint); margin-top: 2px; }
+.ye-slot-btns { display: flex; gap: 6px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+.ye-btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 12px; border-radius: 10px; background: var(--key); color: var(--on-key);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.ye-btn.ghost { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px rgb(120 130 145 / .32); }
+.ye-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.ye-files { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ye-file-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 10px; padding: 6px 8px; }
+.ye-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #DDE3EA; flex-shrink: 0; display: grid; place-items: center; font-size: 18px; }
+.ye-file-meta { min-width: 0; flex: 1; }
+.ye-file-name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ye-file-size { font-size: 10.5px; color: var(--quiet); margin-top: 1px; }
+.ye-file-del { flex-shrink: 0; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--red-soft); color: var(--red); font-size: 11.5px; font-weight: 700; }
+.ye-res-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid rgb(120 130 145 / .12); }
+.ye-res-row .k { color: var(--quiet); }
+.ye-res-row .v { font-weight: 700; text-align: end; }
+.ye-res-big { border-radius: 16px; padding: 16px; margin: 12px 0 8px; text-align: center; }
+.ye-res-big.refund { background: var(--green-soft); color: var(--green); }
+.ye-res-big.due { background: var(--red-soft); color: var(--red); }
+.ye-res-big .lbl { font-size: 12.5px; font-weight: 700; opacity: .9; }
+.ye-res-big .amt { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+.ye-warn { background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.45; margin-top: 8px; }
+.ye-note { background: var(--fill); color: var(--quiet); border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.5; margin: 0 0 8px; }
+.ye-check-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgb(120 130 145 / .12); }
+.ye-check-row:last-child { border-bottom: 0; }
+.ye-doc-t { font-size: 13.5px; font-weight: 700; }
+.ye-doc-h { font-size: 11.5px; color: var(--quiet); margin-top: 3px; line-height: 1.4; word-break: break-all; }
+.ye-lock-hint { font-size: 11px; color: var(--amber); margin-top: 4px; }
+.input:disabled { opacity: .5; cursor: not-allowed; }
+
+/* insurance corner (light sky hero + white card grid, full-bleed inside wrap) */
+.ins-hero { margin: -4px -16px 0; padding: 14px 16px 20px; background: linear-gradient(180deg, #E1EFFC 0%, #F2F9FF 72%, #FFFFFF 100%); color: #111214; border-radius: 0 0 20px 20px; }
+.ins-hero-top { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 800; color: #0F1E36; margin-bottom: 12px; }
+.ins-hero-mark { width: 26px; height: 26px; border-radius: 8px; background: #1B365D; color: #fff; display: grid; place-items: center; font-size: 8.5px; font-weight: 800; letter-spacing: 0; }
+.ins-hero-in { display: flex; align-items: center; gap: 8px; }
+.ins-hero-tx { flex: 1; min-width: 0; }
+.ins-hero-line { color: #F5B800; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.ins-hero-title { font-size: 23px; font-weight: 800; letter-spacing: -0.03em; color: #111214; margin: 5px 0 12px; line-height: 1.22; }
+.ins-hero-sub { font-size: 12.5px; color: #33363B; line-height: 1.55; font-weight: 600; margin: 0; }
+.ins-hero-art { width: 104px; height: 110px; flex-shrink: 0; }
+.ins-sec-head { margin: 16px 0 10px; }
+.ins-sec-head strong { display: block; font-size: 15px; font-weight: 800; }
+.ins-sec-head span { font-size: 12.5px; color: var(--quiet); }
+.ins-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 620px) { .ins-grid { grid-template-columns: repeat(3, 1fr); } }
+.ins-card {
+  position: relative; display: block; background: #FFFFFF; color: #111214; border-radius: 18px;
+  padding: 16px 14px 14px; min-height: 112px; overflow: hidden; text-align: start;
+  box-shadow: 0 2px 0 rgb(0 0 0 / .03), 0 6px 18px rgb(30 60 100 / .08);
+}
+.ins-card-t { font-size: 14.5px; font-weight: 800; margin-bottom: 8px; padding-inline-end: 48px; }
+.ins-card-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #4A4F57; line-height: 1.4; }
+.ins-card-list li::before { content: "+ "; color: #FF7A00; font-weight: 800; }
+.ins-ill { position: absolute; right: -8px; bottom: -8px; width: 72px; height: 72px; border-radius: 999px; background: #FDE8EA; display: grid; place-items: center; font-size: 32px; pointer-events: none; }
+.ins-card.center { padding-inline-end: 14px; }
+.ins-card.center .ins-card-t { padding-inline-end: 0; }
+.ins-phone { font-size: 27px; font-weight: 800; color: #FF7A00; letter-spacing: -0.02em; display: inline-block; margin: 2px 0 0; }
+.ins-phone-sub { font-size: 11.5px; color: #4A4F57; }
+.ins-notice { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 12px 14px; font-size: 11.5px; color: var(--quiet); line-height: 1.55; }
+.ins-notice div + div { margin-top: 5px; }
+
+/* KOLINKA member welfare corner */
+.kol-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 620px) { .kol-grid { grid-template-columns: repeat(2, 1fr); } }
+.kol-card { background: var(--card); border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
+.kol-ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; background: var(--fill); }
+.kol-t { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.kol-s { font-size: 12px; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
+.kol-link-card { background: linear-gradient(135deg, #0F1E36 0%, #1B365D 60%, #234B82 100%); color: #FFFFFF; border-radius: 18px; padding: 16px; margin: 12px 0; }
+.kol-chips { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.kol-chip { display: flex; align-items: center; gap: 8px; background: rgb(255 255 255 / .12); border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; }
+.kol-link-sub { font-size: 11.5px; color: rgb(255 255 255 / .8); line-height: 1.5; }
+.kol-ext { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.kol-ext a { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 12px; border-radius: 999px; background: rgb(255 255 255 / .16); font-size: 12px; font-weight: 700; color: #FFFFFF; }
+
+/* print: only the settlement preview */
+@media print {
+  .topbar, .bottom-nav, .site-foot, .toast, .backdrop, .install-banner, .ye-no-print, .ye-steps { display: none !important; }
+  body { background: #FFFFFF !important; padding: 0 !important; }
+  .view { display: none !important; }
+  #view-yearend { display: block !important; }
+  #view-yearend .corner-head, #view-yearend .corner-title, #view-yearend .corner-sub { display: none !important; }
+  #view-yearend .ye-panel[data-ypanel="3"] { display: block !important; }
+  .card, .ye-check-row { break-inside: avoid; box-shadow: none !important; }
+  .ye-res-big { border: 1px solid #999; }
+}
+
+
+/* long translations: keep header quick buttons, brand and 5-tab nav inside the viewport */
+.brand { flex: 1 1 auto; overflow: hidden; }
+.brand-mark { flex-shrink: 0; }
+.quick-btn { overflow: hidden; }
+.quick-tx { max-width: 100%; overflow: hidden; }
+.quick-tx strong, .quick-tx small { display: block; max-width: 100%; }
+@media (max-width: 520px) { .quick-tx { flex: 1 1 0; min-width: 0; } }
+.nav-btn { font-size: 10.5px; padding: 0 2px; min-width: 0; }
+.nav-btn span { max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; }
+
 </style>
 </head>
 <body>
@@ -571,13 +750,15 @@ a { color: inherit; text-decoration: none; }
         <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
         <span data-i18n="tabTrack">위치 확인</span>
       </button>
+      <button class="top-tab" data-tab="welfare">
+        <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span data-i18n="tabWelfare">복지</span>
+      </button>
     </nav>
-    <div class="lang-row" role="group" aria-label="Language">
-      <button class="lang-btn active" data-lang="ko">KO</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="vi">VI</button>
-      <button class="lang-btn" data-lang="zh">ZH</button>
-    </div>
+    <button type="button" class="lang-pick" id="lang-pick" aria-haspopup="dialog" aria-expanded="false" aria-label="Language">
+      <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+      <span id="lang-cur">한국어</span><span aria-hidden="true" style="font-size:10px">▾</span>
+    </button>
   </div>
   <nav class="quick-bar" aria-label="가입 · 상담 바로가기">
     <a class="quick-btn join" href="../pages/join-apply.html">
@@ -597,10 +778,10 @@ a { color: inherit; text-decoration: none; }
 
   <!-- PWA install banner -->
   <div class="install-banner" id="install-banner">
-    <div class="install-banner-txt"><strong>홈 화면에 앱으로 설치</strong>한 번 누르면 앱처럼 바로 열려요</div>
+    <div class="install-banner-txt"><strong data-i18n="instBannerT">홈 화면에 앱으로 설치</strong><span data-i18n="instBannerS">한 번 누르면 앱처럼 바로 열려요</span></div>
     <button type="button" class="install-btn" id="btn-install">
       <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>앱 설치</span>
+      <span data-i18n="instBtn">앱 설치</span>
     </button>
   </div>
 
@@ -623,6 +804,21 @@ a { color: inherit; text-decoration: none; }
           <div class="hero-lbl" data-i18n="statVisa">E-7 비자 지원</div>
         </div>
       </div>
+    </div>
+
+    <div class="corner-strip" id="corner-strip">
+      <button type="button" class="corner-mini tappable" data-goto="yearend">
+        <span class="corner-mini-ic ye" aria-hidden="true">🧾</span>
+        <span class="corner-mini-t" data-i18n="cYear">연말 자동정산</span>
+      </button>
+      <button type="button" class="corner-mini tappable" data-goto="insurance">
+        <span class="corner-mini-ic ins" aria-hidden="true">🛡️</span>
+        <span class="corner-mini-t" data-i18n="cIns">계절제 근로자 보험</span>
+      </button>
+      <button type="button" class="corner-mini tappable" data-goto="kolinka">
+        <span class="corner-mini-ic kol" aria-hidden="true">🤝</span>
+        <span class="corner-mini-t" data-i18n="cKol">코링카 조합원 복지</span>
+      </button>
     </div>
 
     <div class="search-box">
@@ -705,10 +901,10 @@ a { color: inherit; text-decoration: none; }
 
     <!-- Step 1 -->
     <div class="card visa-panel" data-panel="1">
-      <h2 class="section-title" style="margin-bottom:12px" id="v-p1-title">여권 사진과 기본 정보</h2>
+      <h2 class="section-title" style="margin-bottom:12px" id="v-p1-title" data-i18n="p1Title">여권 사진과 기본 정보</h2>
 
       <div class="field">
-        <span class="label" id="v-service-lbl">신청 종류</span>
+        <span class="label" id="v-service-lbl" data-i18n="lblService">신청 종류</span>
         <div class="res-grid" id="v-service-opts"></div>
       </div>
 
@@ -717,7 +913,7 @@ a { color: inherit; text-decoration: none; }
         <div class="doc-row">
           <div class="doc-main">
             <div class="doc-name" data-i18n="docPassport">여권 인적사항면</div>
-            <div class="doc-file" id="file-passport">선택된 파일 없음</div>
+            <div class="doc-file" id="file-passport" data-i18n="noFile">선택된 파일 없음</div>
           </div>
           <label class="upload-btn" id="up-passport">
             <svg class="glyph sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -750,7 +946,7 @@ a { color: inherit; text-decoration: none; }
 
     <!-- Step 2 -->
     <div class="card visa-panel" data-panel="2" style="display:none">
-      <h2 class="section-title" style="margin-bottom:12px" id="v-p2-title">필수 서류 올리기</h2>
+      <h2 class="section-title" style="margin-bottom:12px" id="v-p2-title" data-i18n="p2Title">필수 서류 올리기</h2>
 
       <div id="v-subopt-wrap" class="field"></div>
       <div class="doc-list" id="v-doc-list"></div>
@@ -768,11 +964,11 @@ a { color: inherit; text-decoration: none; }
       <div class="kv-row"><span class="kv-k" data-i18n="kType">신청 구분</span><span class="kv-v" id="cf-type"></span></div>
       <div class="kv-row"><span class="kv-k" data-i18n="kPlan">조합비 선택</span><span class="kv-v">
         <select class="select" id="v-plan" style="height:38px;width:auto;padding:0 10px;font-size:13.5px">
-          <option value="month">월 4,900원</option>
-          <option value="year">연 55,960원 (5% 할인)</option>
+          <option value="month" data-i18n="planMonth">월 4,900원</option>
+          <option value="year" data-i18n="planYear">연 55,960원 (5% 할인)</option>
         </select>
       </span></div>
-      <div class="kv-row"><span class="kv-k" data-i18n="kFee">비자 행정 대행비</span><span class="kv-v" style="color:var(--green)">무료 (0원)</span></div>
+      <div class="kv-row"><span class="kv-k" data-i18n="kFee">비자 행정 대행비</span><span class="kv-v" style="color:var(--green)" data-i18n="feeFree">무료 (0원)</span></div>
       <div class="kv-row"><span class="kv-k" data-i18n="kIns">상해보험 자동등록</span><span class="kv-v" data-i18n="vIncl">포함</span></div>
       <div class="kv-row"><span class="kv-k" data-i18n="kDocs">서류 준비</span><span class="kv-v" id="cf-docs">0 / 0</span></div>
 
@@ -787,8 +983,8 @@ a { color: inherit; text-decoration: none; }
         <div class="check-row" id="c-rights" style="display:none">
           <span class="chk" id="chk-rights"></span>
           <div class="check-txt">
-            <strong>[필수] 인권보호 동의</strong>
-            <div class="check-sub">사망, 긴급 상황 시 나를 보호하고 최소한의 인권을 보호하고자 합니다.</div>
+            <strong data-i18n="rightsTitle">[필수] 인권보호 동의</strong>
+            <div class="check-sub" data-i18n="rightsSub">사망, 긴급 상황 시 나를 보호하고 최소한의 인권을 보호하고자 합니다.</div>
           </div>
         </div>
         <div class="check-row" id="c-terms">
@@ -808,7 +1004,7 @@ a { color: inherit; text-decoration: none; }
     <!-- Step 4 (HireVisa status tracker) -->
     <div class="card visa-panel" data-panel="4" style="display:none">
       <span class="badge green" style="margin-bottom:10px" data-i18n="doneBadge">신청 접수 완료 (데모)</span>
-      <h2 class="section-title" style="font-size:20px;margin-bottom:6px" id="done-title">서류 검토가 시작됩니다</h2>
+      <h2 class="section-title" style="font-size:20px;margin-bottom:6px" id="done-title" data-i18n="doneTitle">서류 검토가 시작됩니다</h2>
       <p style="font-size:13.5px;color:var(--quiet);margin:0 0 12px" id="done-meta"></p>
 
       <div class="tracker">
@@ -960,6 +1156,291 @@ a { color: inherit; text-decoration: none; }
     <p class="demo-note" data-i18n="trackNote">현재는 웹앱 체험·시범 버전으로 보고 기록이 이 기기에 저장됩니다. 여러 기기 실시간 공유와 실제 3시간 자동 백그라운드 GPS·푸시 메일 발송은 전용 서버 연동 후 동작합니다.</p>
   </section>
 
+  <!-- TAB 5: WELFARE CORNER (3 services) -->
+  <section id="view-welfare" class="view">
+    <div class="corner-head">
+      <h1 class="corner-title" data-i18n="welfareTitle">복지 코너</h1>
+    </div>
+    <p class="corner-sub" data-i18n="welfareSub">조합원을 위한 3가지 서비스</p>
+
+    <button type="button" class="welf-card tappable" data-goto="yearend">
+      <span class="welf-ic" style="background:#EAF6EE" aria-hidden="true">🧾</span>
+      <span style="min-width:0;flex:1">
+        <span class="welf-t" style="display:block" data-i18n="cYear">연말 자동정산</span>
+        <span class="welf-s" style="display:block" data-i18n="cYearSub">환급액 간이계산 · 서류 첨부</span>
+      </span>
+      <span class="welf-ar" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="welf-card tappable" data-goto="insurance">
+      <span class="welf-ic" style="background:#E6F2FD" aria-hidden="true">🛡️</span>
+      <span style="min-width:0;flex:1">
+        <span class="welf-t" style="display:block" data-i18n="cIns">계절제 근로자 보험</span>
+        <span class="welf-s" style="display:block" data-i18n="cInsSub">여권 사진 한 번으로 가입</span>
+      </span>
+      <span class="welf-ar" aria-hidden="true">→</span>
+    </button>
+
+    <button type="button" class="welf-card tappable" data-goto="kolinka">
+      <span class="welf-ic" style="background:#FFF3E0" aria-hidden="true">🤝</span>
+      <span style="min-width:0;flex:1">
+        <span class="welf-t" style="display:block" data-i18n="cKol">코링카 조합원 복지</span>
+        <span class="welf-s" style="display:block" data-i18n="cKolSub">조합원 혜택 · 코링카 연계</span>
+      </span>
+      <span class="welf-ar" aria-hidden="true">→</span>
+    </button>
+  </section>
+
+  <!-- WELFARE 1: 연말 자동정산 (첨부 → 자동 계산 → 제출·확인) -->
+  <section id="view-yearend" class="view">
+    <div class="corner-head ye-no-print">
+      <button type="button" class="back-btn tappable" data-goto="welfare"><span aria-hidden="true">←</span><span data-i18n="backWelfare">복지</span></button>
+      <span class="badge blue" data-i18n="yeBadge">2026년 귀속 · 2027년 2월 정산</span>
+    </div>
+    <h1 class="corner-title ye-no-print" data-i18n="yeTitle">연말 자동정산</h1>
+    <p class="corner-sub ye-no-print" data-i18n="yeSub">2026년 귀속 근로소득 연말정산(2027년 2월 실시) 기준</p>
+
+    <div class="ye-steps ye-no-print" id="ye-steps">
+      <button type="button" class="ye-step active" data-ystep="1"><span data-i18n="yeStep1">STEP 01 서류 첨부</span></button>
+      <button type="button" class="ye-step" data-ystep="2"><span data-i18n="yeStep2">STEP 02 자동 계산</span></button>
+      <button type="button" class="ye-step" data-ystep="3"><span data-i18n="yeStep3">STEP 03 제출·확인</span></button>
+    </div>
+
+    <div class="ye-progress ye-no-print" id="ye-progress">
+      <span id="ye-prog-tx">첨부 0/10</span>
+      <span class="ye-bar"><i id="ye-prog-bar"></i></span>
+      <span id="ye-prog-pct">0%</span>
+    </div>
+
+    <!-- STEP 01: attachments -->
+    <div class="ye-panel ye-no-print" data-ypanel="1">
+      <div class="ye-note" data-i18n="yeServerNote"></div>
+      <div class="ye-note" data-i18n="yeAutoNote"></div>
+      <div id="ye-slots"></div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="ye-to-calc" data-i18n="yeNextCalc">다음: 자동 계산</button>
+      </div>
+    </div>
+
+    <!-- STEP 02: auto calculation -->
+    <div class="ye-panel ye-no-print" data-ypanel="2" style="display:none">
+      <div class="card">
+        <div class="field">
+          <label class="label" for="ye-gross" data-i18n="yeGross">연간 총급여 (세전)</label>
+          <input class="input" id="ye-gross" type="text" inputmode="numeric" autocomplete="off" placeholder="36,000,000">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-depend" data-i18n="yeDepend">부양가족 수 (본인 제외)</label>
+          <input class="input" id="ye-depend" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-paid" data-i18n="yePaid">기납부 소득세 합계 (선택)</label>
+          <input class="input" id="ye-paid" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <div class="ye-lock-hint" id="ye-paid-hint" data-i18n="yePaidHint"></div>
+        </div>
+        <div class="field">
+          <label class="label" for="ye-card" data-i18n="yeCard">신용카드·현금영수증 등 사용액 (연간)</label>
+          <input class="input" id="ye-card" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-rent" data-i18n="yeRent">연간 월세 (월세 × 12)</label>
+          <input class="input" id="ye-rent" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-pension" data-i18n="yePension">연금저축·IRP 납입액 (연간, 선택)</label>
+          <input class="input" id="ye-pension" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-nps" data-i18n="yeNps">국민연금 납부액 (비우면 총급여의 4.5% 자동 계산)</label>
+          <input class="input" id="ye-nps" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="label" for="ye-med" data-i18n="yeMed">의료비 지출액 (연간)</label>
+          <input class="input" id="ye-med" type="text" inputmode="numeric" autocomplete="off" placeholder="0" disabled>
+          <div class="ye-lock-hint" data-i18n="yeNeedDoc">서류를 첨부하면 입력할 수 있어요</div>
+        </div>
+        <div class="field">
+          <label class="label" for="ye-edu" data-i18n="yeEdu">교육비 납입액 (연간)</label>
+          <input class="input" id="ye-edu" type="text" inputmode="numeric" autocomplete="off" placeholder="0" disabled>
+          <div class="ye-lock-hint" data-i18n="yeNeedDoc">서류를 첨부하면 입력할 수 있어요</div>
+        </div>
+        <div class="field">
+          <label class="label" for="ye-don" data-i18n="yeDon">기부금 (연간)</label>
+          <input class="input" id="ye-don" type="text" inputmode="numeric" autocomplete="off" placeholder="0" disabled>
+          <div class="ye-lock-hint" data-i18n="yeNeedDoc">서류를 첨부하면 입력할 수 있어요</div>
+        </div>
+        <div class="ye-note" data-i18n="yeInputSaved"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost" id="ye-back-1" data-i18n="yeBackUpload">서류 첨부</button>
+        <button type="button" class="btn primary" id="ye-calc" data-i18n="yeCalc">계산하기</button>
+      </div>
+      <div class="card" id="ye-result" style="margin-top:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <h2 class="section-title" data-i18n="yeResult">계산 결과</h2>
+          <span class="badge blue" id="ye-att-badge">0/10</span>
+        </div>
+        <div id="ye-result-body"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn accent" id="ye-to-submit" data-i18n="yePreview">정산 결과 미리보기 / 인쇄</button>
+      </div>
+    </div>
+
+    <!-- STEP 03: submit / check -->
+    <div class="ye-panel ye-no-print" data-ypanel="3" style="display:none">
+      <div id="ye-preview"></div>
+      <div class="btn-row ye-no-print">
+        <button type="button" class="btn ghost" id="ye-back-2" data-i18n="yeBackCalc">자동 계산</button>
+        <button type="button" class="btn primary" id="ye-print" data-i18n="yePrint">결과·첨부목록 인쇄 / PDF 저장</button>
+      </div>
+      <div class="ye-note" data-i18n="yePrintHint"></div>
+      <div class="ye-note" data-i18n="yeServerNote"></div>
+      <div class="ye-warn" data-i18n="yeWarn"></div>
+    </div>
+  </section>
+
+  <!-- WELFARE 2: 계절제 근로자 보험 (light-sky hero + 6 card grid) -->
+  <section id="view-insurance" class="view">
+    <div class="corner-head" style="margin-bottom:8px">
+      <button type="button" class="back-btn tappable" data-goto="welfare"><span aria-hidden="true">←</span><span data-i18n="backWelfare">복지</span></button>
+    </div>
+    <div class="ins-hero">
+      <div class="ins-hero-top"><span class="ins-hero-mark" style="width:auto;padding:0 9px;font-size:11px;height:24px">NFIU</span></div>
+      <div class="ins-hero-in">
+        <div class="ins-hero-tx">
+          <div class="ins-hero-line" data-i18n="insHeroLine">NFIU 조합원과 함께하는</div>
+          <h1 class="ins-hero-title" data-i18n="insTitle">외국인 계절근로자 단체 상해보험</h1>
+          <p class="ins-hero-sub"><span data-i18n="insSub1">외국인등록번호가 없어도</span><br><span data-i18n="insSub2">여권촬영 한 번으로 초간편 보험가입 가능!</span></p>
+        </div>
+        <svg class="ins-hero-art" viewBox="0 0 120 124" aria-hidden="true">
+          <ellipse cx="60" cy="116" rx="38" ry="6" fill="#C9D6E3"/>
+          <path d="M20 104c2-13 9-20 17-22" stroke="#4E9A3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="24" cy="84" rx="10" ry="5" fill="#63B34B" transform="rotate(-30 24 84)"/>
+          <ellipse cx="43" cy="86" rx="10" ry="5" fill="#7CC85E" transform="rotate(20 43 86)"/>
+          <path d="M38 116c0-20 9-34 22-34s22 14 22 34z" fill="#F0912F"/>
+          <rect x="47" y="95" width="26" height="19" rx="6" fill="#3C6FB4"/>
+          <rect x="43" y="109" width="34" height="9" rx="4" fill="#2E4F7E"/>
+          <path d="M45 90c-6 3-10 9-10 15" stroke="#F0912F" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M75 90c6 3 10 11 8 17" stroke="#F0912F" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="56" r="21" fill="#F4C9A0"/>
+          <path d="M24 50c0-18 16-30 36-30s36 12 36 30c-10 5-62 5-72 0z" fill="#E8B562"/>
+          <path d="M40 32c6-8 34-8 40 0 3 5-3 9-3 9H43s-6-4-3-9z" fill="#F2CE8C"/>
+          <ellipse cx="60" cy="50" rx="44" ry="9" fill="#D99B45"/>
+          <circle cx="52" cy="60" r="2.6" fill="#3A2A1C"/><circle cx="68" cy="60" r="2.6" fill="#3A2A1C"/>
+          <path d="M53 69c4 4 10 4 14 0" stroke="#8A4B2A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="45" cy="66" r="3.4" fill="#F1A38C" opacity=".7"/><circle cx="75" cy="66" r="3.4" fill="#F1A38C" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ins-sec-head">
+      <strong data-i18n="insPlatform">외국인 계절근로자 전용 플랫폼</strong>
+      <span data-i18n="insPlatformSub">보다 편리한 가입을 위해 준비했어요!</span>
+    </div>
+
+    <div class="ins-grid">
+      <a class="ins-card tappable" href="https://care.vplus-korea.com/v1/lnk/bz03/main/h01" target="_blank" rel="noopener">
+        <div class="ins-card-t" data-i18n="insC1">지방자치단체 가입</div>
+        <ul class="ins-card-list"><li data-i18n="insC1a">단체보험 가입</li><li data-i18n="insC1b">단체이력 관리</li></ul>
+        <span class="ins-ill" aria-hidden="true">🏛️</span>
+      </a>
+      <a class="ins-card tappable" href="https://care.vplus-korea.com/v1/lnk/bz03/invite/h01" target="_blank" rel="noopener">
+        <div class="ins-card-t" data-i18n="insC2">근로자개인 가입</div>
+        <ul class="ins-card-list"><li data-i18n="insC2a">개별 보험료 확인</li><li data-i18n="insC2b">보험 가입</li></ul>
+        <span class="ins-ill" aria-hidden="true">👨‍🌾</span>
+      </a>
+      <a class="ins-card tappable" href="https://care.vplus-korea.com/v1/lnk/bz03/main/h01" target="_blank" rel="noopener">
+        <div class="ins-card-t" data-i18n="insC3">가입조회</div>
+        <ul class="ins-card-list"><li data-i18n="insC3a">가입증명서 발급</li><li data-i18n="insC3b">보험약관 확인</li></ul>
+        <span class="ins-ill" aria-hidden="true">🔍</span>
+      </a>
+      <a class="ins-card tappable" href="https://care.vplus-korea.com/v1/lnk/bz03/main/h01" target="_blank" rel="noopener">
+        <div class="ins-card-t" data-i18n="insC4">청구하기</div>
+        <ul class="ins-card-list"><li data-i18n="insC4a">질병 보험금 청구</li><li data-i18n="insC4b">상해 보험금 청구</li></ul>
+        <span class="ins-ill" aria-hidden="true">🏥</span>
+      </a>
+      <a class="ins-card tappable" href="https://care.vplus-korea.com/v1/lnk/bz03/main/h01" target="_blank" rel="noopener">
+        <div class="ins-card-t" data-i18n="insC5">단체가입을 위한 동의</div>
+        <ul class="ins-card-list"><li data-i18n="insC5a">이용약관</li><li data-i18n="insC5b">단체규약</li><li data-i18n="insC5c">개인정보수집</li></ul>
+        <span class="ins-ill" aria-hidden="true">📝</span>
+      </a>
+      <div class="ins-card center">
+        <div class="ins-card-t" data-i18n="insC6">고객센터</div>
+        <ul class="ins-card-list"><li data-i18n="insC6a">외국인 계절근로자 상담센터</li></ul>
+        <a class="ins-phone" href="tel:15225083">1522-5083</a>
+        <div class="ins-phone-sub" data-i18n="insC6b">평일 9시~18시</div>
+      </div>
+    </div>
+
+    <div class="ins-notice">
+      <div data-i18n="insLaw">농어업고용인력 지원 특별법 제14조의2(2026. 2. 15. 시행) ⑤ 외국인계절근로자는 질병·사망 등에 대비한 상해보험에 가입해야 합니다.</div>
+      <div data-i18n="insExternal">외부 보험 플랫폼(어드민코리아(주) 운영)으로 연결됩니다.</div>
+      <div data-i18n="insTerms">보험계약 체결 전 약관을 꼭 확인하시기 바랍니다.</div>
+    </div>
+  </section>
+
+  <!-- WELFARE 3: 코링카 조합원 복지 -->
+  <section id="view-kolinka" class="view">
+    <div class="corner-head">
+      <button type="button" class="back-btn tappable" data-goto="welfare"><span aria-hidden="true">←</span><span data-i18n="backWelfare">복지</span></button>
+    </div>
+    <h1 class="corner-title" data-i18n="kolTitle">코링카 조합원 복지</h1>
+    <p class="corner-sub" data-i18n="kolSub">조합원 복지 혜택과 코링카(KOLINKA) 연계 서비스</p>
+    <div class="alert-box green" style="margin:0 0 12px;font-weight:700" data-i18n="kolFee">조합비 월 4,900원 · 연 55,960원(5% 할인)</div>
+
+    <div class="section-head" style="margin:4px 2px 8px">
+      <h2 class="section-title" data-i18n="kolBenTitle">조합원 복지 혜택</h2>
+    </div>
+    <div class="kol-grid">
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#EAF1FF" aria-hidden="true">📱</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB1">스마트폰 가입금 지원</div><div class="kol-s" data-i18n="kolB1s">매월 요금 연 최대 10만 원 지원</div></div>
+      </div>
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#EEF2FF" aria-hidden="true">⚖️</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB2">법률 및 비자 행정 서비스</div><div class="kol-s" data-i18n="kolB2s">법률 자문단 무상 법무 지원 · 비자 행정 처리비용 50% 할인</div></div>
+      </div>
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#E8F7FA" aria-hidden="true">🦷</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB3">치과 지원</div><div class="kol-s" data-i18n="kolB3s">스케일링 무료 · CT 무료 · 보철·임플란트 최저가</div></div>
+      </div>
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#EAF6EE" aria-hidden="true">🏞️</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB4">연수원 사용 지원</div><div class="kol-s" data-i18n="kolB4s">한국노총 여주 연수원 1박·3식 2만 원 (1인 1만 원 지원)</div></div>
+      </div>
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#FDEFEF" aria-hidden="true">🥩</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB5">협력사 제품 할인</div><div class="kol-s" data-i18n="kolB5s">농협 한우·농수산물 시중가 대비 20% 할인</div></div>
+      </div>
+      <div class="kol-card">
+        <span class="kol-ic" style="background:#FFF3E0" aria-hidden="true">📶</span>
+        <div style="min-width:0"><div class="kol-t" data-i18n="kolB6">외국인 통신요금 지원사업</div><div class="kol-s" data-i18n="kolB6s">후불요금제 · 연간 최대 24만 원 (자격 요건 충족 시)</div></div>
+      </div>
+    </div>
+
+    <div class="kol-link-card">
+      <h2 class="section-title" style="color:#FFFFFF" data-i18n="kolLinkTitle">코링카(KOLINKA) 연계</h2>
+      <div class="kol-chips">
+        <div class="kol-chip"><span aria-hidden="true">🎓</span><span data-i18n="kolL1">유학·대학 정보</span></div>
+        <div class="kol-chip"><span aria-hidden="true">💼</span><span data-i18n="kolL2">잡매칭·계절근로</span></div>
+        <div class="kol-chip"><span aria-hidden="true">🗺️</span><span data-i18n="kolL3">지자체 관광·월드캠프</span></div>
+      </div>
+      <div class="kol-link-sub" data-i18n="kolLinkSub">조합원 등급별 우대 혜택으로 이용 · 신청은 조합 접수 → 확인 → 동의 후 코링카 이관 처리</div>
+      <div class="kol-ext">
+        <a href="http://www.nfiu.store/pages/welfare.html" target="_blank" rel="noopener"><span data-i18n="kolGuideLink">복지 안내 보기</span><span aria-hidden="true">↗</span></a>
+        <a href="http://www.nfiu.store/pages/kolinka.html" target="_blank" rel="noopener"><span data-i18n="kolKolLink">코링카 연계 안내 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:4px">
+      <a class="btn primary" href="../pages/join-apply.html" data-i18n="qaJoin">조합원 가입</a>
+      <a class="btn accent" href="../pages/counsel.html" data-i18n="qaCounsel">24h AI 상담</a>
+    </div>
+    <p class="demo-note" data-i18n="kolNote1">세부 지원 조건과 신청 방법은 조합 공지와 상담을 통해 안내합니다.</p>
+    <p class="demo-note" style="padding-top:0" data-i18n="kolNote2">개인정보는 이관 동의 후 필요한 항목만 전달합니다.</p>
+  </section>
+
 </main>
 
 <footer class="site-foot">
@@ -983,6 +1464,10 @@ a { color: inherit; text-decoration: none; }
   <button class="nav-btn" data-tab="track">
     <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
     <span data-i18n="tabTrack">위치 확인</span>
+  </button>
+  <button class="nav-btn" data-tab="welfare">
+    <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    <span data-i18n="tabWelfare">복지</span>
   </button>
 </nav>
 
@@ -1080,259 +1565,136 @@ a { color: inherit; text-decoration: none; }
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
     <div class="sheet-head">
       <div>
-        <h2 class="section-title" id="install-sheet-title" style="font-size:18px">홈 화면에 앱으로 설치</h2>
-        <div style="font-size:12.5px;color:var(--quiet);margin-top:3px">안드로이드 크롬에서 두 단계면 끝나요</div>
+        <h2 class="section-title" id="install-sheet-title" style="font-size:18px" data-i18n="instTitle">홈 화면에 앱으로 설치</h2>
+        <div style="font-size:12.5px;color:var(--quiet);margin-top:3px" data-i18n="instSub">안드로이드 크롬에서 두 단계면 끝나요</div>
       </div>
       <button class="sheet-close" id="install-close" aria-label="닫기">
         <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <ul class="install-steps">
-      <li><span class="step-no">1</span><span>크롬 오른쪽 위 <strong>⋮</strong> 메뉴를 누릅니다.</span></li>
-      <li><span class="step-no">2</span><span><strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 누르고 <strong>설치</strong>를 선택합니다.</span></li>
+      <li><span class="step-no">1</span><span data-i18n="instS1">크롬 오른쪽 위 ⋮ 메뉴를 누릅니다.</span></li>
+      <li><span class="step-no">2</span><span data-i18n="instS2">홈 화면에 추가 또는 앱 설치를 누르고 설치를 선택합니다.</span></li>
     </ul>
-    <div style="font-size:12.5px;color:var(--quiet);margin-top:10px;line-height:1.5">아이폰 사파리는 아래 <strong>공유</strong> 버튼 → <strong>홈 화면에 추가</strong>를 누르면 됩니다.</div>
+    <div style="font-size:12.5px;color:var(--quiet);margin-top:10px;line-height:1.5" data-i18n="instIphone">아이폰 사파리는 아래 공유 버튼 → 홈 화면에 추가를 누르면 됩니다.</div>
     <div class="btn-row" style="margin-top:14px">
-      <button type="button" class="btn primary block" id="install-ok">확인</button>
+      <button type="button" class="btn primary block" id="install-ok" data-i18n="instOk">확인</button>
     </div>
+  </div>
+</div>
+
+<!-- Language picker sheet (23 languages) -->
+<div class="backdrop" id="lang-sheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lang-sheet-title">
+    <div class="sheet-head">
+      <div>
+        <h2 class="section-title" id="lang-sheet-title" style="font-size:18px" data-i18n="langTitle">언어 선택</h2>
+        <div style="font-size:12.5px;color:var(--quiet);margin-top:3px" data-i18n="langSub"></div>
+      </div>
+      <button type="button" class="sheet-close" id="lang-close" aria-label="Close">
+        <svg class="glyph sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="lang-sheet-grid" id="lang-grid"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script src="data.js"></script>
 <script>
 (function() {
   const D = window.NFIU_DATA;
 
-  // --- i18n ---
-  const I18N = {
-    ko: {
-      brandSub: "전국외국인산업노동조합",
-      tabJobs: "채용", tabVisa: "비자 무료", tabLbs: "내 주변",
-      heroTitle: "외국인 취업과 비자 무료, 한 번에",
-      heroSub: "잡플로이 경기도 실측 데이터 기준 · " + D.asOf,
-      statComp: "경기도 구인 업체", statPost: "실시간 공고", statVisa: "E-7 비자 지원",
-      searchPh: "회사명, 직무, 지역 검색",
-      fAll: "전체", fVisa: "비자지원(E-7)", fPick: "추천(PICK)", fDepop: "E74R 대상지역", fSaved: "저장한 공고",
-      jobsHeading: "경기도 채용 공고",
-      jobsNote: "대표 " + D.jobs.length + "건(비자지원·추천 전수 + 주요 시별 최신 공고) 표시 · 전체 2,251건은 잡플로이 원문과 연동",
-      vWork: "일반·취업<br>비자 무료", vSeasonal: "계절제(E-8)<br>비자 무료", vStudent: "유학생(D-2·D-4)<br>비자 무료",
-      stReady: "신청 가능", stExt: "체류기간 연장", stFee: "행정 대행 비용", stFeeSub: "조합원 비자 무료 · 상해보험 포함",
-      s1: "여권", s2: "서류", s3: "확인", s4: "완료",
-      lblPassport: "여권 사진 (유효기간 6개월 이상)", docPassport: "여권 인적사항면", btnUpload: "올리기",
-      lblName: "여권 영문 성명", lblPhone: "휴대폰 번호", lblExpiry: "현재 체류 만료일 (D-30 알림 자동 계산)",
-      nextDocs: "다음: 서류 제출", prev: "이전", nextConfirm: "다음: 신청 확인",
-      p3Title: "무료 신청 확인", kType: "신청 구분", kPlan: "조합비 선택", kFee: "비자 행정 대행비",
-      kIns: "상해보험 자동등록", vIncl: "포함", kDocs: "서류 준비",
-      agreeLoc: "[필수] 위치정보·푸시 알림 동의", agreeLocSub: "가까운 출입국·지부 안내 및 만료 D-30 알림 발송",
-      agreeTerms: "[필수] 조합원 가입 및 비자 무료 대행 신청 동의",
-      btnSubmit: "무료 신청 완료하기",
-      doneBadge: "신청 접수 완료 (데모)", tk1: "신청 접수 완료", tkNow: "방금",
-      tk2: "서류 검토 중", tkWait: "진행 중", tk3: "보완 요청 (필요 시)", tk4: "출입국 접수 대기",
-      btnEdit: "내용 수정", btnNearOffice: "가까운 출입국 보기",
-      visaNote: "하이어다이버시티 신청 흐름 참조 · 데모 화면으로 실제 접수·결제·푸시 발송은 서버 연동 후 동작합니다.",
-      btnGeo: "내 현재 위치로 가까운 곳 찾기", geoIdle: "위치 권한을 허용하거나 아래 기준 지역을 선택하세요.",
-      openMap: "지도 열기", lOffices: "출입국·외국인청", lCities: "가까운 구인 지역",
-      lbsNote: "출입국·시청 좌표는 실제 지도 데이터 기준 · 직선거리(km) 표시",
-      kLoc: "근무지", kInd: "직무/업종", kSal: "급여", kDl: "마감",
-      btnOrig: "잡플로이 원문", btnGoVisa: "비자 무료 신청",
-      tabTrack: "위치 확인", tkTotal: "전체 인원", tkOk: "정상 (3h 내)", tkWarn: "확인 필요",
-      btnCheckin: "+ 내 위치 보고하기", btnRefresh: "새로고침",
-      tfStudent: "유학생", tfSeasonal: "계절제", tfWarn: "확인 필요 (>3h)",
-      openGmap: "구글 맵 열기", btnRemindOne: "푸시·메일 확인 요청 (기록)",
-      ovTitle: "전체 분포 지도 (점 탭 → 구글 맵 이동)", ovInterval: "3시간 간격 점검",
-      lgOk: "정상 (3h 내)", lgLate: "지연 (3~6h)", lgMiss: "미응답·도움",
-      listTitle: "3시간 위치 보고 현황", btnRemindAll: "미응답 일괄 요청", btnCsv: "CSV 저장",
-      logTitle: "최근 보고 · 푸시/메일 요청 로그",
-      trackNote: "현재는 웹앱 체험·시범 버전으로 보고 기록이 이 기기에 저장됩니다. 여러 기기 실시간 공유와 실제 3시간 자동 백그라운드 GPS·푸시 메일 발송은 전용 서버 연동 후 동작합니다.",
-      ciTitle: "위치 보고 (동의 기반)", ciSub: "3시간 간격 안전 확인용 · 구글 맵에 즉시 표시됩니다",
-      ciStudent: "유학생 (D-2·D-4)", ciSeasonal: "계절제 근로자 (E-8)",
-      ciName: "성명 (필수)", ciEmail: "푸시·메일 수신 이메일 (선택)", ciStatus: "현재 상태",
-      ciSafe: "안전 · 이상 없음", ciHelp: "긴급 · 도움 필요", ciLocLbl: "위치 선택 또는 현재 GPS",
-      ciGps: "내 현재 위치 가져오기", ciNote: "메모 (선택)",
-      ciConsent: "[필수] 위치정보 제공 및 3시간 간격 확인 동의",
-      ciConsentSub: "긴급·사망 상황 시 본인 보호 및 최소한의 인권 보호 목적 · 언제든 삭제 요청 가능",
-      ciCancel: "취소", ciSubmit: "위치 보고 저장",
-      qaJoin: "조합원 가입", qaJoinSub: "월 4,900원 · 비자 무료 · 상해보험",
-      qaCounsel: "24h AI 상담", qaCounselSub: "대학정보·입학상담·비자 문의",
-      qaGoVisa: "조합원 가입하고 비자 평생무료 받기 →",
-      footNote: "현재 위치 기록은 이 기기에만 시범 저장됩니다 (서버 연동 전)."
-    },
-    en: {
-      brandSub: "National Foreign Industrial Union",
-      tabJobs: "Jobs", tabVisa: "Free Visa", tabLbs: "Nearby",
-      heroTitle: "Jobs & Free Visa in One Place",
-      heroSub: "Live Jobploy Gyeonggi data · " + D.asOf,
-      statComp: "Hiring companies", statPost: "Active jobs", statVisa: "E-7 Visa support",
-      searchPh: "Search company, job, city",
-      fAll: "All", fVisa: "Visa (E-7)", fPick: "PICK", fDepop: "E74R Area", fSaved: "Saved",
-      jobsHeading: "Gyeonggi Jobs",
-      jobsNote: "Showing " + D.jobs.length + " curated listings from 2,251 active Gyeonggi posts on Jobploy",
-      vWork: "Work Visa<br>Free", vSeasonal: "Seasonal (E-8)<br>Free", vStudent: "Student (D-2·D-4)<br>Free",
-      stReady: "Ready", stExt: "Stay Extension", stFee: "Agency Fee", stFeeSub: "Free for union members · Insurance incl.",
-      s1: "Passport", s2: "Docs", s3: "Confirm", s4: "Done",
-      lblPassport: "Passport Photo (6+ months valid)", docPassport: "Passport bio page", btnUpload: "Upload",
-      lblName: "Full name (as in passport)", lblPhone: "Mobile number", lblExpiry: "Visa expiry date (D-30 alert)",
-      nextDocs: "Next: Upload docs", prev: "Back", nextConfirm: "Next: Confirm",
-      p3Title: "Confirm Free Application", kType: "Type", kPlan: "Membership fee", kFee: "Visa agency fee",
-      kIns: "Accident insurance", vIncl: "Included", kDocs: "Documents",
-      agreeLoc: "[Required] Location & push alerts", agreeLocSub: "Nearby office guide & D-30 expiry reminders",
-      agreeTerms: "[Required] Union membership & free visa consent",
-      btnSubmit: "Complete Free Application",
-      doneBadge: "Submitted (Demo)", tk1: "Application received", tkNow: "Now",
-      tk2: "Under review", tkWait: "Active", tk3: "Supplement (if needed)", tk4: "Awaiting immigration filing",
-      btnEdit: "Edit", btnNearOffice: "Nearest Office",
-      visaNote: "Modeled after HireVisa 4-step flow · Demo only (no live filing, billing, or push).",
-      btnGeo: "Use My Current Location", geoIdle: "Allow location or pick a city below.",
-      openMap: "Open Map", lOffices: "Immigration Offices", lCities: "Nearby Job Hubs",
-      lbsNote: "Verified coordinates · Straight-line distance (km)",
-      kLoc: "Location", kInd: "Category", kSal: "Pay", kDl: "Deadline",
-      btnOrig: "View on Jobploy", btnGoVisa: "Apply Free Visa",
-      tabTrack: "Locations", tkTotal: "Total", tkOk: "OK (≤3h)", tkWarn: "Check needed",
-      btnCheckin: "+ Report Location", btnRefresh: "Refresh",
-      tfStudent: "Students", tfSeasonal: "Seasonal", tfWarn: "Over 3h",
-      openGmap: "Google Maps", btnRemindOne: "Log Push/Mail Request",
-      ovTitle: "Overview Map (Tap pin → Google Maps)", ovInterval: "Every 3 hours",
-      lgOk: "OK (≤3h)", lgLate: "Late (3–6h)", lgMiss: "Missing / Help",
-      listTitle: "3-Hour Check-In Status", btnRemindAll: "Remind Overdue", btnCsv: "Export CSV",
-      logTitle: "Recent Check-ins & Requests",
-      trackNote: "This is a trial web app; check-in records are saved on this device. Live sharing across devices and automatic 3-hour background GPS / push-mail delivery require a dedicated server.",
-      ciTitle: "Location Check-In (Consent)", ciSub: "3-hour safety check · Shown on Google Maps",
-      ciStudent: "Student (D-2·D-4)", ciSeasonal: "Seasonal (E-8)",
-      ciName: "Name (required)", ciEmail: "Email for push/mail (optional)", ciStatus: "Status",
-      ciSafe: "Safe · OK", ciHelp: "Urgent · Need Help", ciLocLbl: "City or Current GPS",
-      ciGps: "Use Current GPS", ciNote: "Note (optional)",
-      ciConsent: "[Required] Consent to location & 3h safety checks",
-      ciConsentSub: "For emergency & basic human rights protection · Deletable anytime",
-      ciCancel: "Cancel", ciSubmit: "Save Check-In",
-      qaJoin: "Join Union", qaJoinSub: "₩4,900/mo · Free visa · Insurance",
-      qaCounsel: "24h AI Help", qaCounselSub: "University · Admission · Visa",
-      qaGoVisa: "Join & get lifetime free visa →",
-      footNote: "Location records are saved on this device only for now (before server integration)."
-    },
-    vi: {
-      brandSub: "Công đoàn Công nghiệp Nước ngoài",
-      tabJobs: "Việc làm", tabVisa: "Visa miễn phí", tabLbs: "Gần tôi",
-      heroTitle: "Tìm việc & Làm visa miễn phí",
-      heroSub: "Dữ liệu thực tế Jobploy Gyeonggi · " + D.asOf,
-      statComp: "Công ty tuyển", statPost: "Tin tuyển dụng", statVisa: "Hỗ trợ visa E-7",
-      searchPh: "Tìm công ty, ngành, khu vực",
-      fAll: "Tất cả", fVisa: "Hỗ trợ E-7", fPick: "Đề xuất", fDepop: "Khu E74R", fSaved: "Đã lưu",
-      jobsHeading: "Việc làm Gyeonggi",
-      jobsNote: "Hiển thị " + D.jobs.length + " tin tiêu biểu trong 2.251 tin tại Gyeonggi",
-      vWork: "Visa lao động<br>Miễn phí", vSeasonal: "Thời vụ (E-8)<br>Miễn phí", vStudent: "Du học (D-2·D-4)<br>Miễn phí",
-      stReady: "Sẵn sàng", stExt: "Gia hạn lưu trú", stFee: "Phí dịch vụ", stFeeSub: "Miễn phí cho đoàn viên · Có bảo hiểm",
-      s1: "Hộ chiếu", s2: "Hồ sơ", s3: "Xác nhận", s4: "Xong",
-      lblPassport: "Ảnh hộ chiếu (còn hạn 6 tháng)", docPassport: "Trang thông tin hộ chiếu", btnUpload: "Tải lên",
-      lblName: "Họ tên trên hộ chiếu", lblPhone: "Số điện thoại", lblExpiry: "Ngày hết hạn visa (báo trước 30 ngày)",
-      nextDocs: "Tiếp: Nộp hồ sơ", prev: "Quay lại", nextConfirm: "Tiếp: Xác nhận",
-      p3Title: "Xác nhận đăng ký miễn phí", kType: "Loại", kPlan: "Đoàn phí", kFee: "Phí làm visa",
-      kIns: "Bảo hiểm tai nạn", vIncl: "Bao gồm", kDocs: "Hồ sơ",
-      agreeLoc: "[Bắt buộc] Đồng ý vị trí & thông báo", agreeLocSub: "Tìm văn phòng gần nhất & nhắc hạn D-30",
-      agreeTerms: "[Bắt buộc] Đồng ý gia nhập & làm visa miễn phí",
-      btnSubmit: "Hoàn tất đăng ký",
-      doneBadge: "Đã tiếp nhận (Demo)", tk1: "Đã tiếp nhận", tkNow: "Vừa xong",
-      tk2: "Đang kiểm tra hồ sơ", tkWait: "Đang xử lý", tk3: "Bổ sung (nếu cần)", tk4: "Chờ nộp Xuất nhập cảnh",
-      btnEdit: "Chỉnh sửa", btnNearOffice: "Văn phòng gần nhất",
-      visaNote: "Theo quy trình 4 bước HireVisa · Bản demo chưa kết nối máy chủ.",
-      btnGeo: "Tìm theo vị trí hiện tại", geoIdle: "Cho phép vị trí hoặc chọn thành phố bên dưới.",
-      openMap: "Mở bản đồ", lOffices: "Văn phòng XNC", lCities: "Khu việc làm gần",
-      lbsNote: "Tọa độ xác thực · Khoảng cách đường thẳng (km)",
-      kLoc: "Địa điểm", kInd: "Ngành", kSal: "Lương", kDl: "Hạn nộp",
-      btnOrig: "Xem gốc Jobploy", btnGoVisa: "Làm visa miễn phí",
-      tabTrack: "Vị trí", tkTotal: "Tổng", tkOk: "Ổn (≤3h)", tkWarn: "Cần kiểm tra",
-      btnCheckin: "+ Báo vị trí", btnRefresh: "Làm mới",
-      tfStudent: "Du học sinh", tfSeasonal: "Thời vụ", tfWarn: "Quá 3h",
-      openGmap: "Google Maps", btnRemindOne: "Ghi yêu cầu push/mail",
-      ovTitle: "Bản đồ tổng quan (chạm → Google Maps)", ovInterval: "Mỗi 3 giờ",
-      lgOk: "Ổn (≤3h)", lgLate: "Trễ (3–6h)", lgMiss: "Chưa báo / Cần giúp",
-      listTitle: "Tình trạng báo vị trí 3 giờ", btnRemindAll: "Nhắc tất cả quá hạn", btnCsv: "Tải CSV",
-      logTitle: "Lịch sử báo cáo & yêu cầu",
-      trackNote: "Đây là bản web app dùng thử; báo cáo được lưu trên thiết bị này. Chia sẻ trực tiếp nhiều thiết bị và GPS nền tự động 3 giờ / gửi mail cần máy chủ riêng.",
-      ciTitle: "Báo vị trí (Có đồng ý)", ciSub: "Kiểm tra an toàn mỗi 3 giờ · Hiển thị trên Google Maps",
-      ciStudent: "Du học sinh (D-2·D-4)", ciSeasonal: "Lao động thời vụ (E-8)",
-      ciName: "Họ tên (bắt buộc)", ciEmail: "Email nhận thông báo (tùy chọn)", ciStatus: "Tình trạng",
-      ciSafe: "An toàn", ciHelp: "Khẩn cấp · Cần giúp", ciLocLbl: "Chọn khu vực hoặc GPS",
-      ciGps: "Lấy vị trí GPS hiện tại", ciNote: "Ghi chú (tùy chọn)",
-      ciConsent: "[Bắt buộc] Đồng ý cung cấp vị trí & kiểm tra 3 giờ",
-      ciConsentSub: "Bảo vệ an toàn & nhân quyền cơ bản · Có thể xóa bất cứ lúc nào",
-      ciCancel: "Hủy", ciSubmit: "Lưu vị trí",
-      qaJoin: "Gia nhập Công đoàn", qaJoinSub: "4.900₩/tháng · Visa miễn phí · Bảo hiểm",
-      qaCounsel: "Tư vấn AI 24h", qaCounselSub: "Đại học · Nhập học · Visa",
-      qaGoVisa: "Gia nhập & nhận visa miễn phí trọn đời →",
-      footNote: "Báo cáo vị trí hiện chỉ được lưu thử trên thiết bị này (chưa kết nối máy chủ)."
-    },
-    zh: {
-      brandSub: "全国外国产业劳动组合",
-      tabJobs: "招聘", tabVisa: "免费签证", tabLbs: "附近",
-      heroTitle: "韩国就业与免费签证一站办",
-      heroSub: "Jobploy 京畿道实时数据 · " + D.asOf,
-      statComp: "招聘企业", statPost: "实时职位", statVisa: "支持 E-7 签证",
-      searchPh: "搜索公司、职位、地区",
-      fAll: "全部", fVisa: "签证支持(E-7)", fPick: "推荐(PICK)", fDepop: "E74R 地区", fSaved: "已收藏",
-      jobsHeading: "京畿道招聘职位",
-      jobsNote: "展示精选 " + D.jobs.length + " 条（共 2,251 条京畿道实时职位）",
-      vWork: "工作签证<br>免费", vSeasonal: "季节工(E-8)<br>免费", vStudent: "留学生(D-2·D-4)<br>免费",
-      stReady: "可申请", stExt: "滞留期延长", stFee: "代办费用", stFeeSub: "工会会员免费 · 含意外险",
-      s1: "护照", s2: "材料", s3: "确认", s4: "完成",
-      lblPassport: "护照照片（有效期6个月以上）", docPassport: "护照信息页", btnUpload: "上传",
-      lblName: "护照英文姓名", lblPhone: "手机号码", lblExpiry: "滞留到期日（提前30天提醒）",
-      nextDocs: "下一步：上传材料", prev: "上一步", nextConfirm: "下一步：确认申请",
-      p3Title: "确认免费申请", kType: "申请类别", kPlan: "会费方案", kFee: "签证代办费",
-      kIns: "意外险自动投保", vIncl: "包含", kDocs: "材料准备",
-      agreeLoc: "[必选] 位置与推送通知同意", agreeLocSub: "附近出入境指引及 D-30 到期提醒",
-      agreeTerms: "[必选] 入会及免费签证代办同意",
-      btnSubmit: "提交免费申请",
-      doneBadge: "已受理（演示）", tk1: "已受理", tkNow: "刚刚",
-      tk2: "审核材料中", tkWait: "进行中", tk3: "补交材料（如需）", tk4: "等待递交出入境",
-      btnEdit: "修改", btnNearOffice: "查看附近出入境",
-      visaNote: "参考 HireVisa 4步流程 · 演示界面，尚未连接后台服务器。",
-      btnGeo: "使用当前位置查找", geoIdle: "请授权位置或选择下方参考城市。",
-      openMap: "打开地图", lOffices: "出入境事务所", lCities: "附近招聘城市",
-      lbsNote: "经核实的坐标 · 直线距离 (km)",
-      kLoc: "工作地", kInd: "行业/岗位", kSal: "薪资", kDl: "截止",
-      btnOrig: "查看原文", btnGoVisa: "免费办签证",
-      tabTrack: "位置监控", tkTotal: "总人数", tkOk: "正常 (3h内)", tkWarn: "需确认",
-      btnCheckin: "+ 上报我的位置", btnRefresh: "刷新",
-      tfStudent: "留学生", tfSeasonal: "季节工", tfWarn: "超时 (>3h)",
-      openGmap: "谷歌地图", btnRemindOne: "记录推送/邮件请求",
-      ovTitle: "分布总览图（点选 → 谷歌地图）", ovInterval: "每3小时核查",
-      lgOk: "正常 (3h内)", lgLate: "延迟 (3–6h)", lgMiss: "未响应/求助",
-      listTitle: "3小时位置上报状态", btnRemindAll: "批量提醒超时人员", btnCsv: "导出CSV",
-      logTitle: "近期上报与提醒记录",
-      trackNote: "当前为网页应用试用·演示版，上报记录保存在本设备。多设备实时共享与每3小时后台自动GPS定位、推送邮件需接入专用服务器。",
-      ciTitle: "上报位置（经本人同意）", ciSub: "每3小时安全核查 · 即时显示在谷歌地图",
-      ciStudent: "留学生 (D-2·D-4)", ciSeasonal: "季节工 (E-8)",
-      ciName: "姓名（必填）", ciEmail: "接收通知邮箱（选填）", ciStatus: "当前状态",
-      ciSafe: "安全·正常", ciHelp: "紧急·求助", ciLocLbl: "选择地区或当前GPS",
-      ciGps: "获取当前GPS位置", ciNote: "备注（选填）",
-      ciConsent: "[必选] 同意提供位置及每3小时核查",
-      ciConsentSub: "用于紧急情况保护与基本人权保障 · 可随时申请删除",
-      ciCancel: "取消", ciSubmit: "保存位置上报",
-      qaJoin: "工会入会", qaJoinSub: "月4,900韩元 · 免费签证 · 意外险",
-      qaCounsel: "24h AI咨询", qaCounselSub: "大学信息·入学咨询·签证",
-      qaGoVisa: "入会即享终身免费签证 →",
-      footNote: "位置记录目前仅暂存于本设备（尚未接入服务器）。"
+  // --- i18n (23 languages; dictionaries live in i18n.js) ---
+  const NF = window.NFIU_I18N || { ko: [] };
+  const NKEYS = window.NFIU_I18N_KEYS || [];
+  const LANG_NAMES = window.NFIU_LANG_NAMES || { ko: "한국어" };
+  const LANG_ORDER = window.NFIU_LANG_ORDER || ["ko"];
+  const KIDX = {};
+  NKEYS.forEach((k, i) => { KIDX[k] = i; });
+  let lang = "";
+  try { lang = sessionStorage.getItem("nfiu_lang") || localStorage.getItem("nfiu_lang") || ""; } catch (e) {}
+  if (!NF[lang]) lang = "ko";
+  function t(k) {
+    const i = KIDX[k];
+    if (i === undefined) return k;
+    const row = NF[lang];
+    const v = row ? row[i] : undefined;
+    if (v === "@en") return NF.en[i];
+    if (v === "@ko") return NF.ko[i];
+    if (v === undefined || v === null || v === "") {
+      if (lang === "en" && (k === "unitCo" || k === "unitCnt")) return "";
+      const kk = NF.ko ? NF.ko[i] : undefined;
+      return kk !== undefined ? kk : k;
     }
-  };
-
-  let lang = sessionStorage.getItem("nfiu_lang") || "ko";
-  function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.ko[k] || k; }
-
-  function applyI18n() {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      el.innerHTML = t(el.getAttribute("data-i18n"));
-    });
-    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
-      el.placeholder = t(el.getAttribute("data-i18n-ph"));
-    });
-    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    return v;
+  }
+  function tf(k, o) {
+    let s = t(k);
+    if (o) for (const p in o) s = s.split("{" + p + "}").join(String(o[p]));
+    return s;
+  }
+  function fmtT(k) {
+    let s = t(k);
+    if (s.indexOf("{") < 0) return s;
+    return s.replace(/\{asOf\}/g, D.asOf).replace(/\{total\}/g, "2,251").replace(/\{n\}/g, String(D.jobs.length));
   }
 
-  // --- Tabs (URL hash: #jobs / #visa / #nearby / #track) ---
-  const TAB_TO_HASH = { jobs: "jobs", visa: "visa", lbs: "nearby", track: "track" };
-  const HASH_TO_TAB = { jobs: "jobs", visa: "visa", nearby: "lbs", lbs: "lbs", track: "track" };
+  function applyI18n() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.innerHTML = fmtT(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      el.placeholder = fmtT(el.getAttribute("data-i18n-ph"));
+    });
+    const cur = document.getElementById("lang-cur");
+    if (cur) cur.textContent = LANG_NAMES[lang] || "한국어";
+    const pick = document.getElementById("lang-pick");
+    if (pick) pick.setAttribute("aria-label", t("langPick") + ": " + (LANG_NAMES[lang] || ""));
+    document.querySelectorAll(".lang-opt").forEach(b => {
+      const on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderLangGrid() {
+    const grid = document.getElementById("lang-grid");
+    if (!grid) return;
+    grid.innerHTML = LANG_ORDER.map(code =>
+      '<button type="button" class="lang-opt" data-lang="' + code + '" lang="' + code + '" dir="' + (code === "ur" ? "rtl" : "ltr") + '">' + esc(LANG_NAMES[code] || code) + '</button>'
+    ).join("");
+    grid.querySelectorAll(".lang-opt").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-lang"))));
+  }
+
+  function setLang(next) {
+    if (!NF[next]) next = "ko";
+    lang = next;
+    try { sessionStorage.setItem("nfiu_lang", lang); localStorage.setItem("nfiu_lang", lang); } catch (e) {}
+    applyI18n();
+    renderStats();
+    renderCityFilters();
+    renderJobs();
+    renderVisaHeader();
+    renderLbsRefChips();
+    renderLbsList();
+    renderTrack();
+    if (typeof yeApplyLang === "function") yeApplyLang();
+    const ls = document.getElementById("lang-sheet");
+    if (ls) ls.classList.remove("open");
+    const pb = document.getElementById("lang-pick");
+    if (pb) pb.setAttribute("aria-expanded", "false");
+  }
+
+  // --- Tabs (URL hash: #jobs / #visa / #nearby / #track / #welfare / #yearend / #insurance / #kolinka) ---
+  const TAB_TO_HASH = { jobs: "jobs", visa: "visa", lbs: "nearby", track: "track", welfare: "welfare", yearend: "yearend", insurance: "insurance", kolinka: "kolinka" };
+  const HASH_TO_TAB = { jobs: "jobs", visa: "visa", nearby: "lbs", lbs: "lbs", track: "track", welfare: "welfare", yearend: "yearend", insurance: "insurance", kolinka: "kolinka" };
+  const TAB_PARENT = { yearend: "welfare", insurance: "welfare", kolinka: "welfare" };
+  function mainTab(tab) { return TAB_PARENT[tab] || tab; }
   function tabFromHash() {
     const h = String(location.hash || "").replace(/^#/, "").toLowerCase();
     return HASH_TO_TAB[h] || null;
@@ -1343,13 +1705,14 @@ a { color: inherit; text-decoration: none; }
     curTab = tab;
     try { sessionStorage.setItem("nfiu_tab", tab); } catch (e) {}
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
-    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === mainTab(tab)));
     if (!fromHash) {
       const want = "#" + (TAB_TO_HASH[tab] || tab);
       if (location.hash !== want) {
         try { history.replaceState(null, "", want); } catch (e) {}
       }
     }
+    if (typeof yeOnShow === "function" && tab === "yearend") yeOnShow();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
@@ -1357,15 +1720,26 @@ a { color: inherit; text-decoration: none; }
     const h = tabFromHash();
     if (h && h !== curTab) setTab(h, true);
   });
-  document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
-    lang = b.dataset.lang;
-    sessionStorage.setItem("nfiu_lang", lang);
-    applyI18n();
-    renderVisaHeader();
-    renderJobs();
-    renderLbsList();
-    renderTrack();
-  }));
+
+  // Language picker sheet (header button -> bottom sheet grid)
+  const langSheet = document.getElementById("lang-sheet");
+  const langTrigger = document.getElementById("lang-pick");
+  if (langTrigger && langSheet) {
+    langTrigger.addEventListener("click", () => {
+      langSheet.classList.add("open");
+      langTrigger.setAttribute("aria-expanded", "true");
+    });
+    document.getElementById("lang-close").addEventListener("click", () => {
+      langSheet.classList.remove("open");
+      langTrigger.setAttribute("aria-expanded", "false");
+    });
+    langSheet.addEventListener("click", e => {
+      if (e.target === langSheet) {
+        langSheet.classList.remove("open");
+        langTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
   // --- Helpers for key-by-key localStorage ---
   function lsGet(k, def) { try { const v = localStorage.getItem(k); return v !== null ? v : def; } catch { return def; } }
@@ -1378,9 +1752,14 @@ a { color: inherit; text-decoration: none; }
   let searchQ = "";
 
   // Hero stats from real data
-  document.getElementById("stat-companies").innerHTML = D.gyeonggiCompanies.toLocaleString() + '<span class="hero-unit">곳</span>';
-  document.getElementById("stat-postings").innerHTML = D.gyeonggiPostings.toLocaleString() + '<span class="hero-unit">건</span>';
-  document.getElementById("stat-visa").innerHTML = D.visaPostings.toLocaleString() + '<span class="hero-unit">건</span>';
+  function renderStats() {
+    const co = document.getElementById("stat-companies");
+    const po = document.getElementById("stat-postings");
+    const vi = document.getElementById("stat-visa");
+    if (co) co.innerHTML = D.gyeonggiCompanies.toLocaleString() + '<span class="hero-unit">' + esc(t("unitCo")) + '</span>';
+    if (po) po.innerHTML = D.gyeonggiPostings.toLocaleString() + '<span class="hero-unit">' + esc(t("unitCnt")) + '</span>';
+    if (vi) vi.innerHTML = D.visaPostings.toLocaleString() + '<span class="hero-unit">' + esc(t("unitCnt")) + '</span>';
+  }
 
   const cityStrip = document.getElementById("city-filters");
   function renderCityFilters() {
@@ -1441,9 +1820,9 @@ a { color: inherit; text-decoration: none; }
     });
 
     const el = document.getElementById("job-list");
-    document.getElementById("jobs-count").textContent = list.length + "건";
+    document.getElementById("jobs-count").textContent = tf("jobsCount", { n: list.length });
     if (!list.length) {
-      el.innerHTML = '<div class="empty">조건에 맞는 공고가 없어요.</div>';
+      el.innerHTML = '<div class="empty">' + esc(t("noJobs")) + '</div>';
       return;
     }
 
@@ -1463,7 +1842,7 @@ a { color: inherit; text-decoration: none; }
         '</div>' +
         '<h3 class="job-title">' + esc(j.title) + '</h3>' +
         '<div class="job-meta">' +
-          '<span class="job-sal">' + esc(j.sal || "급여 협의") + '</span>' +
+          '<span class="job-sal">' + esc(j.sal || t("salTBD")) + '</span>' +
           '<span>' + esc(j.loc) + '</span>' +
           '<span>' + esc(j.ind) + '</span>' +
         '</div>' +
@@ -1492,8 +1871,8 @@ a { color: inherit; text-decoration: none; }
     document.getElementById("sh-title").textContent = j.title;
     document.getElementById("sh-loc").textContent = j.loc;
     document.getElementById("sh-ind").textContent = j.indRaw || j.ind;
-    document.getElementById("sh-sal").textContent = j.sal || "면접 후 결정";
-    document.getElementById("sh-dl").textContent = j.dl || "상시 채용";
+    document.getElementById("sh-sal").textContent = j.sal || t("salInterview");
+    document.getElementById("sh-dl").textContent = j.dl || t("dlAlways");
     document.getElementById("sh-url").href = j.url;
     const bs = [];
     if (j.visa) bs.push('<span class="badge green">' + esc(j.visaBadge || "E7 제공 가능") + '</span>');
@@ -1641,7 +2020,7 @@ a { color: inherit; text-decoration: none; }
         '</div>' +
         '<label class="upload-btn ' + (f ? "ok" : "") + '">' +
           glyphSvg(f ? "check" : "upload") +
-          '<span>' + (f ? "완료" : t("btnUpload")) + '</span>' +
+          '<span>' + (f ? t("fileDone") : t("btnUpload")) + '</span>' +
           '<input type="file" accept="image/*,.pdf" data-doc="' + d.id + '">' +
         '</label>' +
       '</div>';
@@ -1762,7 +2141,7 @@ a { color: inherit; text-decoration: none; }
     const err = document.getElementById("submit-err");
     if (!agreeLoc || !agreeTerms || (vType === "seasonal" && !agreeRights)) {
       err.style.display = "block";
-      err.textContent = "필수 동의 항목에 체크해 주세요.";
+      err.textContent = t("errConsent");
       return;
     }
     err.style.display = "none";
@@ -1807,7 +2186,7 @@ a { color: inherit; text-decoration: none; }
       const c = D.cities.find(x => x.city === b.dataset.refcity);
       if (!c) return;
       refLat = c.lat; refLng = c.lng; refName = c.city;
-      document.getElementById("geo-status").textContent = "기준 위치: " + c.city + " (시청·역 기준)";
+      document.getElementById("geo-status").textContent = tf("geoRef", { name: c.city });
       renderLbsRefChips();
       renderLbsList();
     }));
@@ -1815,17 +2194,17 @@ a { color: inherit; text-decoration: none; }
 
   document.getElementById("btn-geoloc").addEventListener("click", () => {
     const st = document.getElementById("geo-status");
-    if (!navigator.geolocation) { st.textContent = "이 기기에서는 위치 기능을 쓸 수 없어요. 아래 지역을 골라 주세요."; return; }
-    st.textContent = "현재 위치를 확인하는 중…";
+    if (!navigator.geolocation) { st.textContent = t("geoNoGeo"); return; }
+    st.textContent = t("geoChecking");
     navigator.geolocation.getCurrentPosition(pos => {
       refLat = pos.coords.latitude;
       refLng = pos.coords.longitude;
       refName = "내 위치";
-      st.textContent = "내 현재 위치 기준 가까운 순으로 정렬했어요.";
+      st.textContent = t("geoSorted");
       renderLbsRefChips();
       renderLbsList();
     }, () => {
-      st.textContent = "위치 권한이 꺼져 있어요. 아래 지역을 선택하면 거리를 계산해 드려요.";
+      st.textContent = t("geoDenied");
     }, { enableHighAccuracy: false, timeout: 8000 });
   });
 
@@ -1859,12 +2238,12 @@ a { color: inherit; text-decoration: none; }
       box.innerHTML = arr.map(c =>
         '<div class="lbs-card ' + (selectedLbsId === c.city ? "selected" : "") + '" data-cid="' + c.city + '">' +
           '<div class="lbs-info" style="cursor:pointer" data-pick-map="' + c.city + '">' +
-            '<div class="lbs-title">' + esc(c.city) + ' · ' + c.companies + '곳</div>' +
-            '<div class="lbs-sub">공고 ' + c.postings + '건 · 비자지원 ' + c.visas + '건<br>' + esc(c.topInds.slice(0,2).join(" / ")) + '</div>' +
+            '<div class="lbs-title">' + esc(c.city) + ' · ' + esc(tf("cityPlaces", { n: c.companies })) + '</div>' +
+            '<div class="lbs-sub">' + esc(tf("cityPosts", { n: c.postings, v: c.visas })) + '<br>' + esc(c.topInds.slice(0,2).join(" / ")) + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">' +
             '<span class="lbs-dist">' + c.dist.toFixed(1) + ' km</span>' +
-            '<button class="map-link" style="height:32px;font-size:12px" data-jump-city="' + c.city + '">공고 보기</button>' +
+            '<button class="map-link" style="height:32px;font-size:12px" data-jump-city="' + c.city + '">' + esc(t("showJobs")) + '</button>' +
           '</div>' +
         '</div>'
       ).join("");
@@ -1949,18 +2328,18 @@ a { color: inherit; text-decoration: none; }
 
   function memberState(m) {
     const mins = Math.max(0, Math.floor((Date.now() - Number(m.last_checkin || 0)) / 60000));
-    if (m.status === "help") return { key: "help", rank: 0, label: "도움 필요", cls: "red", color: "#C62828", mins };
-    if (mins > 360) return { key: "miss", rank: 1, label: "미응답", cls: "red", color: "#C62828", mins };
-    if (mins > 180) return { key: "late", rank: 2, label: "지연", cls: "amber", color: "#D97706", mins };
-    return { key: "ok", rank: 3, label: "정상", cls: "green", color: "#0F7B45", mins };
+    if (m.status === "help") return { key: "help", rank: 0, label: t("stHelp"), cls: "red", color: "#C62828", mins };
+    if (mins > 360) return { key: "miss", rank: 1, label: t("stMiss"), cls: "red", color: "#C62828", mins };
+    if (mins > 180) return { key: "late", rank: 2, label: t("stLate"), cls: "amber", color: "#D97706", mins };
+    return { key: "ok", rank: 3, label: t("stOk"), cls: "green", color: "#0F7B45", mins };
   }
 
   function fmtAgo(mins) {
-    if (mins < 1) return "방금 전";
-    if (mins < 60) return mins + "분 전";
+    if (mins < 1) return t("agoNow");
+    if (mins < 60) return tf("agoMin", { n: mins });
     const h = Math.floor(mins / 60);
     const r = mins % 60;
-    return r ? h + "시간 " + r + "분 전" : h + "시간 전";
+    return r ? tf("agoHourMin", { n: h, m: r }) : tf("agoHour", { n: h });
   }
 
   function fmtTime(ms) {
@@ -1969,7 +2348,7 @@ a { color: inherit; text-decoration: none; }
     return pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
-  function groupLabel(g) { return g === "seasonal" ? "계절제" : "유학생"; }
+  function groupLabel(g) { return g === "seasonal" ? t("grpSeasonal") : t("grpStudent"); }
 
   function updateTrackMap(m) {
     if (!m) return;
@@ -1988,8 +2367,8 @@ a { color: inherit; text-decoration: none; }
     document.getElementById("tm-meta").innerHTML =
       '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
       '<span class="badge ' + (m.group_type === "seasonal" ? "amber" : "blue") + '">' + groupLabel(m.group_type) + '</span>' +
-      '<span>보고 ' + fmtAgo(st.mins) + ' (' + fmtTime(m.last_checkin) + ')</span>' +
-      '<span>다음 점검 ' + fmtTime(nextDue) + '</span>' +
+      '<span>' + esc(t("reportAt")) + ' ' + fmtAgo(st.mins) + ' (' + fmtTime(m.last_checkin) + ')</span>' +
+      '<span>' + esc(t("nextCheck")) + ' ' + fmtTime(nextDue) + '</span>' +
       (m.note ? '<div style="width:100%;color:var(--text);font-size:12.5px">' + esc(m.note) + '</div>' : '');
     const delBtn = document.getElementById("btn-del-one");
     delBtn.style.display = "inline-flex";
@@ -2067,15 +2446,15 @@ a { color: inherit; text-decoration: none; }
       return true;
     }).sort((a, b) => a._st.rank - b._st.rank || b._st.mins - a._st.mins);
 
-    document.getElementById("track-count").textContent = filtered.length + "명";
+    document.getElementById("track-count").textContent = tf("peopleCount", { n: filtered.length });
     if (!selectedMemberId || !all.some(m => m.id === selectedMemberId)) {
       selectedMemberId = filtered[0] ? filtered[0].id : (all[0] ? all[0].id : null);
     }
     const selObj = all.find(m => m.id === selectedMemberId);
     if (selObj) updateTrackMap(selObj);
     else {
-      document.getElementById("tm-name").textContent = "등록된 인원이 없어요";
-      document.getElementById("tm-addr").textContent = "'내 위치 보고하기'를 눌러 추가해 보세요";
+      document.getElementById("tm-name").textContent = t("noSelMember");
+      document.getElementById("tm-addr").textContent = t("noSelHint");
       document.getElementById("tm-meta").innerHTML = "";
       document.getElementById("btn-del-one").style.display = "none";
     }
@@ -2085,7 +2464,7 @@ a { color: inherit; text-decoration: none; }
 
     const listEl = document.getElementById("track-list");
     if (!filtered.length) {
-      listEl.innerHTML = '<div class="empty">조건에 맞는 인원이 없어요.</div>';
+      listEl.innerHTML = '<div class="empty">' + esc(t("noMembers")) + '</div>';
     } else {
       listEl.innerHTML = filtered.map(m =>
         '<button type="button" class="member-card tappable ' + (m.id === selectedMemberId ? "selected" : "") + '" data-mid="' + esc(m.id) + '">' +
@@ -2106,15 +2485,15 @@ a { color: inherit; text-decoration: none; }
     }
 
     const logs = trackData.logs || [];
-    document.getElementById("log-count").textContent = logs.length + "건";
+    document.getElementById("log-count").textContent = tf("logsCount", { n: logs.length });
     const logEl = document.getElementById("track-logs");
     if (!logs.length) {
-      logEl.innerHTML = '<div style="font-size:12.5px;color:var(--faint);text-align:center;padding:8px">기록이 아직 없어요.</div>';
+      logEl.innerHTML = '<div style="font-size:12.5px;color:var(--faint);text-align:center;padding:8px">' + esc(t("noLogs")) + '</div>';
     } else {
-      const kBadge = k => k === "help" ? '<span class="badge red">도움</span>' : (k === "push_mail" ? '<span class="badge amber">요청</span>' : '<span class="badge green">보고</span>');
+      const kindBadge = k => k === "help" ? '<span class="badge red">' + esc(t("logHelp")) + '</span>' : (k === "push_mail" ? '<span class="badge amber">' + esc(t("logReq")) + '</span>' : '<span class="badge green">' + esc(t("logRep")) + '</span>');
       logEl.innerHTML = logs.slice(0, 10).map(l =>
         '<div class="log-row">' +
-          '<div style="min-width:0">' + kBadge(l.kind) + ' <strong>' + esc(l.member_name) + '</strong><br><span style="color:var(--quiet)">' + esc(l.detail || l.site) + '</span></div>' +
+          '<div style="min-width:0">' + kindBadge(l.kind) + ' <strong>' + esc(l.member_name) + '</strong><br><span style="color:var(--quiet)">' + esc(l.detail || l.site) + '</span></div>' +
           '<span class="log-time">' + fmtTime(l.created_at) + '</span>' +
         '</div>'
       ).join("");
@@ -2124,7 +2503,7 @@ a { color: inherit; text-decoration: none; }
   function refreshTrack(silent) {
     trackData = loadTrackStore();
     renderTrack();
-    if (!silent) showToast("저장된 위치 기록을 새로고침했어요");
+    if (!silent) showToast(t("toastRefreshed"));
   }
 
   document.querySelectorAll("[data-tf]").forEach(b => b.addEventListener("click", () => {
@@ -2135,7 +2514,7 @@ a { color: inherit; text-decoration: none; }
   document.getElementById("btn-track-refresh").addEventListener("click", () => refreshTrack(false));
 
   function sendRemind(ids) {
-    if (!ids.length) { showToast("확인 요청할 미응답 인원이 없어요"); return; }
+    if (!ids.length) { showToast(t("toastRemindNone")); return; }
     const now = Date.now();
     let logged = 0;
     ids.forEach(id => {
@@ -2150,7 +2529,7 @@ a { color: inherit; text-decoration: none; }
     });
     saveTrackStore(trackData);
     renderTrack();
-    showToast(logged + "명에게 푸시·메일 확인 요청 기록 완료");
+    showToast(tf("toastRemindDone", { n: logged }));
   }
 
   document.getElementById("btn-remind-one").addEventListener("click", () => {
@@ -2168,7 +2547,7 @@ a { color: inherit; text-decoration: none; }
     saveTrackStore(trackData);
     selectedMemberId = null;
     renderTrack();
-    showToast("항목을 삭제했어요");
+    showToast(t("toastDeleted"));
   });
 
   // Check-in sheet
@@ -2216,7 +2595,7 @@ a { color: inherit; text-decoration: none; }
     el.innerHTML = ciConsent ? '<svg class="glyph sm" style="width:14px;height:14px" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : "";
   });
   document.getElementById("ci-gps-btn").addEventListener("click", () => {
-    if (!navigator.geolocation) { showToast("이 기기에서는 GPS를 쓸 수 없어요"); return; }
+    if (!navigator.geolocation) { showToast(t("toastGps")); return; }
     document.getElementById("ci-coord-info").textContent = "현재 위치 확인 중…";
     navigator.geolocation.getCurrentPosition(pos => {
       ciLat = pos.coords.latitude;
@@ -2232,8 +2611,8 @@ a { color: inherit; text-decoration: none; }
     const email = document.getElementById("ci-email").value.trim();
     const note = document.getElementById("ci-note").value.trim();
     const err = document.getElementById("ci-err");
-    if (!name) { err.style.display = "block"; err.textContent = "성명을 입력해 주세요."; return; }
-    if (!ciConsent) { err.style.display = "block"; err.textContent = "위치정보 제공 및 3시간 간격 확인 동의가 필요합니다."; return; }
+    if (!name) { err.style.display = "block"; err.textContent = t("errName"); return; }
+    if (!ciConsent) { err.style.display = "block"; err.textContent = t("errCIConsent"); return; }
     err.style.display = "none";
 
     const now = Date.now();
@@ -2270,7 +2649,7 @@ a { color: inherit; text-decoration: none; }
     selectedMemberId = rec.id;
     ciSheet.classList.remove("open");
     renderTrack();
-    showToast("위치가 보고되어 구글 맵에 반영했어요");
+    showToast(t("toastSaved"));
   });
 
   document.addEventListener("visibilitychange", () => {
@@ -2298,7 +2677,7 @@ a { color: inherit; text-decoration: none; }
     deferredPrompt = null;
     lsSet("nfiu_install_banner_hidden", "1");
     refreshInstallBanner();
-    showToast("홈 화면에 앱으로 설치되었어요");
+    showToast(t("toastInstalled"));
   });
   document.getElementById("btn-install").addEventListener("click", async () => {
     if (deferredPrompt) {
@@ -2319,8 +2698,462 @@ a { color: inherit; text-decoration: none; }
     window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
   }
 
+  // ===== WELFARE CORNERS (data-goto navigation, year-end settlement with attachments) =====
+  document.addEventListener("click", e => {
+    const g = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (!g) return;
+    setTab(g.getAttribute("data-goto"));
+  });
+
+  // ---------- 연말 자동정산: 서류 첨부(IndexedDB) → 간이 계산 → 미리보기/인쇄 ----------
+  const YE_SLOTS = ["doc1", "doc2", "doc3", "doc4", "doc5", "doc6", "doc7", "doc8", "doc9", "doc10"];
+  const YE_HOWS = ["how1", "how2", "how3", "how4", "how5", "how6", "how7", "how8", "how9", "how10"];
+  const YE_MAX = 10 * 1024 * 1024;
+  const YE_EXT = /\.(pdf|jpe?g|png|heic|heif|webp)$/i;
+  const yeFiles = {};   // slot index -> [{id, name, size, mime, url}]
+  let yeStep = 1;
+  let yeDbPromise = null;
+  let yeAttachedLoaded = false;
+
+  function yeOpenDb() {
+    if (yeDbPromise) return yeDbPromise;
+    yeDbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("no indexedDB"));
+      const req = indexedDB.open("nfiu_ye_files_v1", 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("files")) db.createObjectStore("files", { keyPath: "id" });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return yeDbPromise;
+  }
+  function yeReq(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+  function yeFmtSize(b) {
+    if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+    if (b >= 1024) return Math.round(b / 1024) + " KiB";
+    return b + " B";
+  }
+  function yeLoadFiles() {
+    return yeOpenDb().then(db => new Promise((res, rej) => {
+      const out = [];
+      const cur = db.transaction("files", "readonly").objectStore("files").openCursor();
+      cur.onsuccess = () => {
+        const c = cur.result;
+        if (!c) return res(out);
+        out.push(c.value);
+        c.continue();
+      };
+      cur.onerror = () => rej(cur.error);
+    })).catch(() => []);
+  }
+  function yeSaveRecord(rec) {
+    return yeOpenDb().then(db => yeReq(db.transaction("files", "readwrite").objectStore("files").put(rec)));
+  }
+  function yeDeleteRecord(id) {
+    return yeOpenDb().then(db => yeReq(db.transaction("files", "readwrite").objectStore("files").delete(id)));
+  }
+  function yeAttachInMemory(rec) {
+    if (rec.slot == null || rec.slot < 0 || rec.slot >= YE_SLOTS.length) return;
+    let url = "";
+    try { url = rec.blob ? URL.createObjectURL(rec.blob) : ""; } catch (e) {}
+    const item = { id: rec.id, name: rec.name, size: rec.size, mime: rec.mime || "", url };
+    (yeFiles[rec.slot] = yeFiles[rec.slot] || []).push(item);
+  }
+  function yeAttachedCount() {
+    let n = 0;
+    for (let i = 0; i < YE_SLOTS.length; i++) if ((yeFiles[i] || []).length) n++;
+    return n;
+  }
+  function yeSlotHas(i) { return (yeFiles[i] || []).length > 0; }
+
+  function yeRenderSlots() {
+    const box = document.getElementById("ye-slots");
+    if (!box) return;
+    box.innerHTML = YE_SLOTS.map((dk, i) => {
+      const files = yeFiles[i] || [];
+      const has = files.length > 0;
+      const fileRows = files.map(f => {
+        const isImg = /^image\//.test(f.mime || "") && f.url;
+        const thumb = isImg
+          ? '<img class="ye-thumb" alt="" src="' + f.url + '">'
+          : '<span class="ye-thumb" aria-hidden="true">' + (/pdf/i.test(f.mime || "") ? "📄" : "📎") + '</span>';
+        return '<div class="ye-file-row">' + thumb +
+          '<div class="ye-file-meta"><div class="ye-file-name">' + esc(f.name) + '</div><div class="ye-file-size">' + yeFmtSize(f.size) + '</div></div>' +
+          '<button type="button" class="ye-file-del" data-ye-del="' + esc(f.id) + '">' + esc(t("yeDelete")) + '</button>' +
+        '</div>';
+      }).join("");
+      return '<div class="ye-slot ' + (has ? "has" : "") + '" data-slot="' + i + '">' +
+        '<div class="ye-slot-head">' +
+          '<span class="ye-slot-n">' + (i + 1) + '</span>' +
+          '<div class="ye-slot-tx"><div class="ye-slot-t">' + esc(t(dk)) + '</div><div class="ye-slot-s">' + esc(t(YE_HOWS[i])) + '</div></div>' +
+          '<span class="badge ' + (has ? "green" : "gray") + '">' + esc(t(has ? "yeAttached" : "yeNone")) + '</span>' +
+        '</div>' +
+        '<div class="ye-drop" data-ye-drop="' + i + '">' +
+          '<div class="ye-drop-hint">' + esc(t("yeDropHint")) + '</div>' +
+          '<div class="ye-drop-rule">' + esc(t("yeFileRule")) + '</div>' +
+          '<div class="ye-slot-btns">' +
+            '<label class="ye-btn"><span>' + esc(t("yePickFile")) + '</span><input class="ye-file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,application/pdf,image/*" data-ye-in="' + i + '"></label>' +
+            '<label class="ye-btn ghost"><span>' + esc(t("yeCamera")) + '</span><input class="ye-file" type="file" accept="image/*" capture="environment" data-ye-in="' + i + '" data-ye-cam="1"></label>' +
+          '</div>' +
+        '</div>' +
+        (fileRows ? '<div class="ye-files">' + fileRows + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    box.querySelectorAll("[data-ye-in]").forEach(inp => inp.addEventListener("change", () => {
+      const i = Number(inp.getAttribute("data-ye-in"));
+      yeHandleFiles(i, Array.from(inp.files || []));
+      inp.value = "";
+    }));
+    box.querySelectorAll("[data-ye-del]").forEach(b => b.addEventListener("click", ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      yeRemoveFile(b.getAttribute("data-ye-del"));
+    }));
+    box.querySelectorAll("[data-ye-drop]").forEach(z => {
+      const i = Number(z.getAttribute("data-ye-drop"));
+      z.addEventListener("dragover", e => { e.preventDefault(); z.style.borderColor = "var(--accent)"; });
+      z.addEventListener("dragleave", () => { z.style.borderColor = ""; });
+      z.addEventListener("drop", e => {
+        e.preventDefault(); z.style.borderColor = "";
+        yeHandleFiles(i, Array.from((e.dataTransfer && e.dataTransfer.files) || []));
+      });
+    });
+    yeSyncProgress();
+  }
+
+  function yeSyncProgress() {
+    const d = yeAttachedCount(), tot = YE_SLOTS.length;
+    const pct = Math.round((d / tot) * 100);
+    const tx = document.getElementById("ye-prog-tx"); if (tx) tx.textContent = tf("yeProgress", { d: d, t: tot });
+    const bar = document.getElementById("ye-prog-bar"); if (bar) bar.style.width = pct + "%";
+    const pctEl = document.getElementById("ye-prog-pct"); if (pctEl) pctEl.textContent = pct + "%";
+    const badge = document.getElementById("ye-att-badge"); if (badge) badge.textContent = d + "/" + tot;
+    yeSyncCalcLocks();
+  }
+
+  function yeSyncCalcLocks() {
+    const paid = document.getElementById("ye-paid");
+    const paidOk = yeSlotHas(0);
+    if (paid) {
+      paid.disabled = !paidOk;
+      const hint = document.getElementById("ye-paid-hint");
+      if (hint) hint.textContent = paidOk ? t("yePaidHint") : t("yePaidLocked");
+    }
+    [[5, "ye-med"], [6, "ye-edu"], [7, "ye-don"]].forEach(pair => {
+      const el = document.getElementById(pair[1]);
+      if (!el) return;
+      const ok = yeSlotHas(pair[0]);
+      el.disabled = !ok;
+      const fld = el.closest ? el.closest(".field") : null;
+      const h = fld ? fld.querySelector(".ye-lock-hint") : null;
+      if (h) h.style.display = ok ? "none" : "block";
+    });
+  }
+
+  function yeValidFile(file) {
+    const typeOk = YE_EXT.test(file.name || "") || /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)/.test(file.type || "");
+    if (!typeOk) { showToast(t("yeBadType")); return false; }
+    if (file.size > YE_MAX) { showToast(t("yeTooBig")); return false; }
+    return true;
+  }
+
+  function yeHandleFiles(slot, list) {
+    if (!list || !list.length) return;
+    const ok = list.filter(yeValidFile);
+    if (!ok.length) return;
+    (async () => {
+      let failed = false;
+      for (const file of ok) {
+        try {
+          const rec = await yeMakeRecord(slot, file);
+          await yeSaveRecord(rec);
+          yeAttachInMemory(rec);
+        } catch (err) {
+          failed = true;
+        }
+      }
+      if (failed) showToast(t("yeStorageFull"));
+      yeRenderSlots();
+      yeRecalc();
+      if (yeStep === 3) yeRenderPreview();
+    })();
+  }
+
+  function yeMakeRecord(slot, file) {
+    return (async () => {
+      const id = "ye_" + slot + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      let blob = file, mime = file.type || "";
+      const name = file.name || "file";
+      const isImg = /^image\//.test(mime) || /\.(jpe?g|png|webp|heic|heif)$/i.test(name);
+      if (isImg && !/heic|heif/i.test(mime + name)) {
+        try {
+          const shrunk = await yeShrinkImage(file, 1600);
+          if (shrunk && shrunk.size <= file.size + 1024) { blob = shrunk; mime = "image/jpeg"; }
+        } catch (e) {}
+      } else if (/pdf/i.test(mime + name)) mime = "application/pdf";
+      else if (/heic|heif/i.test(mime + name)) mime = "image/heic";
+      return { id, slot, name, size: file.size, mime, blob, added: Date.now() };
+    })();
+  }
+  function yeShrinkImage(file, maxSide) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+          const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          cv.toBlob(b => { URL.revokeObjectURL(url); resolve(b || null); }, "image/jpeg", 0.82);
+        } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+  function yeRemoveFile(id) {
+    let slot = -1, item = null;
+    Object.keys(yeFiles).forEach(k => {
+      yeFiles[k].forEach(f => { if (f.id === id) { slot = Number(k); item = f; } });
+    });
+    if (slot < 0) return;
+    yeFiles[slot] = yeFiles[slot].filter(f => f.id !== id);
+    if (item && item.url) { try { URL.revokeObjectURL(item.url); } catch (e) {} }
+    yeDeleteRecord(id).catch(() => {});
+    yeRenderSlots();
+    yeRecalc();
+    if (yeStep === 3) yeRenderPreview();
+    showToast(t("toastDeleted"));
+  }
+
+  // --- calculation (2026 tax year simple estimate) ---
+  function yeNum(id) {
+    const el = document.getElementById(id);
+    if (!el || el.disabled) return 0;
+    return Number(String(el.value || "").replace(/[^\d]/g, "")) || 0;
+  }
+  function won(n) {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? "-" : "") + "₩" + Math.abs(v).toLocaleString("ko-KR");
+  }
+  function yeCompute() {
+    const gross = yeNum("ye-gross");
+    const depend = yeNum("ye-depend");
+    const card = yeNum("ye-card");
+    const rent = yeNum("ye-rent");
+    const pension = yeNum("ye-pension");
+    const nps = yeNum("ye-nps") || Math.round(gross * 0.045);
+    const med = yeNum("ye-med");
+    const edu = yeNum("ye-edu");
+    const don = yeNum("ye-don");
+    const paidIn = yeNum("ye-paid");
+    let ded;
+    if (gross <= 5000000) ded = gross * 0.7;
+    else if (gross <= 15000000) ded = 3500000 + (gross - 5000000) * 0.4;
+    else if (gross <= 45000000) ded = 7500000 + (gross - 15000000) * 0.15;
+    else if (gross <= 100000000) ded = 12000000 + (gross - 45000000) * 0.05;
+    else ded = 14750000 + (gross - 100000000) * 0.02;
+    ded = Math.min(ded, 20000000);
+    const earned = Math.max(0, gross - ded);
+    const personal = (depend + 1) * 1500000;
+    const cardDed = Math.max(0, card - gross * 0.25) * 0.15;
+    let taxBase = Math.max(0, earned - personal - nps - cardDed);
+    taxBase = Math.floor(taxBase / 1000) * 1000;
+    let tax;
+    if (taxBase <= 14000000) tax = taxBase * 0.06;
+    else if (taxBase <= 50000000) tax = taxBase * 0.15 - 1260000;
+    else if (taxBase <= 88000000) tax = taxBase * 0.24 - 5760000;
+    else if (taxBase <= 150000000) tax = taxBase * 0.35 - 15440000;
+    else if (taxBase <= 300000000) tax = taxBase * 0.38 - 19940000;
+    else if (taxBase <= 500000000) tax = taxBase * 0.40 - 25940000;
+    else if (taxBase <= 1000000000) tax = taxBase * 0.42 - 35940000;
+    else tax = taxBase * 0.45 - 65940000;
+    tax = Math.max(0, Math.floor(tax));
+    let empCrRaw;
+    if (tax <= 33000000) empCrRaw = tax * 0.55;
+    else if (tax <= 70000000) empCrRaw = 14300000 + (tax - 33000000) * 0.3;
+    else empCrRaw = 25400000 + (tax - 70000000) * 0.1;
+    let empLimit;
+    if (gross <= 33000000) empLimit = 740000;
+    else if (gross <= 70000000) empLimit = Math.max(660000, 740000 - (gross - 33000000) * 0.008);
+    else if (gross <= 120000000) empLimit = Math.max(500000, 660000 - (gross - 70000000) * 0.5);
+    else empLimit = Math.max(200000, 500000 - (gross - 120000000) * 0.5);
+    const empCr = Math.floor(Math.min(empCrRaw, empLimit));
+    const stdCr = 70000;
+    const rentCr = Math.floor(Math.min(Math.max(0, rent - gross * 0.25), 10000000) * 0.15);
+    const penCr = Math.floor(Math.min(pension, 6000000) * 0.12);
+    const medCr = Math.floor(Math.min(Math.max(0, med - gross * 0.03), 7000000) * 0.15);
+    const eduCr = Math.floor(Math.min(edu, 3000000) * 0.15);
+    const donCr = Math.floor(Math.min(don, 10000000) * 0.15 + Math.max(0, don - 10000000) * 0.30);
+    const credits = stdCr + empCr + rentCr + penCr + medCr + eduCr + donCr;
+    const finalTax = Math.max(0, tax - credits);
+    const local = Math.floor(finalTax * 0.1);
+    const totalDue = finalTax + local;
+    let estUsed = false, paid = paidIn;
+    if (!paidIn) {
+      estUsed = true;
+      paid = Math.floor(Math.max(0, tax - empCr - stdCr) * 1.1);
+    }
+    return { gross, depend, nps, ded, cardDed, taxBase, tax, empCr, stdCr, rentCr, penCr, medCr, eduCr, donCr, finalTax, local, totalDue, paid, estUsed, diff: paid - totalDue };
+  }
+
+  function yeResultHtml(r) {
+    const row = (k, v) => '<div class="ye-res-row"><span class="k">' + esc(t(k)) + '</span><span class="v">' + esc(v) + '</span></div>';
+    let h = "";
+    h += row("yeDed", won(r.ded));
+    if (r.cardDed > 0) h += row("yeCardDed", "-" + won(r.cardDed));
+    h += row("yeTaxBase", won(r.taxBase));
+    h += row("yeTax", won(r.tax));
+    h += row("yeEmpCr", "-" + won(r.empCr));
+    h += row("yeStdCr", "-" + won(r.stdCr));
+    if (r.rentCr > 0) h += row("yeRentCr", "-" + won(r.rentCr));
+    if (r.penCr > 0) h += row("yePenCr", "-" + won(r.penCr));
+    if (r.medCr > 0) h += row("yeMedCr", "-" + won(r.medCr));
+    if (r.eduCr > 0) h += row("yeEduCr", "-" + won(r.eduCr));
+    if (r.donCr > 0) h += row("yeDonCr", "-" + won(r.donCr));
+    h += row("yeLocal", won(r.local));
+    h += row("yeFinal", won(r.totalDue));
+    h += row(r.estUsed ? "yeEstPaid" : "yePaidRow", won(r.paid));
+    const refund = r.diff >= 0;
+    h += '<div class="ye-res-big ' + (refund ? "refund" : "due") + '"><div class="lbl">' + esc(t(refund ? "yeRefund" : "yeDue")) + '</div><div class="amt">' + esc(won(Math.abs(r.diff))) + '</div></div>';
+    h += '<div class="ye-warn">' + esc(t("yeWarn")) + '</div>';
+    return h;
+  }
+
+  function yeRenderResult() {
+    const body = document.getElementById("ye-result-body");
+    if (!body) return;
+    const d = yeAttachedCount(), tot = YE_SLOTS.length;
+    const badge = document.getElementById("ye-att-badge");
+    if (badge) badge.textContent = d + "/" + tot;
+    if (!yeNum("ye-gross")) {
+      body.innerHTML = '<div class="empty" style="padding:18px 8px">' + esc(t("yeNeedGross")) + '</div>';
+      return;
+    }
+    body.innerHTML = yeResultHtml(yeCompute());
+  }
+  function yeRecalc() { yeRenderResult(); }
+
+  function yeRenderPreview() {
+    const box = document.getElementById("ye-preview");
+    if (!box) return;
+    const d = yeAttachedCount(), tot = YE_SLOTS.length;
+    let h = '<div class="card" id="ye-summary-card">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<h2 class="section-title" style="font-size:18px">' + esc(t("yeSummaryTitle")) + '</h2>' +
+        '<span class="badge blue">' + esc(tf("yeProgress", { d: d, t: tot })) + '</span>' +
+      '</div>' +
+      '<div style="font-size:12px;color:var(--quiet);margin-top:4px">' + esc(t("yeSub")) + '</div>' +
+      '<div style="margin-top:12px" id="ye-pv-result"></div>' +
+    '</div>';
+    h += '<div class="card"><h2 class="section-title" style="margin-bottom:6px">' + esc(t("yeFilesTitle")) + '</h2>';
+    const items = [];
+    YE_SLOTS.forEach((dk, i) => {
+      const fs = yeFiles[i] || [];
+      if (!fs.length) return;
+      items.push('<div class="ye-check-row" style="cursor:default"><span class="chk checked">✓</span><div style="min-width:0;flex:1"><div class="ye-doc-t">' + (i + 1) + '. ' + esc(t(dk)) + '</div>' +
+        fs.map(f => '<div class="ye-doc-h">📎 ' + esc(f.name) + ' · ' + yeFmtSize(f.size) + '</div>').join("") + '</div></div>');
+    });
+    h += items.length ? items.join("") : '<div class="empty" style="padding:14px">' + esc(t("yeNoFiles")) + '</div>';
+    const missing = YE_SLOTS.map((dk, i) => (!yeSlotHas(i) ? (i + 1) + '. ' + t(dk) : null)).filter(Boolean);
+    if (missing.length) h += '<div class="ye-note" style="margin-top:10px">' + esc(t("yeNone")) + ' : ' + esc(missing.join(" / ")) + '</div>';
+    h += '</div>';
+    box.innerHTML = h;
+    const pv = document.getElementById("ye-pv-result");
+    if (pv) {
+      pv.innerHTML = yeNum("ye-gross")
+        ? yeResultHtml(yeCompute())
+        : '<div class="empty" style="padding:14px 8px">' + esc(t("yeNeedGross")) + '</div>';
+    }
+  }
+
+  function yeSetStep(n) {
+    yeStep = n;
+    document.querySelectorAll(".ye-step").forEach(b => {
+      const sn = Number(b.getAttribute("data-ystep"));
+      b.classList.toggle("active", sn === n);
+      b.classList.toggle("done", sn < n);
+    });
+    document.querySelectorAll("#view-yearend .ye-panel").forEach(p => {
+      p.style.display = Number(p.getAttribute("data-ypanel")) === n ? "block" : "none";
+    });
+    if (n === 2) { yeRenderResult(); yeSyncCalcLocks(); }
+    if (n === 3) { yeRenderPreview(); }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  const YE_INPUTS = [["ye-gross", "gross"], ["ye-depend", "depend"], ["ye-paid", "paid"], ["ye-card", "card"], ["ye-rent", "rent"], ["ye-pension", "pension"], ["ye-nps", "nps"], ["ye-med", "med"], ["ye-edu", "edu"], ["ye-don", "don"]];
+  let yeSavedInputs = {};
+  try { yeSavedInputs = JSON.parse(lsGet("nfiu_ye_inputs", "{}")) || {}; } catch (e) { yeSavedInputs = {}; }
+  function yeSaveInputs() {
+    const o = {};
+    YE_INPUTS.forEach(pair => {
+      const el = document.getElementById(pair[0]);
+      o[pair[1]] = el ? String(el.value || "").replace(/[^\d]/g, "") : "";
+    });
+    lsSet("nfiu_ye_inputs", JSON.stringify(o));
+  }
+  YE_INPUTS.forEach(pair => {
+    const el = document.getElementById(pair[0]);
+    if (!el) return;
+    if (yeSavedInputs[pair[1]]) el.value = Number(yeSavedInputs[pair[1]]).toLocaleString("ko-KR");
+    el.addEventListener("input", () => {
+      const raw = String(el.value || "").replace(/[^\d]/g, "");
+      if (pair[1] === "depend") el.value = raw ? String(Math.min(Number(raw), 20)) : "";
+      else el.value = raw ? Number(raw).toLocaleString("ko-KR") : "";
+      yeSaveInputs();
+      if (yeStep === 2) yeRenderResult();
+    });
+  });
+
+  const yeCalcBtn = document.getElementById("ye-calc");
+  if (yeCalcBtn) yeCalcBtn.addEventListener("click", () => { yeRenderResult(); yeSaveInputs(); });
+  const yeToCalc = document.getElementById("ye-to-calc");
+  if (yeToCalc) yeToCalc.addEventListener("click", () => yeSetStep(2));
+  const yeBack1 = document.getElementById("ye-back-1");
+  if (yeBack1) yeBack1.addEventListener("click", () => yeSetStep(1));
+  const yeToSubmit = document.getElementById("ye-to-submit");
+  if (yeToSubmit) yeToSubmit.addEventListener("click", () => yeSetStep(3));
+  const yeBack2 = document.getElementById("ye-back-2");
+  if (yeBack2) yeBack2.addEventListener("click", () => yeSetStep(2));
+  const yePrintBtn = document.getElementById("ye-print");
+  if (yePrintBtn) yePrintBtn.addEventListener("click", () => { yeRenderPreview(); window.print(); });
+  document.querySelectorAll(".ye-step").forEach(b => b.addEventListener("click", () => yeSetStep(Number(b.getAttribute("data-ystep")))));
+
+  function yeApplyLang() {
+    yeRenderSlots();
+    yeSyncCalcLocks();
+    yeRenderResult();
+    if (yeStep === 3) yeRenderPreview();
+  }
+  function yeOnShow() {
+    if (!yeAttachedLoaded) return;
+    yeRenderSlots();
+    yeSyncCalcLocks();
+    if (yeStep === 2) yeRenderResult();
+    if (yeStep === 3) yeRenderPreview();
+  }
+
+  // load stored attachments (IndexedDB) on start
+  yeRenderSlots();
+  yeSyncCalcLocks();
+  yeLoadFiles().then(list => {
+    list.sort((a, b) => (a.added || 0) - (b.added || 0));
+    list.forEach(rec => { try { yeAttachInMemory(rec); } catch (e) {} });
+    yeAttachedLoaded = true;
+    yeRenderSlots();
+    yeSyncCalcLocks();
+    yeRenderResult();
+    if (yeStep === 3) yeRenderPreview();
+  }).catch(() => { yeAttachedLoaded = true; });
+
   // Init
+  renderLangGrid();
   applyI18n();
+  renderStats();
   renderCityFilters();
   renderJobs();
   renderLbsRefChips();
